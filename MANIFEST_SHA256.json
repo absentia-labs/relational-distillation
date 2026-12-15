@@ -7,7 +7,9 @@
   "figures/transfer_uncertainty.pdf"
  ],
  "files": {
-  "README.md": "5da147670ecd71293ac8d5affc3d3cb5ff036c1f78bafa1c926b7517745737b9",
+  "LICENSE": "775fab5542c664456eff8e42157c0a377448c681efc6e3d5ad05edf2f2ddc243",
+  "NOTICE.md": "2ea54b4ba60fa7d591688d483bd155e0de500eb3fb05963d565cdca0d67d5132",
+  "README.md": "e65caf3c40ff19103f5434bd3a07312cf74b8d1bde269bea46fe2b9f9f54fad2",
   "algorithm.sty": "93fd0eb31c112eb405833db8f1d7f5d238c7e691b1c05680d7276e68f36d564a",
   "algorithmic.sty": "48d18794a5d97c0479a588cc2eac0917992feb9da83acc4631b8f55757d80f9b",
   "data/ICML2027_STYLE_DIGESTS.json": "f7669a6157e2538521973e7d0f4ad65d5e32fb58920eee34b5af2890b23353fe",
@@ -61,7 +63,7 @@
   "icml2027.bst": "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764",
   "icml2027.sty": "3a61b88dc041e0f1db75cd8ff0a8e5396979cfb88cbde684333eb1a0ae585e30",
   "paper.bbl": "7bdf8275c61e2e8c15824feae839d8d77ed4108520ca2b48afff985306889b6c",
-  "paper.tex": "137f6d0bbbbbc6cb6c1e314003c8cad79c847b85d732199fd7a2c45972897c8e",
+  "paper.tex": "5b59a2977a32f0cb7fd296f3bec64ca0b59caa248348f5b524225c739bc0342f",
   "references.bib": "86bae9de45383f0a7ddb93fe67dba5856fe31929e2c74b4c06ad6c96db053c2f",
   "requirements-analysis.txt": "8be9c0c3a900ad94ea143f1ee5b163663fb895607e0be7648a89536a1663cf0b",
   "scripts/analyze_m53_crossed_uncertainty.py": "6149a5068ecdb409400a7ef5ea9d5868f7b27efa160bfea46189ce8e3e043c42",

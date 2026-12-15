@@ -96,14 +96,14 @@
  "input_zip_sha256": "fd14ad2c98dcea92e2dabf3b9fa7ecb8ee557df2235686b0a7f0553082245c45",
  "latex_errors": 0,
  "local_path_scan": {
-  "delivered_files_scanned": 118,
+  "delivered_files_scanned": 119,
   "files_naming_a_local_path": [],
   "local_path_strings_found_in_pdf": 0,
   "patterns_searched": 3
  },
  "main_text_last_page": 9,
  "main_text_page_budget": 10,
- "manifest_files": 132,
+ "manifest_files": 134,
  "measured_fields": [
   "appendices_begin_page",
   "author_record_delivered",
@@ -180,7 +180,7 @@
  },
  "overfull_boxes": 0,
  "pdf_pages": 51,
- "pdf_sha256": "ad676651fae4755705273d9dc06aad0f2b8aec2c82380ac4baf97edf08c14c1c",
+ "pdf_sha256": "812150bda8e99f03151436ae833f0d5d958c9e1aa11250919666e5a0745a4b5b",
  "records_not_re_verified_at_this_revision": [],
  "references_begin_page": 10,
  "revision": "b3c558b",

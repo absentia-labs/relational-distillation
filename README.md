@@ -41,6 +41,7 @@ by one identical TabPFN v3.5 procedure -- and answers three questions:
 | `data/TASK_VARIATION_PLAN.json` | the task-resampling design, registered before it ran; `data/TASK_VARIATION.json` is what running it produced |
 | `scripts/` | table and figure generators, and the verification suite |
 | `references.bib`, `*.sty`, `*.bst` | bibliography and the supplied ICML 2027 style |
+| `LICENSE`, `NOTICE.md` | CC BY 4.0, and the material it does not cover |
 
 `paper.pdf` is 51 pages: the main text ends on page 9, the statements begin
 on page 9, the references follow on page 10, and the appendices begin on
@@ -109,6 +110,19 @@ The preprint footer carries a fixed date, `\preprintdate` in `paper.tex`,
 rather than `\today` --- the same sources must give the same PDF, because
 `clean_rebuild_check.py` compares them and the manifest pins the result.
 Bump it when posting a new version.
+
+## License
+
+CC BY 4.0, in `LICENSE`. The grant covers the paper, the scripts and the
+result records the scripts produced. It does not cover the bundled LaTeX
+styles and bibliography style, which carry their own notices, nor the
+released ExpansionRx labels, structures and identifiers that
+`data/M53_prediction_evidence.npz` reproduces so the arithmetic can be
+rechecked. `NOTICE.md` lists each exclusion and where its terms come from.
+
+`build_arxiv_submission.py` does not put `LICENSE` in the upload, because the
+tarball holds compile inputs only; set the licence on arXiv's own submission
+form to CC BY 4.0 so the posting matches this repository.
 
 ## Verify
 
