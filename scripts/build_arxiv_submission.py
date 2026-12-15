@@ -112,8 +112,11 @@ def main():
           + (f" + {len(rest)} ancillary files" if a.with_ancillary else "")
           + f", {uploaded/1e6:.1f} MB uncompressed, {size/1e6:.1f} MB packed")
     if size > 50e6:
-        sys.exit("over arXiv's 50 MB limit")
-    print("  paper.tex sets \\pdfoutput=1, so arXiv compiles it with pdfLaTeX")
+        # arXiv publishes no byte cap -- only an automatic rejection with no
+        # stated figure, and a route to request an exception. 50 MB is a
+        # conservative stop, not a documented limit.
+        sys.exit("over 50 MB: ask arXiv for an exception, or shrink the figures")
+    print('  select the "pdflatex" processor when submitting: the figures are PDF')
 
 
 if __name__ == "__main__":

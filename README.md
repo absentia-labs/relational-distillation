@@ -102,9 +102,21 @@ from `MANIFEST_SHA256.json` rather than from a second list, so a new source
 file cannot be left out by being added in only one place. `paper.pdf` is
 deliberately not in it: arXiv builds its own, and uploading one beside the
 sources is how a listing ends up serving a PDF the sources no longer
-produce. `paper.tex` guards `\pdfoutput=1` behind `\ifdefined\pdftexversion`,
-so arXiv compiles with pdfLaTeX and the figures are taken as PDF, while a
-XeTeX build here is unaffected.
+produce.
+
+**Select the `pdflatex` processor when submitting.** The figures are PDF, so
+the DVI path (`latex`, `tex`) cannot include them. arXiv retired AutoTeX in
+April 2025: Submission 1.5 compiles with exactly the processor chosen in the
+submission UI and no longer infers it from the source, and arXiv's current
+guidance is not to set `\pdfoutput` at all. Earlier revisions of this package
+set it; that advice now appears only on arXiv's Legacy Submission System page.
+
+Every delivered byte here was built with Tectonic (XeTeX). The pdfLaTeX path
+is not verified, and it is the one arXiv will run, so check the page count at
+arXiv's own Preview step before announcing: line breaking is a font-metric
+computation, so a different pagination there is an engine difference and not a
+changed document. `ARXIV_SUBMISSION.md` lists every form field and the rest of
+the pre-flight checks.
 
 The preprint footer carries a fixed date, `\preprintdate` in `paper.tex`,
 rather than `\today` --- the same sources must give the same PDF, because

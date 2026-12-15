@@ -1,4 +1,6 @@
-\ifdefined\pdftexversion\pdfoutput=1\fi % arXiv: compile with pdfLaTeX (figures are PDF)
+% arXiv: select the "pdflatex" processor when submitting -- the figures are PDF,
+% so the DVI path cannot include them. Submission 1.5 takes the engine from that
+% choice, and arXiv's current guidance is not to set \pdfoutput at all.
 % !TeX program = pdflatex
 % !TeX root = paper.tex
 \documentclass{article}
