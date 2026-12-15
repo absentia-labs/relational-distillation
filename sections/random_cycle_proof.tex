@@ -1,0 +1,143 @@
+\subsection{Exact random-cycle expectation}
+\label{app:cycle}
+\paragraph{Proof of \cref{thm:cycle}.}
+There are $(n-1)!$ directed cycles through $n$ labeled states. Fix distinct
+$i,j$ and candidate successors $a,b$. A cycle can include the two edges
+$i\to a$ and $j\to b$ exactly when $a\ne i$, $b\ne j$, $a\ne b$, and
+$(a,b)\ne(j,i)$. These conditions exclude self-edges, a repeated image,
+and a closed two-cycle. Each admissible pair forms one or two directed
+paths. Contracting the two fixed edges leaves $n-2$ objects, with
+$(n-3)!$ possible cycles, including the case $n=3$. Therefore each
+admissible pair has probability $1/\{(n-1)(n-2)\}$.
+
+Sum $G_{ab}$ over distinct ordered $a,b$. The total is $T_G$.
+Removing row $a=i$ and column $b=j$ subtracts $\rho_i+\rho_j$ and
+adds back $G_{ij}$, counted in both removals. Excluding the remaining
+two-cycle subtracts $G_{ji}=G_{ij}$. Hence the admissible sum is
+$T_G-\rho_i-\rho_j$, proving \cref{eq:cycle-mean}.
+Permutations preserve $\|\off G\|_F^2$. Expanding the square gives
+\[
+ \E_\pi\mathcal L_\pi(A)
+ =m^{-1}\{\|\off(AA^\top)\|_F^2+
+ \|\off G\|_F^2-2\langle\off(AA^\top),\bar G^{\rm cyc}\rangle\},
+\]
+and completing the square proves \cref{eq:cycle-risk}.
+Jensen's inequality gives $c_U\ge0$.
+Write $r_i=\rho_i/(n-1)$. Direct substitution yields
+\[
+ \bar G^{\rm cyc}_{ij}-\mu
+ =\frac{2\mu-r_i-r_j}{n-2}.
+\]
+All $G_{ij},r_i,\mu$ lie in $[-1,1]$ for rows of norm at most one;
+the stated bound follows. This includes zero and norm-floored teacher
+rows. At $n\approx12{,}600$, the uniform bound is about $3.2\cdot10^{-4}$
+per target entry. It is not a bound on a single sampled cycle's target
+or on the resulting predictive error.
+
+\paragraph{Exact finite-bank deviation from the constant target.}
+Set $c_i=r_i-\mu$, so $\sum_i c_i=0$, and let
+$\Delta G=\bar G^{\rm cyc}-\mu(\mathbf1\mathbf1^\top-I)$.
+Its off-diagonal entries are $-(c_i+c_j)/(n-2)$ and its diagonal is zero.
+Consequently,
+\begin{align}
+ \Delta G&=\frac{2\operatorname{diag}(c)-c\mathbf1^\top-\mathbf1c^\top}{n-2},
+ \nonumber\\
+ \|\Delta G\|_F^2
+ &=\frac{\sum_{i\ne j}(c_i+c_j)^2}{(n-2)^2}
+ =\frac{2\|c\|^2}{n-2}.
+ \label{eq:cycle-correction-norm}
+\end{align}
+The last equality uses
+$\sum_{i\ne j}c_ic_j=-\sum_i c_i^2$.
+Since $\|c\|^2=ns_{\rm row}^2$ and $m=n(n-1)$, this proves
+\cref{eq:cycle-rms}, including the equal-row-mean characterization.
+For teacher rows of norm at most one, $r_i\in[-1,1]$ implies
+$s_{\rm row}\le1$. The identity separates bank size from the actual
+dispersion of teacher row means. No teacher-bank value of $s_{\rm row}$
+is inferred from the saved donor permutations alone.
+
+\paragraph{Gradient identity.}
+The finite assignment average commutes with differentiation. For
+unconstrained student-row coordinates,
+\[
+ \E_\pi\nabla_A\mathcal L_\pi(A)
+ =\frac{4}{m}\{\off(AA^\top)-\bar G^{\rm cyc}\}A.
+\]
+At points where normalization is differentiable, applying the same
+normalization Jacobian proves the corresponding encoder-gradient
+identity. This statement does not require a linearized neural model.
+It must not be substituted for the actual gradient after the student
+has become statistically dependent on the sampled assignment.
+
+\paragraph{Unrestricted permutations and frame potential.}
+For a uniform permutation over all $n!$ possibilities, the image of
+$(i,j)$ is uniform over distinct ordered pairs, so its mean target is
+$\mu$. For unit student rows,
+$\|\off(AA^\top)\|_F^2=\|A^\top A\|_F^2-n$ and
+$\sum_{i\ne j}a_i^\top a_j=\|\sum_i a_i\|^2-n$.
+Substitution yields \cref{eq:frame-potential}, with the omitted constant
+$\{(2\mu-1)n+\|\off G\|_F^2\}/m$.
+Unit norm is essential for this constant-diagonal simplification;
+\cref{thm:cycle} itself imposes no unit-norm assumption on student rows.
+For a fixed student, the difference between the cycle and unrestricted
+mean gradients is $-4\Delta G A/m$. The exact correction norm gives
+\[
+ \|\E_{\rm cyc}\nabla_A\mathcal L-
+       \E_{\rm perm}\nabla_A\mathcal L\|_F
+ \le \frac{4\|A\|_2}{n(n-1)}
+       \sqrt{\frac{2n}{n-2}}\,s_{\rm row}.
+\]
+This follows from \cref{eq:cycle-correction-norm} and
+$\|BA\|_F\le\|B\|_F\|A\|_2$.
+These are objective identities, not evidence that random donors should
+outperform matched donors.
+
+\paragraph{A correspondence-only control that preserves cycle lengths.}
+The saved C permutations have a different cycle structure from S. A
+follow-up control can fix $\pi_0$ and draw
+$\pi=\sigma\circ\pi_0\circ\sigma^{-1}$ for a uniform relabeling $\sigma$.
+This randomizes the molecules occupying cycles while preserving their
+lengths. This is the R arm, trained in M54 with its randomization recorded
+before fitting; \cref{sec:q1} reports it.
+
+\begin{proposition}[Mean under a fixed cycle class]
+\label{prop:cycle-class}
+Let $n\ge4$, let $\pi_0$ have no fixed points, and let $\gamma_2$ be the
+fraction of states in two-cycles. Under uniform conjugation,
+\begin{equation}
+ \mathbb E_\sigma G_{\pi(i),\pi(j)}
+ =\bar G^{\rm cyc}_{ij}
+ +\frac{\gamma_2\{T_G-(n-1)(\rho_i+\rho_j)+(n-1)(n-2)G_{ij}\}}
+ {(n-1)(n-2)(n-3)},\qquad i\ne j.
+ \label{eq:cycle-class}
+\end{equation}
+Its mean depends on the cycle class only through the proportion of states
+in reciprocal pairs. The realized target and higher moments need not.
+\end{proposition}
+\paragraph{Proof.}
+Conjugation makes all nonself successors equiprobable. The event
+$\pi(i)=j,\pi(j)=i$ has probability $\gamma_2/(n-1)$.
+For each $a\notin\{i,j\}$, either path
+$(\pi(i),\pi(j))=(j,a)$ or $(a,i)$ has probability
+$(1-\gamma_2)/\{(n-1)(n-2)\}$.
+The remaining probability for four distinct states is
+$(n-3+\gamma_2)/(n-1)$, uniformly distributed over
+$(n-2)(n-3)$ successor pairs. The Gram-entry sums for these three cases
+are $G_{ij}$, $\rho_i+\rho_j-2G_{ij}$, and
+$T_G-2\rho_i-2\rho_j+2G_{ij}$. Weighting these sums proves the formula.
+For $\gamma_2=0$ it reduces to the single-cycle mean even if there are
+several cycles of length at least three. Their target distributions and
+training trajectories need not be equal. The numerical script enumerates
+uniform conjugation for six cycle classes as an additional check.
+
+\paragraph{Executable checks.}
+\texttt{scripts/verify\_random\_cycle.py} enumerates all 5,912 single
+cycles for bank sizes three through eight. It checks the target mean,
+loss decomposition, and gradient identity with nonunit and zero teacher
+rows, the unrestricted-permutation identity through size seven, and
+finite-difference gradients. It also demonstrates that the realized
+cycle targets remain variable around their mean and checks the exact
+finite-bank correction norm, its normalized RMS value, the refined
+gradient bound and constant-row-mean examples. These finite examples
+validate arithmetic implementations of the proofs and are not additional
+molecular performance experiments.

@@ -1,0 +1,143 @@
+\section{When Can Relational Guidance Improve Prediction?}
+\label{sec:theory}
+The relevant question is how a relation target interacts with supervised
+estimation and a prediction task. We analyze this interaction in a fixed
+local model, then connect it to the nonlinear objective. The analysis
+specializes classical quadratic regularization and local sensitivity
+\citep{hoerl1970ridge,koh2017influence}; it does not assume that a smaller
+distillation loss guarantees a better TabPFN predictor.
+
+\input{sections/random_cycle}
+
+\subsection{From Molecular Relations to a Local Estimator}
+Let $m=n(n-1)$ and collect the ordered off-diagonal similarities into
+\begin{equation}
+ r(\theta)=\frac{(a_i(\theta)^\top a_j(\theta))_{i\ne j}}{\sqrt m},
+ \qquad t_P=\frac{(u_{\pi(i)}^\top u_{\pi(j)})_{i\ne j}}{\sqrt m}.
+ \label{eq:relation-vector}
+\end{equation}
+Then the full guidance loss is $\|r(\theta)-t_P\|^2$.
+Every permutation preserves the teacher spectrum and $\|t_P\|$.
+These invariances alone do not determine predictive risk
+(\cref{prop:alignment,prop:gram-insufficiency}).
+
+For $v\in\R^p$, use $r(\theta_{\rm ref}+v)\approx r_0+Jv$
+at a fixed reference, with $J\in\R^{m\times p}$.
+The parameter vector can include the temporary head; its columns in $J$
+are zero. Consider the following explicit quadratic statistical model:
+\begin{equation}
+ \widehat v_P=\argmin_v
+ \frac12\|v-v_*\|_H^2-\xi^\top(v-v_*)
+ +\frac\alpha2\|Jv-b_P\|^2,
+ \label{eq:quadratic-model}
+\end{equation}
+where $\alpha\ge0$, $H\succ0$, $b_P=t_P-r_0$, $\E\xi=0$, and
+$\operatorname{Cov}(\xi)=\sigma^2H$. All matrices, targets and assignments
+are fixed independently of this observation noise. Here $v_*$ is the
+noise-free supervised parameter, and $\|w\|_H^2=w^\top Hw$.
+The coefficient $\alpha=2\lambda$ matches the full squared guidance loss.
+The noise condition holds for full-rank homoscedastic linear least squares;
+it is an assumption for neural adaptation.
+
+Let $Q=\E_x[\ell(x)\ell(x)^\top]\succeq0$ describe a fixed linear
+prediction problem with error $\ell(x)^\top(\widehat v_P-v_*)$.
+It may describe a shifted input population. Define
+\begin{equation}
+ \begin{split}
+ V&=JH^{-1/2},\quad K=V^\top V,\quad S_\alpha=(I+\alpha K)^{-1},\\
+ M&=H^{-1/2}QH^{-1/2},\quad \delta_P=b_P-Jv_*.
+ \end{split}
+ \label{eq:theory-definitions}
+\end{equation}
+Positive definiteness is required on the analyzed parameter subspace;
+it is not asserted for the full overparameterized encoder.
+
+\begin{theorem}[Conditional prediction risk]
+\label{thm:risk}
+Under \cref{eq:quadratic-model}, the expected excess squared prediction
+error is exactly
+\begin{equation}
+ \begin{split}
+ \mathcal E_P(\alpha)
+ &=\sigma^2\tr(MS_\alpha^2)+\alpha^2\delta_P^\top W_\alpha\delta_P,\\
+ W_\alpha&=VS_\alpha MS_\alpha V^\top\succeq0.
+ \end{split}
+ \label{eq:risk-law}
+\end{equation}
+Consequently, at the same $\alpha>0$, assignment P improves over P'
+if and only if $\delta_P^\top W_\alpha\delta_P<
+\delta_{P'}^\top W_\alpha\delta_{P'}$.
+\end{theorem}
+
+The first term is identical for all donor assignments. Their ranking is
+determined by teacher mismatch after projection through supervised
+curvature and the prediction metric. That projection moves with $\alpha$,
+so the ranking holds at a weight and not across weights
+(\cref{app:theory-checks}). In particular, a difference in
+$\ker(V^\top)$ changes neither the fitted local estimator nor its risk.
+The teacher spectrum is the same for every assignment, so it cannot
+discriminate among them at all; donor Tanimoto does vary across assignments,
+but maximizing it is not the same as minimizing this projected mismatch. If
+same-molecule guidance has $V^\top\delta_D=0$, reassignment cannot improve
+its risk in this model.
+
+\begin{corollary}[Weak guidance and teacher bias]
+\label{cor:weak-guidance}
+If $\sigma^2\tr(MK)>0$, every fixed donor target improves on ordinary
+adaptation for sufficiently small positive $\alpha$, since
+\begin{equation}
+ \mathcal E'_P(0)=-2\sigma^2\tr(MK)<0.
+ \label{eq:weak-guidance}
+\end{equation}
+For a given $\alpha>0$, improvement holds exactly when
+\begin{equation}
+ \alpha^2\delta_P^\top W_\alpha\delta_P
+ <\sigma^2\tr\{M(I-S_\alpha^2)\}.
+ \label{eq:benefit-condition}
+\end{equation}
+\end{corollary}
+
+This separates noise reduction from teacher bias. Together with
+\cref{thm:cycle}, it provides two distinct explanations for a nontrivial
+random control: an exact geometric objective identity, and a conditional
+statistical shrinkage effect. It does not imply improvement at the
+executed weight $\lambda=1$.
+
+\paragraph{Three predictions.}
+The decomposition commits to outcomes in advance. \emph{(P1)} At fixed
+$\alpha$ the bias term $\alpha^2\delta_P^\top W_\alpha\delta_P$ grows with
+projected mismatch, so donors with no molecular relation to their
+recipients can violate \cref{eq:benefit-condition} and fall below ordinary
+adaptation, despite retaining the frame potential of
+\cref{eq:frame-potential}. \emph{(P2)} If $V^\top\delta_D=0$, no
+reassignment reduces risk below same-molecule guidance; donor Tanimoto
+never enters the criterion. \emph{(P3)} The risk is relative to the
+student's own supervised solution, so a better teacher used directly may
+still dominate. \Cref{sec:q1,sec:q2,sec:q3} test these in order;
+agreement supports the mechanism without verifying its assumptions for
+the executed nonlinear pipeline. \Cref{app:theory-risk} gives a finite sufficient interval, modewise optimal
+weights, and a counterexample when the noise condition fails.
+
+\subsection{Scope Beyond the Local Model}
+For a smooth supervised loss $S$, consider
+$S(\theta)+\alpha\|r(\theta)-t_P\|^2/2$.
+A local sensitivity result gives
+\[
+ \theta_P(\alpha)=\theta_0+
+ \alpha H_0^{-1}J_0^\top\{t_P-r(\theta_0)\}+O(\alpha^2).
+\]
+Here $H_0\succ0$ is supervised curvature and $J_0$ the relation Jacobian
+at a supervised stationary point. For a differentiable risk $\mathcal R$,
+the donor-dependent first-order term is $\alpha c^\top t_P$, with
+$c=J_0H_0^{-1}\nabla\mathcal R(\theta_0)$. This is a weighted
+\emph{pairwise} assignment criterion; Morgan donor selection instead
+optimizes a sum of individual state--donor similarities. The two objectives
+need not agree. We never use test-risk gradients to choose donors.
+
+\Cref{app:selection,app:nonlinear} give a fixed-family selection bound,
+full nonlinear assumptions, and a quantitative approximation error; the
+selection rule is a theoretical extension, not an executed algorithm, and
+clipping can violate local smoothness. Equal normalized Grams leave raw
+magnitudes unidentified---\cref{prop:gram-insufficiency} constructs
+equal-Gram features with different optimal risks---and neither result
+guarantees accuracy of the nonlinear TabPFN readout.

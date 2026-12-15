@@ -1,0 +1,487 @@
+\subsection{The relation Jacobian of the implemented representation}
+\label{app:jacobian}
+The local analysis uses the same normalized off-diagonal cosine vector as
+the training objective. For $m=n(n-1)$, its Jacobian row for an ordered
+pair is
+\begin{equation}
+ J_{ij}=m^{-1/2}\{a_j^\top Da_i+a_i^\top Da_j\},\qquad i\ne j.
+ \label{eq:actual-jacobian}
+\end{equation}
+Write $D_s=\operatorname{diag}(s_0)$ and let $D_{c,i}$ be diagonal with
+entry one inside the clipping interval and zero outside it. At points
+away from clipping thresholds,
+\[
+ Dz_i=D_{c,i}D_s^{-1}Df_\theta(x_i),\qquad
+ Da_i=\begin{cases}
+ (I-a_ia_i^\top)Dz_i/\|z_i\|,&\|z_i\|>\varepsilon,\\
+ Dz_i/\varepsilon,&\|z_i\|<\varepsilon,
+ \end{cases}\quad \varepsilon=10^{-6}.
+\]
+The formulas exclude norm-floor equality, activation switches and clipping
+thresholds when classical derivatives are required. They show explicitly
+how the local operator depends on the encoder, normalization and eligible
+states. Teacher vectors and assignments have no parameter derivatives.
+If the parameterization also contains the supervised head, its columns
+in $J$ vanish. This Jacobian is not the frozen teacher Gram matrix.
+
+\subsection{Exact conditional risk and its assumptions}
+\label{app:theory-risk}
+The statistical model in \cref{eq:quadratic-model} is conditional on fixed
+input-dependent quantities $H,J,b_P,Q,v_*$. In particular, none of them
+is selected using the same random noise $\xi$ being averaged. The result
+requires finite second moments, not Gaussianity. It is a well-specified
+linear prediction model for the local parameter $v$; it does not assume
+that the nonlinear molecular predictor is globally linear or that its
+epoch-20 checkpoint is an exact minimizer.
+
+\paragraph{A concrete finite-sample instance.}
+Let $y=Xv_*+\epsilon$, where $X\in\R^{N\times p}$ has full column rank,
+$\E\epsilon=0$ and $\operatorname{Cov}(\epsilon)=\tau^2I$. For the normalized
+least-squares loss $\|Xv-y\|^2/(2N)$,
+\[
+ H=X^\top X/N,\qquad \xi=X^\top\epsilon/N,\qquad
+ \operatorname{Cov}(\xi)=(\tau^2/N)H.
+\]
+Thus $\sigma^2=\tau^2/N$ in the theorem. For prediction on an independent
+input population with feature vector $\ell(x)$ and conditional mean
+$\ell(x)^\top v_*$, $Q=\E_x\ell(x)\ell(x)^\top$ gives the excess squared
+risk. Irreducible test-label noise, if present, adds a common constant.
+The distribution of $x$ may differ from the training design, provided this
+same parameter specifies the conditional mean and $Q$ is finite.
+The setting does not cover arbitrary changes in the label function.
+
+\paragraph{Proof of Theorem~\ref{thm:risk}.}
+Let $e=\widehat v_P-v_*$ and $\delta_P=b_P-Jv_*$. The first-order
+optimality equation, with a positive-definite coefficient matrix, is
+\[
+ (H+\alpha J^\top J)e=\xi+\alpha J^\top\delta_P.
+\]
+Set $q=H^{-1/2}\xi$. Then $\E q=0$, $\operatorname{Cov}(q)=\sigma^2I$, and
+\begin{equation}
+ H^{1/2}e=S_\alpha(q+\alpha V^\top\delta_P).
+ \label{eq:whitened-solution}
+\end{equation}
+Writing $z=H^{1/2}e$ and $M=H^{-1/2}QH^{-1/2}$, so that $e^\top Qe=z^\top Mz$,
+and substituting \cref{eq:whitened-solution},
+\[
+ \E z^\top Mz=\E q^\top S_\alpha MS_\alpha q
+ +\alpha^2\delta_P^\top VS_\alpha MS_\alpha V^\top\delta_P,
+\]
+since the cross term is linear in $q$ and $\E q=0$. With
+$\operatorname{Cov}(q)=\sigma^2I$ the first expectation is
+$\sigma^2\tr(S_\alpha MS_\alpha)$, giving
+\[
+ \mathcal E_P(\alpha)=\sigma^2\tr(S_\alpha MS_\alpha)
+ +\alpha^2\delta_P^\top VS_\alpha MS_\alpha V^\top\delta_P.
+\]
+Cyclicity of the trace yields \cref{eq:risk-law}. No commutation between
+$M$ and $S_\alpha$ is required. Subtracting the expression for a second
+fixed assignment cancels the common variance term. This proves the exact
+ranking criterion.
+
+\paragraph{What a permutation changes after projection.}
+Set $r_*=r_0+Jv_*$. Although all permutations satisfy
+$\|t_P\|=\|t_{P'}\|$, in general they do not satisfy
+$t_P^\top W_\alpha t_P=t_{P'}^\top W_\alpha t_{P'}$. Indeed,
+\begin{align}
+ \frac{\mathcal E_P-\mathcal E_{P'}}{\alpha^2}
+ &=t_P^\top W_\alpha t_P-t_{P'}^\top W_\alpha t_{P'}
+ -2r_*^\top W_\alpha(t_P-t_{P'}).
+ \label{eq:weighted-donor-ranking}
+\end{align}
+The projection need not preserve the equal-energy cancellation present
+in the unweighted Gram loss. $W_\alpha$ has rank at most
+$\min\{\operatorname{rank}(J),\operatorname{rank}(Q)\}$.
+For $d=t_P-t_{P'}$, polarization also gives the stability inequality
+\begin{equation}
+ |\mathcal E_P-\mathcal E_{P'}|
+ \le\alpha^2\|W_\alpha^{1/2}d\|
+ \big(\|W_\alpha^{1/2}\delta_P\|
+      +\|W_\alpha^{1/2}\delta_{P'}\|\big).
+ \label{eq:risk-donor-stability}
+\end{equation}
+If $V^\top d=0$, the two solutions in
+\cref{eq:whitened-solution} agree for every noise realization, not just
+in expectation. If $V^\top\delta_D=0$, D has no bias term and no other
+assignment at the same weight can have smaller risk. This is a condition
+on the teacher's projected mismatch, not a statement that the empirical
+MiniMol teacher is unbiased.
+
+\paragraph{Proof of Corollary~\ref{cor:weak-guidance}.}
+Since $S_0=I$ and $S'_0=-K$, differentiating the variance term gives
+$-2\sigma^2\tr(MK)$. The derivative of the squared-bias term is zero at
+the origin. Continuity gives strict improvement for sufficiently small
+positive weights when this trace is positive. For any finite positive
+weight, subtracting $\mathcal E_P(0)=\sigma^2\tr M$ proves
+\cref{eq:benefit-condition}. The assertion holds for each fixed donor
+and, because the permutation family is finite, for a sufficiently small
+common interval across that family. It is not a statement about a
+target chosen adaptively from noisy labels.
+
+\paragraph{An explicit sufficient interval.}
+Let $a=\tr(MK)>0$, $k=\|K\|_{\rm op}>0$, and
+$d_P=\|M\|_{\rm op}\|V^\top\delta_P\|^2$. Functional calculus for the
+positive-semidefinite matrix $K$ gives
+\[
+ I-S_\alpha^2=(2\alpha K+\alpha^2K^2)S_\alpha^2
+ \succeq\frac{2\alpha K}{(1+\alpha k)^2},\qquad
+ \delta_P^\top W_\alpha\delta_P\le d_P.
+\]
+Therefore $\alpha(1+\alpha k)^2d_P<2\sigma^2a$ is sufficient for strict
+improvement. If $d_P>0$, one convenient interval is
+\[
+ 0<\alpha<\min\{1/k,\ \sigma^2a/(2d_P)\}.
+\]
+If $d_P=0$, the bias is zero and every finite $\alpha>0$ strictly reduces
+the variance whenever $\sigma^2a>0$. Replacing $d_P$ by its maximum over
+the finite donor family gives a common sufficient interval.
+
+\paragraph{Modewise tradeoff and sample size.}
+For $M=I$ and a thin singular-value decomposition
+$V=L\operatorname{diag}(\sqrt{\kappa_1},\ldots,
+\sqrt{\kappa_r})R^\top$, set $\eta_j=(L^\top\delta_P)_j$. Then
+\begin{equation}
+ \mathcal E_P(\alpha)=\sigma^2(p-r)+
+ \sum_{j=1}^r\frac{\sigma^2+\alpha^2\kappa_j\eta_j^2}
+ {(1+\alpha\kappa_j)^2}.
+ \label{eq:modewise-risk}
+\end{equation}
+Each guided summand has derivative
+$2\kappa_j(\alpha\eta_j^2-\sigma^2)/(1+\alpha\kappa_j)^3$.
+For nonzero $\eta_j$, its unique minimum is at
+$\alpha_j^*=\sigma^2/\eta_j^2$; for zero mismatch it decreases to zero.
+There need not be one scalar weight that minimizes every direction.
+In the least-squares instance above, $\sigma^2=\tau^2/N$, so a biased
+teacher's modewise optimal weight shrinks with sample size when the
+other quantities remain fixed. This describes a conditional sequence
+of models, not a claimed scaling law for the molecular experiments.
+
+\paragraph{The ranking itself can move with the weight.}
+\Cref{thm:risk} ranks assignments at a \emph{given} $\alpha$, and
+$W_\alpha=VS_\alpha MS_\alpha V^\top$ moves with $\alpha$, so two fixed
+mismatch vectors need not keep their order as the guidance weight changes.
+When $\delta_{P'}=c\,\delta_P$ the ordering is weight-free, since
+$W_\alpha\succeq0$ scales both sides alike; in general it is not. Take
+$H=Q=I$ and $K=\diag(1,10)$, one assignment placing its whole mismatch in
+the soft mode and the other in the stiff one. The variance term is common
+to both, and the two bias terms cross at $\alpha=1/\sqrt{10}$: below that
+weight the soft-mode assignment has the lower risk and above it the
+stiff-mode one does, because $S_\alpha$ shrinks the stiff mode harder as
+the weight grows. A weight-indexed family of rankings is therefore what
+the theorem delivers. That one assignment dominates another at
+\emph{every} weight is an additional assumption about mismatch geometry,
+not a consequence of \cref{eq:risk-law}.
+
+\paragraph{Why the noise assumption matters.}
+For arbitrary $\Gamma=\operatorname{Cov}(H^{-1/2}\xi)$, the variance is
+$\tr(MS_\alpha\Gamma S_\alpha)$, whose derivative at zero is
+$-\tr\{M(K\Gamma+\Gamma K)\}$. This quantity need not be negative.
+For example, take $H=I$, $J=(1,0)$, $Q=\mathbf1\mathbf1^\top$,
+$v_*=0$, $b=0$, and $\xi=(Z,-2Z)$ with $\E Z=0$, $\E Z^2=1$.
+The teacher is exactly correct, but
+\[
+ \mathcal E(\alpha)=\left(2-\frac1{1+\alpha}\right)^2
+ >1=\mathcal E(0)\qquad (\alpha>0).
+\]
+Here shrinkage removes a beneficial noise cancellation between the two
+coordinates. Multitask weighting, model misspecification, data-dependent
+local matrices and teacher/label-noise dependence also require separate
+analysis; they cannot be silently covered by \cref{thm:risk}.
+
+\subsection{Observable score differences and finite-family selection}
+\label{app:selection}
+The results here concern a common weight $\alpha$ and fixed
+$H,J,Q,\{b_P:P\in\mathcal P\}$. They do not justify optimizing teacher
+parameters, generating additional targets from the same labels, or
+searching over weights using the uncorrected score in
+\cref{eq:donor-score}.
+
+\paragraph{Selection rule and guarantee.}
+The risk criterion contains the unknown $v_*$. However, its differences
+admit an observable score. Let $\widehat v_0$ be the ordinary estimate,
+$\widehat\delta_P=b_P-J\widehat v_0$, and fix $\alpha>0$.
+For a fixed finite family $\mathcal P$ of $N_\pi\ge2$ targets, use
+\begin{equation}
+ s_P=\alpha^2\widehat\delta_P^\top W_\alpha\widehat\delta_P,
+ \qquad \widehat P\in\argmin_{P\in\mathcal P}s_P.
+ \label{eq:donor-score}
+\end{equation}
+This specializes unbiased risk estimation \citep{stein1981risk} to targets
+with a common estimation operator. It uses training responses and the
+fixed prediction metric $Q$, without query labels.
+
+\begin{theorem}[Finite-family selection guarantee]
+\label{thm:selection}
+Under \cref{thm:risk}, score differences are unbiased:
+$\E(s_P-s_{P'})=\mathcal E_P-\mathcal E_{P'}$.
+Additionally suppose $q=H^{-1/2}\xi$ is $\nu$-sub-Gaussian.
+Choose $P_0\in\mathcal P$ and set
+$B_\alpha=\max_{P\in\mathcal P}
+\|MS_\alpha V^\top(b_P-b_{P_0})\|$.
+For $0<\eta<1$, with probability at least $1-\eta$,
+\begin{equation}
+ L_{\widehat P}(\xi)\le\min_{P\in\mathcal P}L_P(\xi)
+ +4\alpha\nu B_\alpha\sqrt{2\log\frac{2(N_\pi-1)}\eta},
+ \label{eq:selection-oracle}
+\end{equation}
+where $L_P(\xi)=\|\widehat v_P-v_*\|_Q^2$ is the prediction loss for
+that realized training noise.
+\end{theorem}
+
+The bound permits selection and fitting with the same observation noise;
+its proof controls all pairwise contrasts simultaneously. It does not
+assert that the selected score remains unbiased. The family, matrices and
+weight must be fixed before that noise. This theoretical selection rule
+was not used in M52 or M53; evaluating its operators at molecular scale
+is a separate experimental question.
+
+
+\paragraph{Unbiased comparison.}
+The ordinary estimate satisfies
+$\widehat v_0=v_*+H^{-1/2}q$, so
+$\widehat\delta_P=\delta_P-Vq$. Expanding its score gives
+\[
+ s_P=\alpha^2\delta_P^\top W_\alpha\delta_P
+ -2\alpha^2q^\top V^\top W_\alpha\delta_P
+ +\alpha^2q^\top V^\top W_\alpha Vq.
+\]
+The last term is common across targets. Taking a difference and expectation
+proves the first assertion of \cref{thm:selection}. More precisely,
+\begin{align}
+ (s_P-s_{P'})-(\mathcal E_P-\mathcal E_{P'})
+ &=-2\alpha^2q^\top V^\top W_\alpha(b_P-b_{P'}),\\
+ \operatorname{Var}(s_P-s_{P'})
+ &=4\alpha^4\sigma^2
+ \|V^\top W_\alpha(b_P-b_{P'})\|^2.
+ \label{eq:score-difference-variance}
+\end{align}
+The variance contains only known target differences and the noise scale,
+not the unknown supervised truth. A fully unbiased risk estimate for each
+fixed target is
+\begin{equation}
+ \widehat{\mathcal E}_P=
+ \sigma^2\tr(MS_\alpha^2)+s_P
+ -\alpha^2\sigma^2\tr(W_\alpha VV^\top).
+ \label{eq:unbiased-risk}
+\end{equation}
+The correction is common only at fixed $\alpha$ and fixed operators.
+Unbiasedness for fixed candidates does not establish unbiasedness after
+selecting a candidate.
+
+\paragraph{A pathwise identity.}
+With the \emph{same} $q$ used for all fitted candidates, expanding their
+actual losses yields
+\[
+ L_P(q)-L_{P_0}(q)=\mathcal E_P-\mathcal E_{P_0}
+ +2\alpha q^\top S_\alpha MS_\alpha V^\top(b_P-b_{P_0}).
+\]
+Using $\alpha V^\top W_\alpha+S_\alpha MS_\alpha V^\top
+=(\alpha K+I)S_\alpha MS_\alpha V^\top
+=MS_\alpha V^\top$ gives
+\begin{equation}
+ (s_P-s_{P_0})-(L_P(q)-L_{P_0}(q))
+ =-2\alpha q^\top MS_\alpha V^\top(b_P-b_{P_0}).
+ \label{eq:selection-pathwise}
+\end{equation}
+Thus selection can be analyzed without confusing fixed-candidate expected
+risk with the loss of an adaptively selected fitted estimator.
+
+\paragraph{Proof of the probability bound.}
+The assumption $q$ is $\nu$-sub-Gaussian means
+$\E\exp(h^\top q)\le\exp(\nu^2\|h\|^2/2)$ for every vector $h$.
+For Gaussian $q\sim\mathcal N(0,\sigma^2I)$ one can take $\nu=\sigma$.
+The standard Chernoff argument applied to each linear form in
+\cref{eq:selection-pathwise}, followed by a union bound over $N_\pi-1$
+nonreference candidates, shows that with probability at least $1-\eta$
+all these contrasts have absolute error at most
+\[
+ \epsilon_\eta=2\alpha\nu B_\alpha
+ \sqrt{2\log\{2(N_\pi-1)/\eta\}}.
+\]
+If $B_\alpha=0$, every contrast is exact and the conclusion holds with
+zero error. On this event, let $P^*$ minimize the realized $L_P(q)$.
+Since $s_{\widehat P}\le s_{P^*}$,
+\[
+ L_{\widehat P}-L_{P_0}\le s_{\widehat P}-s_{P_0}+\epsilon_\eta
+ \le s_{P^*}-s_{P_0}+\epsilon_\eta
+ \le L_{P^*}-L_{P_0}+2\epsilon_\eta.
+\]
+This proves \cref{eq:selection-oracle}. It is a conditional guarantee for
+the local estimator family, including selection on the same noise used
+for fitting. It neither certifies the nonlinear TabPFN pipeline nor
+licenses use of test labels to estimate $Q$ or construct candidates.
+
+\subsection{Nonlinear sensitivity and approximation error}
+\label{app:nonlinear}
+\input{sections/nonlinear_statement}
+
+\paragraph{Proof of Theorem~\ref{thm:nonlinear}.}
+Define
+$\Psi_P(\theta,\alpha)=\nabla S(\theta)+
+\alpha Dr(\theta)^\top(r(\theta)-t_P)$.
+At $(\theta_0,0)$ this vector is zero and its derivative in $\theta$ is
+$H_0\succ0$. The implicit-function theorem gives a $C^2$ stationary
+branch for small $\alpha$. By continuity its Hessian remains positive
+definite, so it consists of strict local minima. Differentiating
+$\Psi_P(\theta_P(\alpha),\alpha)=0$ at zero gives
+\[
+ H_0\theta'_P(0)+J_0^\top(r(\theta_0)-t_P)=0.
+\]
+Taylor expansion proves \cref{eq:local-response}. Applying the chain
+rule to a $C^2$ risk $\mathcal R$ gives
+\begin{equation}
+ \mathcal R(\theta_P(\alpha))=
+ \mathcal R(\theta_0)-\alpha c^\top r(\theta_0)
+ +\alpha c^\top t_P+O(\alpha^2),\quad
+ c=J_0H_0^{-1}\nabla\mathcal R(\theta_0).
+ \label{eq:nonlinear-risk-influence}
+\end{equation}
+The pair weights are $C_{ij}=c_{ij}/\sqrt{n(n-1)}$, so the
+donor-dependent term is
+$\sum_{i\ne j}C_{ij}u_{\pi(i)}^\top u_{\pi(j)}$.
+This is a quadratic assignment expression in the permutation, involving
+pairs of donor choices. The implemented linear assignment instead
+optimizes the sum of individual structural similarities. The theorem
+does not say that the latter solves the former. A validation-based
+approximation to the influence weights would be a different algorithm,
+requiring a separately specified experiment.
+
+The statistical reference in \cref{thm:risk} is fixed before drawing
+noise, whereas $\theta_0$ here is a stationary point of one realized
+supervised objective. The two theorems have different conditioning.
+Using a label-fitted $H_0$ inside the statistical theorem without checking
+its noise assumptions would be invalid. Likewise, the branch describes
+converged local minima; it is not a claim about the finite-epoch AdamW
+trajectory used in M52 or M53.
+
+\begin{theorem}[A quantitative local approximation bound]
+\label{thm:remainder}
+Fix a reference $\theta_c$, a target $t$ and $\alpha\ge0$.
+On a convex neighborhood containing $\theta_c$,
+suppose $\nabla^2S$ is $L_S$-Lipschitz, $Dr$ is $L_r$-Lipschitz, and
+$F=S+\alpha\|r-t\|^2/2$ is $\mu$-strongly convex.
+Let $g_c=\nabla S(\theta_c)$, $H_c=\nabla^2S(\theta_c)$ and
+$J_c=Dr(\theta_c)$. Let $v_L$ minimize
+\[
+ g_c^\top v+\tfrac12v^\top H_cv+
+ \tfrac\alpha2\|r(\theta_c)+J_cv-t\|^2,
+\]
+with $H_c+\alpha J_c^\top J_c\succ0$. Assume both $\theta_c+v_L$ and
+an interior stationary point $\theta_N$ of $F$ lie in the neighborhood.
+Writing $d=\|v_L\|$ and $e_L=r(\theta_c)+J_cv_L-t$,
+\begin{equation}
+ \|\theta_N-(\theta_c+v_L)\|
+ \le\frac1\mu\left[
+ \frac{L_Sd^2}{2}
+ +\alpha L_r d\|e_L\|
+ +\frac{\alpha L_r d^2}{2}(\|J_c\|_{\rm op}+L_rd)
+ \right].
+ \label{eq:remainder-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Taylor's theorem gives
+$\|\nabla S(\theta_c+v_L)-g_c-H_cv_L\|\le L_Sd^2/2$ and
+$\|r(\theta_c+v_L)-r(\theta_c)-J_cv_L\|\le L_rd^2/2$.
+Also $\|Dr(\theta_c+v_L)-J_c\|\le L_rd$.
+Subtract the vanishing gradient of the local quadratic model from
+$\nabla F(\theta_c+v_L)$. Bound the guidance difference as
+\[
+ \|(Dr-J_c)^\top e_L+
+ Dr^\top\{r-r(\theta_c)-J_cv_L\}\|
+ \le L_rd\|e_L\|+(\|J_c\|+L_rd)L_rd^2/2.
+\]
+Strong monotonicity of $\nabla F$ and $\nabla F(\theta_N)=0$ imply
+$\mu\|\theta_N-(\theta_c+v_L)\|\le
+\|\nabla F(\theta_c+v_L)\|$, proving the result.
+\end{proof}
+
+If the supervised reference is stationary, its Hessian is positive
+definite and the target is fixed, then $d=O(\alpha)$; the bound is
+$O(\alpha^2)$ under uniform local constants. A risk functional with
+local Lipschitz constant $L_{\mathcal R}$ inherits at most
+$L_{\mathcal R}$ times the parameter discrepancy. None of these constants
+has been estimated for the molecular pipeline. Large residuals,
+activation changes, weak curvature or departure from the neighborhood
+can make the bound uninformative.
+
+\subsection{A limit of cosine-Gram guarantees}
+\label{app:gram-identification}
+\begin{proposition}[Identical normalized geometry, different prediction risk]
+\label{prop:gram-insufficiency}
+There are two raw-feature representations with identical normalized
+Gram matrices on the entire population, for which the optimal squared
+prediction risks differ, even after context-wise feature standardization.
+\end{proposition}
+\begin{proof}
+Let three states have equal probability and deterministic labels
+$(0,-1,1)$. In one dimension set the raw student representations to
+$f_0=(-1,1,1)$ and $f_1=(-1,1,2)$. With a fixed encoder-training
+normalization of zero mean and unit scale, neither is clipped and both
+have normalized rows $a=(-1,1,1)$. A teacher bank with raw rows
+$(-2,\tfrac12,\tfrac32)$ is already mean-centered; feature standardization
+followed by row normalization yields the same $a$. Both students therefore
+have zero off-diagonal Gram mismatch to this teacher on the full population.
+For $f_0$, the last two labels are indistinguishable. Their optimal common
+prediction is zero, giving squared risk $2/3$. For $f_1$, all states are
+distinct and an unrestricted predictor has zero risk. The raw teacher
+features likewise permit zero risk. Context-wise standardization is an
+invertible affine transformation when the feature variance is nonzero,
+so it preserves both the collision in $f_0$ and the distinction in $f_1$.
+The fixed encoder-training scaler can have been fitted at a different
+initialization, as in the implemented procedure.
+\end{proof}
+This construction concerns the information controlled by the loss, not
+a measured failure of TabPFN. Normalized Gram equality constrains neither
+state-dependent radii nor a coordinate-dependent predictor. It precludes
+a distribution-free downstream guarantee based solely on cosine-Gram
+matching. A useful prediction theorem must additionally control the
+learning operator or the feature-to-prediction map, as the assumptions
+in \cref{thm:risk,thm:nonlinear} do.
+
+\subsection{Checkable implications and illustrative verification}
+\label{app:theory-checks}
+The analysis yields concrete diagnostics. The variance term is common
+across donor targets only when the local matrices and noise model are
+shared; nonlinear trajectory-dependent curvature can break this
+separation. Relative donor quality depends on projected mismatch, so
+mean fingerprint similarity is insufficient to establish it. A correct
+same-molecule target cannot be improved by reassignment in the fixed
+local model. Finally, the useful weight depends on teacher bias and
+observation noise. These are conditional predictions to test, not
+quantities inferred from the benchmark task-win counts.
+
+The accompanying numerical script checks the exact risk identity using
+finite-support noise with covariance $\sigma^2I$, the ranking and
+null-space identities, unbiased score contrasts and their exact variances,
+the pathwise selection identity, derivatives, the correlated-noise
+counterexample, the weight-dependent ranking and its crossing weight, and the nonlinear local approximation on a small smooth model. It also
+generates \cref{fig:theory-risk} from a six-state cosine representation.
+These are mathematical illustrations and implementation checks, separate
+from the molecular experiments. The script never changes a benchmark
+prediction or selects a molecular hyperparameter.
+
+For the figure, unit-circle representations are
+$a_i(\theta)=(\cos\theta_i,\sin\theta_i)$, with reference and noiseless
+parameter $\theta_*=(-1.1,-0.9,0.1,0.3,1.5,1.8)$.
+The relation vector contains $\cos(\theta_i-\theta_j)/\sqrt{30}$.
+We fix its Jacobian at $\theta_*$, set $H=Q=I_6$ and $\sigma^2=0.02$,
+and use teacher relations at $\theta_*$.
+Nearby donors swap $(1,2)$, $(3,4)$ and $(5,6)$; the seeded random cycle
+is $(1\ 3\ 6\ 2\ 4\ 5)$. The ordinary-estimator risk is $6\sigma^2=0.12$.
+This parameter-risk illustration does not simulate TabPFN or fit molecules.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/theory_risk.pdf}
+\caption{Illustrative local model, not molecular benchmark results.
+Left, exact risk for identical, nearby and random-cycle donor targets in
+a fixed six-state cosine model. The ordinary estimator has risk ratio one.
+Right, decomposition for the random-cycle target into variance and squared
+bias. Weak guidance can reduce risk even for this target, while larger
+weights can make its mismatch dominate. All curves use fixed inputs and
+the analytic formula in \cref{thm:risk}; an exact second-moment quadrature
+independently reproduces the displayed values.}
+\label{fig:theory-risk}
+\end{figure}

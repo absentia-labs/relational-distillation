@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "matrix_identities": {
+    "quadratic_system_cases": 18,
+    "max_exact_risk_error": 1.7763568394002505e-14,
+    "max_derivative_error": 2.003095467273397e-10,
+    "max_null_space_parameter_error": 4.882930750227161e-16
+  },
+  "selection_identities": {
+    "realized_selection_cases": 78,
+    "max_absolute_errors": {
+      "pathwise_identity": 2.842170943040401e-14,
+      "unbiased_risk": 1.7763568394002505e-15,
+      "unbiased_contrast": 3.552713678800501e-15,
+      "contrast_variance": 2.842170943040401e-14
+    },
+    "largest_regret_to_deterministic_bound_ratio": 0.6423770467365291,
+    "note": "The sub-Gaussian probability bound is analytic, not inferred from simulations."
+  },
+  "nonlinear_checks": {
+    "local_approximation": [
+      {
+        "alpha": 0.02,
+        "local_quadratic_error": 4.185609395661076e-07,
+        "proved_upper_bound": 1.4286261199235794e-05,
+        "first_order_error": 3.3875330650930315e-06,
+        "first_order_error_over_alpha_squared": 0.008468832662732578
+      },
+      {
+        "alpha": 0.01,
+        "local_quadratic_error": 1.0502847673154768e-07,
+        "proved_upper_bound": 3.428400441224979e-06,
+        "first_order_error": 8.479215706225757e-07,
+        "first_order_error_over_alpha_squared": 0.008479215706225757
+      },
+      {
+        "alpha": 0.005,
+        "local_quadratic_error": 2.630586291522104e-08,
+        "proved_upper_bound": 8.403031126551667e-07,
+        "first_order_error": 2.1211040480751496e-07,
+        "first_order_error_over_alpha_squared": 0.008484416192300599
+      },
+      {
+        "alpha": 0.0025,
+        "local_quadratic_error": 6.58257220177915e-09,
+        "proved_upper_bound": 2.0803996244816915e-07,
+        "first_order_error": 5.3043866676427646e-08,
+        "first_order_error_over_alpha_squared": 0.008487018668228423
+      }
+    ],
+    "risk_derivative_predicted": -0.03527634375363782,
+    "risk_derivative_finite_difference": -0.03527634373501343,
+    "cosine_jacobian_max_error": 3.598787934322445e-11
+  },
+  "counterexamples": {
+    "correlated_noise_risk_ordinary": 1.0,
+    "correlated_noise_guided_risks": {
+      "0.001": 1.0019990000009977,
+      "0.1": 1.190082644628099,
+      "1.0": 2.25,
+      "10.0": 3.6446280991735542
+    },
+    "zero_cosine_loss_bayes_risks": [
+      0.6666666666666666,
+      0.0
+    ],
+    "alpha_dependent_ranking": {
+      "curvature_eigenvalues": [
+        1.0,
+        10.0
+      ],
+      "risks_by_alpha": {
+        "0.1": {
+          "soft_mode_mismatch_risk": 0.06208677685950413,
+          "stiff_mode_mismatch_risk": 0.07882231404958678,
+          "lower_risk": "soft"
+        },
+        "1.0": {
+          "soft_mode_mismatch_risk": 0.26291322314049587,
+          "stiff_mode_mismatch_risk": 0.09555785123966941,
+          "lower_risk": "stiff"
+        }
+      },
+      "crossing_alpha": 0.31622776601683794,
+      "ranking_is_alpha_dependent": true
+    }
+  },
+  "illustration": {
+    "kind": "Illustrative local model; not molecular benchmark data",
+    "angles": [
+      -1.1,
+      -0.9,
+      0.1,
+      0.3,
+      1.5,
+      1.8
+    ],
+    "sigma_squared": 0.02,
+    "nearby_permutation": [
+      1,
+      0,
+      3,
+      2,
+      5,
+      4
+    ],
+    "random_cycle": [
+      2,
+      3,
+      5,
+      4,
+      0,
+      1
+    ],
+    "risk_quadrature_max_error": 3.1086244689504383e-15
+  },
+  "scope": "Numerical checks supplement the analytic proofs. They are not additional molecular experiments or validation of the local assumptions for TabPFN."
+}

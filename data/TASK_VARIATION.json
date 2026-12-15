@@ -1,0 +1,291 @@
+{
+  "analysis": "Task-level and seed-level uncertainty for the benchmark win counts",
+  "arms_available": [
+    "B",
+    "C",
+    "C0",
+    "D",
+    "F1",
+    "F3",
+    "R",
+    "S"
+  ],
+  "contrasts": {
+    "C_vs_C0": {
+      "better_arm_if_positive": "C",
+      "compared_against": "C0",
+      "share_of_draws_above_half": 1.0,
+      "task_only_ci": [
+        0.6379310344827587,
+        0.8620689655172413
+      ],
+      "task_only_width": 0.22413793103448265,
+      "task_only_width_tasks": 13,
+      "task_wins_out_of_58": 44,
+      "two_level_ci": [
+        0.6379310344827587,
+        0.8620689655172413
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.7586206896551724,
+      "two_level_width": 0.22413793103448265,
+      "two_level_width_tasks": 13,
+      "win_fraction": 0.7586206896551724
+    },
+    "C_vs_D": {
+      "better_arm_if_positive": "C",
+      "compared_against": "D",
+      "share_of_draws_above_half": 0.0546,
+      "task_only_ci": [
+        0.29310344827586204,
+        0.5344827586206896
+      ],
+      "task_only_width": 0.24137931034482757,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 24,
+      "two_level_ci": [
+        0.27586206896551724,
+        0.5344827586206896
+      ],
+      "two_level_excludes_half": false,
+      "two_level_median": 0.41379310344827586,
+      "two_level_width": 0.2586206896551724,
+      "two_level_width_tasks": 15,
+      "win_fraction": 0.41379310344827586
+    },
+    "C_vs_F3": {
+      "better_arm_if_positive": "C",
+      "compared_against": "F3",
+      "share_of_draws_above_half": 0.9799,
+      "task_only_ci": [
+        0.5862068965517241,
+        0.8275862068965517
+      ],
+      "task_only_width": 0.24137931034482762,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 41,
+      "two_level_ci": [
+        0.5172413793103449,
+        0.7586206896551724
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.6379310344827587,
+      "two_level_width": 0.2413793103448275,
+      "two_level_width_tasks": 14,
+      "win_fraction": 0.7068965517241379
+    },
+    "C_vs_R": {
+      "better_arm_if_positive": "C",
+      "compared_against": "R",
+      "share_of_draws_above_half": 0.9868,
+      "task_only_ci": [
+        0.5689655172413793,
+        0.8103448275862069
+      ],
+      "task_only_width": 0.2413793103448275,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 40,
+      "two_level_ci": [
+        0.5172413793103449,
+        0.7758620689655172
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.6551724137931034,
+      "two_level_width": 0.2586206896551724,
+      "two_level_width_tasks": 15,
+      "win_fraction": 0.6896551724137931
+    },
+    "C_vs_selected_F": {
+      "better_arm_if_positive": "C",
+      "compared_against": "selected_F",
+      "share_of_draws_above_half": 0.9868,
+      "task_only_ci": [
+        0.603448275862069,
+        0.8448275862068966
+      ],
+      "task_only_width": 0.24137931034482762,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 42,
+      "two_level_ci": [
+        0.5172413793103449,
+        0.7758620689655172
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.6551724137931034,
+      "two_level_width": 0.2586206896551724,
+      "two_level_width_tasks": 15,
+      "win_fraction": 0.7241379310344828
+    },
+    "D_vs_C": {
+      "better_arm_if_positive": "D",
+      "compared_against": "C",
+      "share_of_draws_above_half": 0.9062,
+      "task_only_ci": [
+        0.46551724137931033,
+        0.7068965517241379
+      ],
+      "task_only_width": 0.24137931034482757,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 34,
+      "two_level_ci": [
+        0.46551724137931033,
+        0.7241379310344828
+      ],
+      "two_level_excludes_half": false,
+      "two_level_median": 0.5862068965517241,
+      "two_level_width": 0.25862068965517243,
+      "two_level_width_tasks": 15,
+      "win_fraction": 0.5862068965517241
+    },
+    "D_vs_F3": {
+      "better_arm_if_positive": "D",
+      "compared_against": "F3",
+      "share_of_draws_above_half": 0.9969,
+      "task_only_ci": [
+        0.6379310344827587,
+        0.8620689655172413
+      ],
+      "task_only_width": 0.22413793103448265,
+      "task_only_width_tasks": 13,
+      "task_wins_out_of_58": 44,
+      "two_level_ci": [
+        0.5689655172413793,
+        0.8103448275862069
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.6896551724137931,
+      "two_level_width": 0.2413793103448275,
+      "two_level_width_tasks": 14,
+      "win_fraction": 0.7586206896551724
+    },
+    "D_vs_selected_F": {
+      "better_arm_if_positive": "D",
+      "compared_against": "selected_F",
+      "share_of_draws_above_half": 0.9998,
+      "task_only_ci": [
+        0.6724137931034483,
+        0.8793103448275862
+      ],
+      "task_only_width": 0.2068965517241379,
+      "task_only_width_tasks": 12,
+      "task_wins_out_of_58": 45,
+      "two_level_ci": [
+        0.5862068965517241,
+        0.8275862068965517
+      ],
+      "two_level_excludes_half": true,
+      "two_level_median": 0.7068965517241379,
+      "two_level_width": 0.24137931034482762,
+      "two_level_width_tasks": 14,
+      "win_fraction": 0.7758620689655172
+    },
+    "R_vs_F3": {
+      "better_arm_if_positive": "R",
+      "compared_against": "F3",
+      "share_of_draws_above_half": 0.1152,
+      "task_only_ci": [
+        0.3275862068965517,
+        0.5689655172413793
+      ],
+      "task_only_width": 0.24137931034482762,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 26,
+      "two_level_ci": [
+        0.3103448275862069,
+        0.5517241379310345
+      ],
+      "two_level_excludes_half": false,
+      "two_level_median": 0.43103448275862066,
+      "two_level_width": 0.24137931034482757,
+      "two_level_width_tasks": 14,
+      "win_fraction": 0.4482758620689655
+    },
+    "R_vs_selected_F": {
+      "better_arm_if_positive": "R",
+      "compared_against": "selected_F",
+      "share_of_draws_above_half": 0.217,
+      "task_only_ci": [
+        0.3275862068965517,
+        0.5689655172413793
+      ],
+      "task_only_width": 0.24137931034482762,
+      "task_only_width_tasks": 14,
+      "task_wins_out_of_58": 26,
+      "two_level_ci": [
+        0.3275862068965517,
+        0.5862068965517241
+      ],
+      "two_level_excludes_half": false,
+      "two_level_median": 0.46551724137931033,
+      "two_level_width": 0.2586206896551724,
+      "two_level_width_tasks": 15,
+      "win_fraction": 0.4482758620689655
+    }
+  },
+  "contrasts_added_after_the_plan": {
+    "C_vs_C0": "the shipped contrast table reports it, so the new table lines up with it row for row"
+  },
+  "cross_checks": {
+    "checks_run": 14,
+    "largest_disagreement_with_shipped_records": 1.1368683772161603e-13
+  },
+  "plan": "data/TASK_VARIATION_PLAN.json",
+  "repetitions": [
+    "117/5202",
+    "1701/5204",
+    "42/5201",
+    "709/5203",
+    "9001/5205"
+  ],
+  "resampling": {
+    "B": 10000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 2601
+  },
+  "selected_ordinary_arm_counts": {
+    "F1": 20,
+    "F3": 38
+  },
+  "share_of_draws_above_half_is_not_a_p_value": "It is the share of resampled task collections in which the arm wins more than half of the tasks. The tasks are two fixed suites, not independent draws from a population of assays, and these scores were inspected before this analysis existed.",
+  "tasks": 58,
+  "the_win_indicator_is_a_threshold": "A win is 1[mean delta > 0], so resampling the five repetitions does not merely widen the interval: it pulls the win fraction toward one half, because a task whose delta is small and positive loses about half of its resampled copies. The two-level interval is therefore not centred on the observed count, by construction.",
+  "two_level_is_narrower_than_task_only": {
+    "C_vs_C0": false,
+    "C_vs_D": false,
+    "C_vs_F3": false,
+    "C_vs_R": false,
+    "C_vs_selected_F": false,
+    "D_vs_C": false,
+    "D_vs_F3": false,
+    "D_vs_selected_F": false,
+    "R_vs_F3": false,
+    "R_vs_selected_F": false
+  },
+  "two_level_is_wider_than_task_only": {
+    "C_vs_C0": false,
+    "C_vs_D": true,
+    "C_vs_F3": false,
+    "C_vs_R": true,
+    "C_vs_selected_F": true,
+    "D_vs_C": true,
+    "D_vs_F3": true,
+    "D_vs_selected_F": true,
+    "R_vs_F3": false,
+    "R_vs_selected_F": true
+  },
+  "width_comparison_in_whole_tasks": {
+    "C_vs_C0": 0,
+    "C_vs_D": 1,
+    "C_vs_F3": 0,
+    "C_vs_R": 1,
+    "C_vs_selected_F": 1,
+    "D_vs_C": 1,
+    "D_vs_F3": 1,
+    "D_vs_selected_F": 2,
+    "R_vs_F3": 0,
+    "R_vs_selected_F": 1
+  }
+}

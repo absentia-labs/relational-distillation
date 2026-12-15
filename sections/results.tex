@@ -1,0 +1,166 @@
+\section{Results}
+\label{sec:results}
+We report the three questions in turn; \cref{fig:results} summarizes all
+three, \cref{tab:benchmark} the benchmark arms and
+\cref{tab:transfer-contrasts} every transfer contrast the text quotes.
+Task-win counts are
+descriptive: tasks share molecular populations and repetitions reuse each
+task's published test population, so counts are not independent Bernoulli
+trials and carry no $p$-values. Transfer intervals are the crossed
+repetition--scaffold percentile intervals of \cref{sec:design}; the
+scaffold-disjoint cohort and the scaffold-only column are in
+\cref{tab:crossed-full}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/guidance_evidence.pdf}
+\caption{The three controls. (a) Benchmark task means improved over the
+validation-selected ordinary arm: the three arms whose targets are not the
+teacher's own relations (B, S, R) sit at or below half, both arms that carry
+a MiniMol correspondence (C, D) above it by
+margins that survive resampling the tasks and the repetitions
+(\cref{app:task-variation}).
+(b) Transfer contrasts with 95\% crossed repetition--scaffold intervals;
+positive favors the first arm. (c) Transfer error per arm, with the frozen
+teacher T ahead of all six students. Panels (a) and (c) are not directly
+comparable.}
+\label{fig:results}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Benchmark summary over 58 tasks and five paired repetitions.
+MoleculeACE columns are task-averaged RMSE on its 30 datasets; win columns
+count tasks whose five-repetition mean improves on the validation-selected
+ordinary arm F and on D.}
+\label{tab:benchmark}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/m54_benchmark}
+\end{table}
+
+\subsection{Q1: The Penalty Alone Does Not Explain the Gain}
+\label{sec:q1}
+Cycle-matched random guidance R uses the identical objective, teacher bank,
+guidance weight, schedule and paired minibatch order as structural guidance
+C, and preserves C's cycle type exactly. Only which molecule
+donates each relational target differs.
+
+R does not reproduce C's benefit. On the benchmark it improves 26 of 58 task
+means over validation-selected ordinary adaptation where C improves 42, and
+C beats it head to head on 40 of 58 tasks; its task-averaged MoleculeACE
+RMSE of 0.6486 is worse than ordinary adaptation at the same rate (0.6474),
+and its cliff RMSE 0.26\% worse than F3. On transfer R scores last of the
+seven arms on both scales (\cref{tab:transfer}), though its margin over B on
+the raw scale is far inside the interval widths that follow: C improves on
+it by 1.72\% nMAE on 8 of 9 endpoints and by 2.31\% RAE, both crossed
+intervals excluding zero, and by 2.07\% on the scaffold-disjoint cohort.
+
+The earlier arm S could not supply this control: S is a single long cycle
+while C places 80.2--80.7\% of states in reciprocal pairs, so C--S
+confounds correspondence with cycle structure. S's task-averaged RMSE of
+0.6471 is close to C's, which is why the mean alone settles nothing here: S
+improves only 28 of 58 task means, below half and far from C's 42.
+Conjugation removes the confound and the gain does not survive it: a
+correspondence without molecular meaning retains the frame-potential
+regularization of \cref{eq:frame-potential} and still fails to help.
+
+\subsection{Q2: Structural Reassignment Does Not Beat Identity}
+\label{sec:q2}
+\Cref{thm:risk} ranks donor assignments by teacher mismatch projected
+through supervised curvature and the prediction metric, and
+same-molecule guidance cannot be improved upon by reassignment wherever
+the projection annihilates its mismatch; high donor Tanimoto
+(\cref{sec:method}) does not enter that criterion.
+
+The prediction is not contradicted on either evaluation. On the benchmark, D
+improves 45 of
+58 task means over the validation-selected ordinary arm against C's 42, and
+in the head-to-head contrast C wins only 24 of 58 and 9 of 30 MoleculeACE
+tasks. D attains the lowest task-averaged MoleculeACE RMSE of any arm,
+0.6443, a 0.52\% reduction against the validation-selected comparator's
+0.6477, compared with 0.25\% for C; against that same comparator D reduces
+activity-cliff RMSE by 0.77\% and wins 25 of 30 datasets, against 0.57\%
+for C (0.64\% and 0.44\% against fixed F3; \cref{tab:cliff-detail}).
+On transfer, the raw-scale C--D difference is 0.00094 nMAE (0.08\%) with
+crossed interval $[-0.00846,0.01054]$, and on the organizer scale it is
+$-0.00642$ RAE, favoring D, with $[-0.01488,0.00089]$. C wins 5 of 9
+endpoints on the raw scale and 3 of 9 on the organizer scale.
+
+Structural reassignment is thus at best equal to identity: behind it on both
+benchmark summaries and on both organizer-scale cohorts, ahead of it only on
+the raw transfer scale and there by 0.08\% and 0.32\%. No cohort or scale
+favors it with an interval excluding zero, and the crossed intervals do not
+establish equivalence either. D is also cheaper---no dense state-pair
+similarity matrix, no global assignment over ${\sim}$12,600 states---so
+nothing measured favors reassignment.
+
+\paragraph{The ranking variable itself.}
+Measured on the executed banks, the quantity \cref{thm:risk} ranks by
+reproduces this ordering without observing any score. With the relation
+Jacobian formed as the theorem asks, projected mismatch at ordinary
+adaptation is
+lowest for D, $0.25\%$ higher for C and a further $1.71\%$ higher for R. C
+stays below R in every seed, whereas the sign of D--C does not hold in
+every seed---the separation
+structure the intervals show---and R and S remain indistinguishable despite
+their opposite cycle types (\cref{app:mismatch}, with the closed forms and
+what the identification does not establish).
+
+\subsection{Q3: Guidance Recovers Only Part of the Teacher}
+\label{sec:q3}
+Guidance does help, and the controls now place that help against both ends
+of the range. Against frozen CheMeleon C0, structure guidance improves 44 of
+58 benchmark tasks and reduces transfer nMAE by 0.01515 (1.34\%) with
+crossed interval $[0.00292,0.02788]$, so guided adaptation is doing real
+work on the raw scale; on the organizer scale that interval spans zero
+(\cref{tab:crossed-full}). Against ordinary adaptation at the matched rate, C reduces
+transfer nMAE by 0.01417 (1.26\%, $[0.00648,0.02249]$) and D by 0.01323
+(1.17\%, $[0.00374,0.02291]$); on the organizer scale D retains a positive
+interval $[0.00335,0.02008]$ while C's spans zero.
+
+\begin{table}[t]
+\centering
+\caption{ExpansionRx transfer, nine endpoints and five paired repetitions;
+lower is better on both scales. Frozen conditions are deterministic across
+repetitions.}
+\label{tab:transfer}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/m54_transfer}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Primary-cohort transfer contrasts; positive favors the first arm.
+Bold intervals exclude zero. \Cref{tab:crossed-full} adds the
+scaffold-disjoint cohort and the scaffold-only column.}
+\label{tab:transfer-contrasts}
+\small
+\input{tables/m54_transfer_contrasts}
+\end{table*}
+
+The frozen teacher is nonetheless better than every adapted student: its own
+512-dimensional features in the identical procedure give 1.05444 nMAE
+against C's 1.11289, a 5.54\% gap whose crossed interval excludes zero on
+both scales, and 4.98\% on the scaffold-disjoint cohort
+(\cref{tab:transfer,tab:crossed-full}). Relative to ordinary adaptation,
+guidance closes 19.5\% (C) and 18.2\% (D) of the distance to the teacher on
+the raw scale, and 17.7\% and 39.1\% on the organizer scale.
+
+Three caveats bound this. First, it compares 2,048- against 512-wide
+pipelines rather than equal widths, and the readout's 768-column member
+budget holds the teacher whole while splitting the student
+(\cref{app:coverage}). Second, the frozen arms' repetition slots are
+duplicate predictions, not independent fits. Third, T is scored on transfer
+alone, because the teacher bank was exported over the adaptation states
+only, so MiniMol features for the benchmark's own context and query rows
+were never computed. None changes the practical direction:
+a practitioner holding both checkpoints should use the teacher.
+
+% The development history fits the main body at ~8 pages but is the first
+% thing to cut if it runs over: flip \developmenthistoryinbodyfalse in
+% paper.tex and it moves to the appendix instead. Nothing else changes.
+\ifdevelopmenthistoryinbody
+  \input{sections/development_history}
+\fi

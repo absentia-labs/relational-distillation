@@ -1,0 +1,78 @@
+{
+ "arm_order_linear": [
+  "C",
+  "D",
+  "S",
+  "F3",
+  "F1",
+  "B",
+  "R",
+  "C0"
+ ],
+ "arm_order_tabpfn": [
+  "F3",
+  "S",
+  "D",
+  "C",
+  "R",
+  "B",
+  "F1",
+  "C0"
+ ],
+ "contrast_signs_match": {
+  "C_vs_F3": false,
+  "C_vs_R": true,
+  "D_vs_C": false,
+  "D_vs_F3": false
+ },
+ "contrasts_percent": {
+  "C over F3": {
+   "linear": 0.29967075193199194,
+   "seeds_favouring_first_linear": "3/5",
+   "seeds_favouring_first_tabpfn": "2/5",
+   "tabpfn": -0.29570805710088277
+  },
+  "C over R": {
+   "linear": 0.7209268575092288,
+   "seeds_favouring_first_linear": "4/5",
+   "seeds_favouring_first_tabpfn": "4/5",
+   "tabpfn": 0.22031012373032685
+  },
+  "D over C": {
+   "linear": -0.07988253401038413,
+   "seeds_favouring_first_linear": "3/5",
+   "seeds_favouring_first_tabpfn": "3/5",
+   "tabpfn": 0.04166621905412304
+  },
+  "D over F3": {
+   "linear": 0.2200276025119391,
+   "seeds_favouring_first_linear": "4/5",
+   "seeds_favouring_first_tabpfn": "0/5",
+   "tabpfn": -0.2539186276799274
+  }
+ },
+ "orders_match": false,
+ "predictions": {
+  "R1_C_beats_R": {
+   "holds": true,
+   "mean_difference": 0.0030014550528984513,
+   "note": "the correspondence matters to the representation, not only to TabPFN, if this holds",
+   "relative_percent": 0.7209268575092288,
+   "seed_spread": 0.003174351467330497
+  },
+  "R2_D_at_least_C": {
+   "holds": true,
+   "mean_difference": -0.00033017956118685035,
+   "note": "holds when D is ahead, or when C's lead is inside the seed spread",
+   "relative_percent": -0.07988253401038413,
+   "seed_spread": 0.002327753647013247
+  },
+  "R3_guided_at_least_ordinary": {
+   "holds": true,
+   "mean_difference": 0.0012423561611254637,
+   "note": "exploratory: the weak-guidance corollary guarantees benefit only for small alpha, and the readout has changed",
+   "relative_percent": 0.29967075193199194,
+   "seed_spread": 0.0035314503753786923
+  }
+ }
+}

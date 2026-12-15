@@ -1,0 +1,96 @@
+\section{Introduction}
+\label{sec:intro}
+Molecular property prediction increasingly pairs a pretrained
+representation with a predictor fitted to scarce assay labels: CheMeleon
+learns graph representations from classical descriptors
+\citep{burns2025chemeleon}, and recent work feeds molecular encoders to
+tabular foundation models
+\citep{benhicham2026tfm,banaszewski2026monroe}.
+A representation intervention must then be evaluated under a matched
+downstream procedure, since changing the predictor, feature budget or
+context can change the conclusion.
+
+Relational distillation is one such intervention. It encourages a student
+to reproduce similarities between teacher examples
+\citep{park2019rkd,tung2019similarity}, including in molecular learning
+\citep{zhou2025mmfrl}. When such a method improves on supervised training,
+the improvement is usually attributed to the transferred relational
+knowledge. That attribution bundles three separable ingredients:
+
+\begin{enumerate}
+\itemsep0pt
+\item a quadratic penalty on the student's pairwise geometry, which
+  shrinks the supervised estimate whatever its target;
+\item a \emph{correspondence} fixing which teacher example supplies each
+  student input's relational target;
+\item the teacher itself, which may simply be the better representation.
+\end{enumerate}
+
+Separating them requires controls that change one ingredient at a time.
+Permuting teacher rows holds the teacher bank and its Gram spectrum fixed
+while changing correspondence, isolating (2) from (3) --- but a permutation
+also changes combinatorial structure, and a single long cycle is not
+comparable to a near-involution. Conjugating the fixed assignment by a
+uniform relabeling preserves its cycle type exactly while scrambling
+molecular identity, removing that confound.
+
+We therefore ask three questions, each answered by one contrast under an
+identical readout.
+\textbf{(Q1) Does the relational penalty need a correspondence at all,
+or is it acting as a generic regularizer?}
+Compare structure-assigned donors against a cycle-matched random
+correspondence.
+\textbf{(Q2) Does reassigning donors by structural similarity improve on
+using each molecule's own teacher vector?}
+Compare structural reassignment against same-molecule guidance.
+\textbf{(Q3) Is distilling the teacher better than using the teacher
+directly?}
+Compare every adapted encoder against the frozen teacher's own features.
+
+The theory makes these questions falsifiable rather than exploratory.
+A conditional local risk decomposition (\cref{thm:risk}) shows that all
+donor assignments share one variance-reduction term and are ranked solely
+by teacher mismatch projected through supervised curvature and the
+prediction metric. Matching teacher spectra cannot discriminate assignments
+at all, and maximizing donor similarity need not minimize that projected
+mismatch. Where the projection annihilates
+same-molecule mismatch, that assignment attains the minimum, so the
+decomposition predicts Q2's answer: reassignment cannot reduce risk below
+identity in this model. A companion
+identity (\cref{thm:cycle}) gives the exact mean target of a random donor
+cycle and shows it is near-constant, so the penalty reduces to the frame
+potential of \cref{eq:frame-potential}---which is why a random control can
+still help and must not be read as a null condition.
+
+We test all three on a pipeline held fixed end to end. Cosine-Gram
+guidance flows from frozen MiniMol \citep{minimol2025} into a supervised
+CheMeleon encoder; every adapted encoder exports its native
+2,048-dimensional features to the same TabPFN procedure, with no teacher
+at inference. The evaluation spans 58 benchmark tasks (30 MoleculeACE,
+28 Polaris/TDC) and nine held-out ExpansionRx endpoints, five paired
+repetitions each, and 2,563 TabPFN fits.
+
+The answers are consistent across both evaluations and both scoring
+scales. Guidance with a real correspondence improves 42--45 of 58 task means
+over validation-selected ordinary adaptation and reduces transfer error by
+1.2--1.3\% on the primary scale; cycle-matched random guidance improves 26
+and scores last of the seven
+transfer arms, so the benefit is not attributable to the penalty alone (Q1).
+Structural reassignment is never resolved ahead of same-molecule guidance---no
+cohort or scale separates the two with an interval excluding zero---and it
+loses 34 of 58 benchmark tasks to it, as predicted (Q2). Both close only
+18--39\% of the primary-cohort gap to the frozen teacher, which leads every
+arm and is ahead of structural guidance by margins excluding zero on both
+scales (Q3).
+
+We contribute four things. A risk decomposition that ranks correspondences
+by projected teacher mismatch and exactly characterizes the random-cycle
+control. A control design that separates penalty, correspondence and
+teacher, one ingredient at a time. A closed form that makes the
+decomposition's own ranking variable measurable on the executed banks in
+$O(nd^2+d^3)$, so the mechanism is tested and not only its consequence---and
+cheaply enough to screen a correspondence in seconds rather than train it.
+And answers to all three questions at scale, consistent across both
+evaluations and both scoring scales. We claim no new state of the art: the
+simplest use of the teacher beats distilling it---that is the finding, not a
+shortfall.

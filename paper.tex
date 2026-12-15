@@ -1,0 +1,143 @@
+\ifdefined\pdftexversion\pdfoutput=1\fi % arXiv: compile with pdfLaTeX (figures are PDF)
+% !TeX program = pdflatex
+% !TeX root = paper.tex
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,multirow}
+\usepackage{hyperref}
+\usepackage{xurl,placeins}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+% Development history in the main body, or in the appendix if the main
+% body runs past eight pages. Flip this one switch; nothing else moves.
+\newif\ifdevelopmenthistoryinbody
+\developmenthistoryinbodyfalse
+\usepackage[preprint]{icml2027}
+% The preprint footer carries a date. \today would make the same sources
+% build a different PDF tomorrow, which clean_rebuild_check.py compares and
+% MANIFEST_SHA256.json pins, so the date is a constant here. Bump it when a
+% new version is posted; nothing else needs to move.
+\newcommand{\preprintdate}{15 December 2026}
+\makeatletter
+\renewcommand{\ICML@preprint}{\textit{Preprint. \preprintdate.}}
+\makeatother
+% The style sets the PDF Subject to the ICML 2027 proceedings for every
+% option. This paper does not appear in those proceedings, and the field is
+% one indexers read, so it is overridden here.
+\hypersetup{pdfsubject={Preprint}}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{algorithm,algorithmic}
+\usepackage{longtable,array}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\inner}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sg}{\operatorname{sg}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\nmae}{\operatorname{nMAE}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\icmltitlerunning{Correspondence, Not Similarity}
+\begin{document}
+\twocolumn[
+\icmltitle{Correspondence, Not Similarity:\texorpdfstring{\\}{ }What Transfers in Relational Distillation}
+\begin{icmlauthorlist}
+\icmlauthor{Fariborz Taherkhani}{abs}
+\icmlauthor{Rohola Zandie}{abs}
+\icmlauthor{Farhan Khodaee}{abs}
+\end{icmlauthorlist}
+\icmlaffiliation{abs}{Absentia Labs}
+\icmlcorrespondingauthor{Fariborz Taherkhani}{fariborztaherkhani@gmail.com}
+\icmlkeywords{molecular representation learning, relational distillation, tabular foundation models, transfer learning, evaluation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Relational distillation trains a student to reproduce a teacher's pairwise
+similarity structure. Reported gains are usually measured against supervised
+training alone, which conflates three ingredients: that a relational penalty
+is present, that it carries a specific teacher--student correspondence, and
+that the teacher is worth distilling at all. We separate them in a
+fixed-readout molecular pipeline: frozen MiniMol similarities distilled into
+a supervised CheMeleon encoder, every arm scored by one identical TabPFN
+procedure. A conditional local risk decomposition predicts that donor
+assignments share a variance-reduction term and are ranked only by teacher
+mismatch projected through supervised curvature; wherever that projection
+annihilates same-molecule mismatch, identity is the endpoint reassignment
+cannot improve upon. Three added controls test this on 58 benchmark tasks and
+nine ExpansionRx transfer endpoints with five paired repetitions: a
+cycle-matched random correspondence, same-molecule guidance, and, on
+transfer, the frozen teacher itself. Against validation-selected ordinary
+adaptation, guidance with a real correspondence improves 42--45/58 task means
+and reduces transfer error by 1.2--1.3\% on the primary scale, while
+cycle-matched random guidance improves 26/58 and scores last of seven transfer
+arms, so the gain requires the correspondence, not the penalty. No cohort or scale
+resolves structural reassignment ahead of same-molecule guidance, as
+predicted. Measured on the executed banks before any score is observed, the
+decomposition's own ranking variable reproduces the arm ordering and
+separates exactly the contrast the intervals resolve. Both guided arms close
+only 18--39\% of the primary-cohort gap to the frozen teacher,
+which remains the strongest transfer arm. The engineering question is
+therefore whether the correspondence is real, not which molecule supplies
+it.
+\end{abstract}
+
+\input{sections/main}
+
+\section*{Impact Statement}
+This study concerns molecular property prediction and the reliability of
+representation evaluations. Better predictions may help prioritize
+laboratory measurements, but the measured average improvements are small,
+depend on the endpoint, and provide no evidence of clinical safety or
+therapeutic efficacy. Reporting failed controls, split exposure and
+uncertainty can reduce overinterpretation and unnecessary experimental
+expense. The work uses released molecular datasets and pretrained models.
+
+\section*{Code and Data Availability}
+The source of this paper, the locked result records every number comes
+from, the table and figure generators and the full verification suite are
+available at \url{https://github.com/absentia-labs/prigogine-llm}. The
+arXiv source package of this preprint carries the \LaTeX{} sources and
+figures; the records and scripts are in that repository. The ExpansionRx
+data are the released challenge distribution \citep{expansionrx2026}; the
+benchmark tasks are MoleculeACE \citep{vantilborg2022cliffs} and
+Polaris/TDC \citep{polaris2025,huang2021tdc} as published. Trained encoder
+checkpoints are not redistributed; the predictions they produced are, with
+the hashes that pin them.
+
+\section*{Reproducibility Statement}
+Everything needed to recheck this paper ships with it. Every figure, and
+every table the paper builds from the result files, is written by a script
+in \texttt{scripts/} from the locked records in \texttt{data/}; the few
+small tables typed by hand are named in \cref{app:taskresults}. Every
+numeric claim in the prose is re-derived from those same records by
+\texttt{audit\_prose\_numbers.py}. The archived
+verifier records are recomputed and compared with the delivered copies by
+\texttt{replay\_records.py}, and the closed-form mismatch identities are
+checked against their materialized definitions by
+\texttt{verify\_mismatch\_closed\_form.py}.
+\Cref{app:architecture,app:protocol} specify the executed pipeline and its
+settings at the level needed to reproduce it, and \cref{app:verification}
+lists the full verification chain. What each reference's description rests
+on---full text, or an abstract with publisher metadata---is recorded per
+entry, with the gaps named, in
+\texttt{data/LITERATURE\_SOURCE\_AUDIT.json}.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{sections/appendix_guide}
+\ifdevelopmenthistoryinbody\else
+  \input{sections/development_history}
+\fi
+\input{sections/appendix}
+\end{document}

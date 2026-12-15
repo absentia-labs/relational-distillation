@@ -1,0 +1,324 @@
+\input{sections/introduction}
+\input{sections/related_work}
+
+\section{Method and Controlled Comparisons}
+\label{sec:method}
+The intervention adds a relational penalty during shared supervised
+encoder adaptation. Teacher vectors, donor assignments and training
+normalizers are fixed before adaptation; the final predictor is fitted
+after the encoder has been frozen. \Cref{fig:method} is the pipeline and
+\cref{tab:arms} the key to the arm letters used throughout.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/method.pdf}
+\caption{Encoder adaptation and downstream evaluation. A temporary
+multi-task head supplies label supervision; frozen teacher vectors define
+cosine-similarity targets. After adaptation the native features feed an
+identical TabPFN procedure for every arm, and ExpansionRx labels enter only
+the downstream context.}
+\label{fig:method}
+\end{figure*}
+
+\subsection{Shared Supervised Adaptation}
+Let $x_i$ denote one of $n$ unique eligible training molecular states,
+and $f_\theta(x_i)\in\R^{2048}$ the CheMeleon representation. The
+original directed bond message-passing network and mean atom pooling
+retain 8,714,240 encoder parameters. Guidance adds no trainable
+alignment module; its Gram matrices compare 2,048-dimensional student
+and 512-dimensional teacher rows directly. An
+encoder-training normalization, fixed at initialization using eligible
+training states, gives
+\begin{equation}
+ z_i=\clip\!\left((f_\theta(x_i)-\mu_0)/s_0,-6,6\right).
+ \label{eq:normalization}
+\end{equation}
+A temporary
+$2048\to128\to T$ ReLU head predicts $T=58$ tasks, comprising regression
+and binary classification. Regression labels are standardized using the
+eligible training labels for each task; standard deviations have a
+$10^{-3}$ floor.
+
+To balance tasks and handle repeated measurements, let $c_{it}$ be the
+number of labels for state $i$ and task $t$, $\bar y_{it}$ their mean, and
+$N_t=\sum_i c_{it}$. A uniform state minibatch $I$ of size $b$ uses
+\begin{equation}
+ \widehat{\mathcal L}_{\rm sup}
+ =\frac{n}{bT}\sum_{i\in I}\sum_{t=1}^T
+ \frac{c_{it}}{N_t}\ell_t(h_\phi(z_i)_t,\bar y_{it}),
+ \label{eq:supervision}
+\end{equation}
+where $\ell_t$ is squared error or binary cross-entropy with logits.
+Missing labels have $c_{it}=0$. Compression of repeated regression labels
+changes the objective by a parameter-independent within-state variance
+term, and preserves its gradients (\cref{app:compression}).
+
+\subsection{Teacher Assignment and Guidance}
+Let $v_i\in\R^{512}$ be the frozen MiniMol vector for $x_i$. Feature-wise
+standardization and clipping use only the eligible training bank.
+The normalized vector $u_i$ is obtained by dividing by the larger of its
+Euclidean norm and $10^{-6}$. Student vectors
+$a_i=z_i/\max(\norm{z_i}_2,10^{-6})$ use the same row-normalization rule.
+
+For chirality-aware, radius-two, 2,048-bit Morgan fingerprints $m_i$
+\citep{rogers2010ecfp}, computed with RDKit \citep{rdkit},
+define Tanimoto similarity $s_{ij}$. The structure assignment solves
+\begin{equation}
+ \pi_C=\argmax_{\substack{\pi\ \mathrm{bijection}\\\pi(i)\ne i}}
+       \sum_{i=1}^{n}(s_{i,\pi(i)}-\eta_{i,\pi(i)}) .
+ \label{eq:assignment}
+\end{equation}
+Here $\eta_{ij}$ are fixed uniform tie-breaking draws from
+$[0,10^{-10}]$, solved by linear assignment: one donor per state, every
+donor used once, structure only and no activity labels. Across the five training populations, mean donor Tanimoto is
+0.608--0.611, compared with 0.116--0.117 for the random control. The random control $\pi_S$ is a seeded random cyclic permutation,
+and the same-molecule control uses $\pi_D(i)=i$. Saved permutations confirm S has one cycle,
+whereas 80.2--80.7\% of C states belong to reciprocal pairs. Thus C--S
+also changes cycle structure.
+
+The cycle-matched control R removes that confound. For each repetition we
+draw a uniform state relabeling $\sigma$ and use
+$\pi_R=\sigma\circ\pi_C\circ\sigma^{-1}$, which is conjugate to $\pi_C$ and
+therefore has exactly its cycle type, while the molecular identity of every
+donor is randomized. The randomization is recorded before fitting and
+similarity never selects or redraws it; realized donor Tanimoto for R
+matches the random control rather than C. \Cref{app:cycle} derives its exact mean target; \cref{sec:q1} reports
+it.
+C's motivation is to retain chemically nearby teacher information while
+changing its identity; under an additional teacher-smoothness assumption,
+high donor similarity bounds deviation from same-molecule guidance
+(\cref{eq:perturbation}) without implying lower prediction error.
+
+We match off-diagonal cosine similarities:
+\begin{equation}
+ \widehat{\mathcal L}_{\pi}
+ =\frac{1}{b(b-1)}
+ \sum_{\substack{i,j\in I\\i\ne j}}
+ \big(a_i^\top a_j-u_{\pi(i)}^\top u_{\pi(j)}\big)^2 .
+ \label{eq:gram}
+\end{equation}
+We optimize $\widehat{\mathcal L}_{\rm sup}
++\lambda\widehat{\mathcal L}_{\pi}$, with $\lambda=1$ in the main
+benchmark and transfer studies. The direct-structure control replaces
+$u_{\pi(i)}^\top u_{\pi(j)}$ by $s_{ij}$. The teacher remains fixed. Spectrum preservation holds for the full teacher bank,
+not necessarily a minibatch (\cref{prop:alignment,prop:batch}).
+
+\begin{table}[t]
+\centering
+\caption{The nine encoder conditions, in eight rows: F1 and F3 differ only
+in learning rate. All feed one TabPFN recipe, T on transfer only
+(\cref{app:protocol}). The last column marks the question each arm answers
+by its contrast with C, the reference arm every question is asked against.}
+\label{tab:arms}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Arm & Adaptation target & Role\\
+\midrule
+C0 & Frozen CheMeleon & Q3\\
+T & Frozen MiniMol, native 512-d & Q3\\
+F1/F3 & Ordinary supervision, two rates & Q3\\
+C & Structure-assigned MiniMol similarities & reference\\
+D & Same-molecule MiniMol similarities & Q2\\
+R & Cycle-matched random reassignment & Q1\\
+S & Random single-cycle reassignment & Q1\\
+B & Direct Morgan--Tanimoto similarities & context\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matched Downstream Prediction}
+Every trained arm starts from the same foundation checkpoint.
+F3, C, S, B and the transfer control D use paired initial heads,
+minibatch orders and peak
+encoder/head learning rates of $3\cdot10^{-4}/9\cdot10^{-4}$.
+F1 uses one third of these rates. Training runs for 20 epochs of a
+30-epoch cosine schedule with two warmup epochs. We discard the
+temporary head and export the raw native features.
+
+For each task, a fresh scaler fitted to its downstream training context
+standardizes the raw features, clips to $[-6,6]$, and supplies them to a
+fixed TabPFN v3.5 eight-member predictor
+\citep{hollmann2025tabpfn,tabpfn35_2026}. All arms receive the same
+task-specific context labels, full feature width, feature-coverage rule
+and predictor seed. TabPFN has no role in encoder backpropagation, and the teacher is absent
+at inference. The fixed readout isolates the complete adaptation
+intervention under this predictor, not a predictor-independent measure of
+representation quality.
+\Cref{app:architecture} gives message-passing equations, normalization
+populations, and the full executed algorithm.
+
+\input{sections/theory_main}
+
+\section{Evaluation Design}
+\label{sec:design}
+\subsection{Development, Benchmark and Transfer}
+Three campaigns stand behind the results, named here by their internal
+identifiers so the delivered records can be matched to them: the benchmark
+study M52, the transfer study M53, and the control study M54 that answers
+Q1--Q3.
+Later evaluations inherit earlier design decisions: a three-property
+development comparison selected the rate and recipe (M48), and M51/M52
+change task sharing and readout together, so neither factor is isolated;
+\cref{app:history} traces the sequence.
+
+The benchmark study (M52) contains 30 MoleculeACE
+\citep{vantilborg2022cliffs} and 28 Polaris/TDC tasks
+\citep{polaris2025,huang2021tdc}
+(47 regression, 11 classification). Five split seeds are paired with
+five encoder initializations; all tasks retain their published test
+population, so repetitions are not independent test datasets. Its six arms
+are C0, F1, F3, C, S and B; the five that are trained require 25 shared
+encoder fits, and the suite requires 1,740
+TabPFN fits. The ordinary reference selects F1 or F3 per task by mean validation
+normalized MSE/BCE across the five repetitions, before test scoring;
+C versus F3 is the same-rate contrast. That validation signal ranks F3 ahead
+of both guided arms (\cref{app:readout}), so the selection was not made
+against a comparator the signal disfavoured; on test the selected arm
+averages 0.6477 MoleculeACE RMSE against fixed F3's 0.6474, and
+\cref{tab:cliff-detail} reports C's gains against both.
+
+The transfer study (M53) reuses the five C, F3 and B encoders, trains
+five matched D encoders with the original M52 inputs and schedule, and
+evaluates four arms on nine endpoints and five seeds (180 TabPFN fits).
+As run, M53 omitted the frozen baselines, the random control and
+validation selection between ordinary rates; M54 supplies the first two.
+Each endpoint's released ExpansionRx training labels enter only as
+downstream context and never update the encoder. It is a retrospective
+evaluation of a released time split \citep{sheridan2013timesplit} with
+project-level prediction locking, not an official blind challenge
+submission.
+
+The control study (M54) adds the conditions that answer Q1--Q3 while
+changing nothing else: the five existing D checkpoints re-exported onto all
+58 benchmark tasks, five cycle-matched R encoders trained and evaluated on
+both suites, and frozen CheMeleon and MiniMol features on the nine transfer
+endpoints (643 unique new TabPFN fits). Contexts, scalers, TabPFN build,
+predictor seed and scoring definitions are those of M52/M53; prior
+predictions and the ordinary arms' validation selections are inherited, not
+refitted. Frozen conditions are deterministic and reuse one fit per endpoint. Immutable test locks preceded any new scoring.
+
+\subsection{Data Boundaries and Exposure}
+Shared encoder adaptation excludes any state, connectivity parent or
+scaffold appearing in any task's official test set or the
+seed-specific validation sets. A state is excluded entirely when any canonical alias intersects a
+blocked set. Teacher statistics and donors use only the surviving
+encoder-training states.
+
+Each M52 TabPFN context retains the task's official fit rows, which
+preserves the original within-task split properties and differs from the
+stricter shared-encoder boundary. \Cref{sec:limits,app:protocol} account
+for the remaining exposure: inspected prior scores, the preparation
+script's use of held-out identities, and archived development identities
+intersecting 48 task test populations.
+
+ExpansionRx \citep{expansionrx2026} is a released ADMET dataset of nine
+drug-discovery endpoints---lipophilicity, kinetic solubility, two
+microsomal clearance assays, two Caco-2 permeability measures and three
+protein- and tissue-binding endpoints (\cref{app:transfer-metric})---split
+by time. It
+contains 5,326 released training and 2,282 test rows.
+No test connectivity parent overlaps the M52 inventory, and the
+test-parent exclusion removes no ExpansionRx training rows. The
+additional scaffold-disjoint diagnostic contains 1,649 test rows.
+Endpoint contexts contain
+222--5,128 labeled examples, and test support is reported per endpoint.
+
+\subsection{Metrics, Uncertainty and Verification}
+For ExpansionRx endpoint $t$, let $s_t$ be the training context's mean
+absolute deviation from its median. For arm $a$, seed $r$ and the set
+$O_t$ of observed test labels, define
+\begin{equation}
+ e_{art}=\frac{1}{|O_t|s_t}
+ \sum_{i\in O_t}|\hat y_{arit}-y_{it}|,\qquad
+ E_a=\frac{1}{5\cdot9}\sum_{r,t}e_{art}.
+ \label{eq:metric}
+\end{equation}
+We call $E_a$ the normalized mean absolute error, nMAE; it is the
+study-specific \emph{raw-scale} metric and the primary one. Challenge
+evaluation instead transforms
+non-LogD targets and predictions and normalizes by a test-derived
+denominator \citep{openadmet2026scoring}; scores on that \emph{organizer
+scale} are relative absolute error, RAE, and are reported throughout as a
+secondary, post-hoc sensitivity (\cref{app:sensitivity}).
+The prespecified primary comparison is
+$E_{\rm F3}-E_{\rm C}$,
+with relative reduction $100(1-E_{\rm C}/E_{\rm F3})$.
+Scores are averaged across fitted repetitions; predictions are not
+ensembled. Scaffold-cluster bootstrap intervals use 2,000 joint resamples
+across endpoints with the fitted seeds fixed
+\citep{bouthillier2021variance,ash2025comparison}. The C--D and C--B
+comparisons and the additional scaffold cohort are secondary. We add a
+post-hoc sensitivity, which we call the \emph{crossed} interval, that
+independently resamples the five paired fitted
+repetitions and all test scaffolds, using common weights across arms and
+endpoints (10,000 draws; \cref{app:crossed}); with five repetitions these
+intervals describe sensitivity to observed fitting variation, not
+coverage on new campaigns. The three M54 contrasts C--R, C--C0 and C--T
+were fixed in the M54 plan and locked before any new scoring, but they are
+not part of the M53 prespecification and inherit its inspected populations;
+we report them as directional controls with marginal intervals and no
+multiplicity adjustment.
+
+Prediction and selection manifests were locked before test scoring; an
+offline audit reproduces every reported aggregate from saved predictions,
+hashes and pinned labels. Structural donor construction needs a dense
+state-pair similarity matrix and a global assignment over roughly 12,600
+states per repetition. Verification details, runtimes and full settings
+appear in \cref{app:protocol}.
+
+\input{sections/results}
+
+\section{Limitations and Scientific Scope}
+\label{sec:limits}
+Effect sizes are modest: at most 1.6\% on the primary transfer cohort and
+0.52\% on
+task-averaged MoleculeACE RMSE, and no benchmark contrast is a significance
+test. Resampling the 58 tasks and the five repetitions keeps every win
+fraction we read as positive above one half, but C--R only by one task
+(\cref{app:task-variation}), so the benchmark side of Q1 corroborates while
+the transfer intervals carry it, both short of a confirmatory test.
+The negative answers are bounded the same way: the crossed C--D
+intervals exclude neither zero nor a practically irrelevant difference, so
+Q2's answer is ``not better,'' not ``equivalent''; the narrower
+scaffold-only intervals do exclude zero on the organizer scale, favoring
+same-molecule guidance.
+
+All three evaluations are retrospective on inspected populations: M52
+followed inspected outcomes and retains official task-specific context
+overlaps, with archived development identities intersecting 48 task test
+populations; M53 is one
+released time split with audited exclusions; M54 extends both without new
+blinding, and upstream pretraining membership remains incompletely known.
+Every arm reads the same contexts, so it bounds levels and not contrasts.
+The crossed bootstrap quantifies neither new-campaign variation nor
+benchmark reuse, so a prospective campaign with a predeclared contrast and
+effect threshold is the missing confirmatory test.
+
+Scope is limited by what was held fixed: one teacher family and student
+backbone, one guidance weight $\lambda=1$ and schedule
+(\cref{app:lambda}), a
+512-d against 2,048-d comparison rather than equal widths, and one readout
+family, though a deterministic linear readout on the same features
+reproduces Q1's and Q2's answers on validation (\cref{app:readout}). The permutation identities
+concern fixed representations and the risk law requires fixed local
+operators with a specified noise covariance, so neither guarantees the
+executed nonlinear pipeline: confirmed predictions are consistency evidence,
+not verified assumptions.
+
+\section{Conclusion}
+Reported relational-distillation gains bundle three ingredients, and
+separating them changed what the evidence supports. Correspondence
+matters: cycle-matched random reassignment keeps the objective, teacher
+bank, spectrum and cycle type, yet finishes at or behind ordinary adaptation
+on every cohort and scale.
+Which molecule supplies it does not: no cohort or scale favors reassignment
+over same-molecule guidance with an interval excluding zero, as predicted,
+and identity costs less.
+The teacher is better still---frozen MiniMol leads every arm on both scales,
+ahead of structural guidance by margins excluding zero, and on the primary
+cohort the best adapted arm trails it by 2.6--5.5\%, of which guidance
+recovers 18--39\%.
+Reported gains need a cycle-preserving randomization and the teacher as
+controls. The quantity that ordered them needs only the teacher bank and
+the unadapted student, so the next correspondence can be screened in seconds
+instead of trained (\cref{app:mismatch}).

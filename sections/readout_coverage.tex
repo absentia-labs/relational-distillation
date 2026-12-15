@@ -1,0 +1,61 @@
+\section{How Much of Each Representation One Readout Member Sees}
+\label{app:coverage}
+The fixed readout is an eight-member TabPFN ensemble with balanced feature
+subsampling and a per-member budget of 768 columns. A representation
+narrower than that budget fits inside one member; a wider one does not, and
+the members divide it between them. The paper's arms sit on both sides of
+that line: every adapted encoder exports 2,048 columns, and the frozen
+teacher T exports 512. The executed backend recorded the realized selection
+for each of the eight members at every fit, so this is measured rather than
+inferred.
+
+\begin{table}[ht]
+\centering
+\caption{Columns the fixed readout offered to each ensemble member, read back
+from every prediction receipt of the control study. The union covers the full
+width in each case; the backend aborts a fit whose eight members leave a
+column unread, and none did.}
+\label{tab:coverage}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Representation & Width & Offered per member & Members reading a feature & Fits\\
+\midrule
+Adapted encoders & 2,048 & 768 & 2--4 of 8 & 670\\
+Frozen teacher T & 512 & 512 & 8 of 8 & 45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:coverage} reports all 715 fits with a recorded selection, with no
+exception at either width. Every one of the teacher's eight members reads its
+representation whole, and every teacher feature is read eight times. Each
+member of an adapted encoder's ensemble reads 768 of 2,048 columns, and each
+student feature is read by two to four members.
+
+\paragraph{What this changes, and where.}
+The Q3 contrast is therefore not only 2,048 against 512 columns of
+representation. The same fixed recipe also consumes the two representations
+differently: it holds the teacher whole inside every member and splits the
+student across members. Whatever part of the teacher's 5.5\% transfer lead
+comes from that is a property of the readout's budget, not of what MiniMol
+encodes, and this study cannot separate the two. An arm at the teacher's
+width would; the paper does not have one, which is why \cref{sec:limits}
+keeps the equal-width ablation among the things held fixed.
+
+The same table is why Q1 and Q2 are untouched by this. C, D, R, S, B, F1, F3
+and C0 all export 2,048 columns and therefore meet an identical readout, down
+to the per-member budget and the appearance range; the contrasts that answer
+those two questions compare arms on the same side of the line. Only T is on
+the other side, and T enters only Q3.
+
+\paragraph{Scope.}
+A column offered to a member is not a column that moved a prediction: a
+constant or transformed column need not. The counts say what the recipe made
+available, not what it used, and they do not quantify any share of any
+reported gap. \texttt{audit\_readout\_coverage.py} re-derives
+\texttt{data/M54\_READOUT\_FEATURE\_COVERAGE.json} from the run directories
+with \texttt{--m54}, and with no argument checks the delivered record against
+the budget and the arithmetic the counts must satisfy, which is what a reader
+without those directories can do. M53's receipts predate the recorder and are
+not counted; its arms are all 2,048-wide.

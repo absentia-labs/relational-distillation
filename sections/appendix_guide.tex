@@ -1,0 +1,40 @@
+\section*{Guide to the Appendices}
+The appendices are long because the study is a chain of controls, and a
+reader usually wants one link of it. They divide as follows.
+
+\emph{Proofs and objective identities.} \Cref{app:proofs} proves the donor
+invariances, the conditional risk law and the conditions it needs, the exact
+random-cycle target, a fixed-family selection bound, and the nonlinear
+scope; \cref{app:jacobian} gives the relation Jacobian of the implemented
+representation and \cref{app:theory-checks} a counterexample when the noise
+condition fails.
+
+\emph{The mechanism, measured.} \Cref{app:mismatch} evaluates the quantity
+\cref{thm:risk} ranks by on the executed banks, in raw and projected form,
+with the $O(nd^2+d^3)$ closed forms and what the identification does not
+establish. \Cref{app:coverage} measures how much of each
+representation the fixed readout actually showed one ensemble member, which
+bears on Q3 and, because every adapted arm is the same width, on neither Q1
+nor Q2.
+
+\emph{What was run.} \Cref{app:architecture} is the executable data flow and
+\cref{app:protocol} the settings, donor populations, transfer metric,
+resources and verification chain. \Cref{app:taskresults} prints every one of
+the 58 benchmark tasks and nine transfer endpoints.
+
+\emph{Whether the conclusions move.} Five appendices try to break them, each
+on a different axis: \cref{app:sensitivity} changes the endpoint scale,
+\cref{app:crossed} resamples the fitted repetitions and the test scaffolds,
+\cref{app:task-variation} resamples the task collection,
+\cref{app:readout} replaces the readout, and \cref{app:lambda} changes the
+guidance weight. Each states in advance what would count as a failure, and
+reports the parts that failed; \cref{app:lambda}'s two both did.
+
+\emph{Where it sits.} \Cref{app:related} positions the method against the
+closest prior work by what each transfers and under which correspondence.
+\Cref{app:history} records what was tried before this design and why the
+earlier versions were not enough.
+\ifdevelopmenthistoryinbody\else
+\Cref{sec:history}, which opens the appendices, states what that sequence
+means for how far these numbers generalize.
+\fi

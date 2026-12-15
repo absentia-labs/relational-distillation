@@ -1,0 +1,228 @@
+\section{Detailed Protocol and Resources}
+\label{app:protocol}
+
+\subsection{Encoder conditions and paired repetitions}
+\label{app:hyperparameters}
+Table~\ref{tab:hyperparameters} records the shared encoder and downstream
+settings. All adapted models retain CheMeleon's original bond-message-passing
+architecture and its 8,714,240 encoder parameters. The same foundation weights
+initialize every fit. Within a repetition, the initial temporary head and
+state order are paired across arms. Split seeds $(42,117,709,1701,9001)$ are
+paired in order with encoder seeds $(5201,5202,5203,5204,5205)$. Each pair
+produces one model per arm. The held-out benchmark population is fixed across
+these repetitions.
+
+\begin{table}[h]
+\centering
+\caption{Executed shared-encoder and TabPFN settings for M52 and M53.
+The two normalization stages have different fitting populations.}
+\label{tab:hyperparameters}
+\small
+\begin{tabular}{p{0.34\textwidth}p{0.60\textwidth}}
+\toprule
+Component & Setting\\
+\midrule
+Student representation & Original CheMeleon, mean atom pooling, 2,048 exported features\\
+Temporary supervised head & $2048\to128\to58$, ReLU, no additional head dropout\\
+Supervision & Equal task-weighted normalized regression MSE or binary cross-entropy with logits, with missing-label masks and measurement counts\\
+Encoder optimizer & AdamW, weight decay $10^{-5}$, gradient norm clipped at 5\\
+Peak encoder/head rates & F1 uses $10^{-4}/3\cdot10^{-4}$; F3, C, S, B and D use $3\cdot10^{-4}/9\cdot10^{-4}$\\
+Training duration & 20 epochs, batch size 64, reshuffle unique states each epoch\\
+Rate schedule & Two warmup epochs, cosine horizon 30 epochs, minimum multiplier 0.1\\
+Encoder input normalization & Initialization-derived mean/SD on eligible encoder fit states, SD floor $10^{-3}$, clip to $[-6,6]$\\
+Teacher normalization & Per-feature mean/SD on the eligible fit bank, SD floor $10^{-3}$, clip to $[-6,6]$, row norm floor $10^{-6}$\\
+Auxiliary objective & Off-diagonal cosine-Gram squared error, weight $\lambda=1$; ordinary arms use only the supervised objective\\
+Structure assignment & Chirality-aware Morgan fingerprints, radius 2, 2,048 bits; nonself linear assignment with tie perturbation seed 4711\\
+Downstream normalization & A fresh StandardScaler fitted to each task's TabPFN context, clip to $[-6,6]$, float32 output\\
+Downstream model & TabPFN v3.5 checkpoint, package 9.1.0, eight members, predictor seed 2601\\
+Readout inference & Balanced feature coverage, full context, query batches of 64, low-memory fitting, CUDA inference\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The learning-rate multiplier at epoch $e$ is
+\[
+ \gamma(e)=
+ \begin{cases}
+ e/2,&e\le2,\\
+ 0.1+0.45\{1+\cos[\pi(e-2)/28]\},&2<e\le20.
+ \end{cases}
+\]
+The checkpoint at epoch 20 therefore retains the original 30-epoch decay
+horizon. The short final state batch is retained. A batch with one state has
+zero auxiliary loss. Student and teacher row-normalization use the same
+$10^{-6}$ norm floor.
+
+For the M52 ordinary reference, the mean normalized validation MSE or
+binary cross-entropy over the five repetitions selects F1 or F3 separately
+for each task. A tie selects F1. These choices and all prediction hashes are
+frozen before M52 test scoring. The same-rate F3 contrast uses a fixed fitted
+condition and involves no additional selection. In M53, F3, C and B reuse the
+15 recorded M52 checkpoints. D adds five same-molecule fits with the same
+eligible states, initialization, schedule, and minibatch order as C. M53's D
+weight is 1; the earlier three-property M48 development study used 0.3 for
+its aligned control.
+
+\subsection{Encoder and readout populations}
+\label{app:populations}
+The M52 input inventory contains 62,119 canonical SMILES representatives.
+For each repetition, the encoder eligibility rule blocks all molecular
+states, connectivity parents, and scaffolds occurring in any task's
+published test rows or that repetition's validation rows. If any canonical
+alias of an InChIKey intersects a blocked population, the entire state is
+blocked. The inventory contains 150 InChIKey groups with multiple canonical
+SMILES aliases. Eligible repeated labels are aggregated by full InChIKey
+with measurement counts. Each prediction row retains its own canonical
+SMILES. This procedure makes no additional tautomer-equivalence assumption.
+
+Table~\ref{tab:donor-populations} reports the resulting encoder populations
+and recorded donor similarities. Both C and S have zero self assignments
+and exactly one unique donor per eligible state. Teacher vectors are reused
+from the checked M51 arrays. A state present in several task caches uses
+the first occurrence in the fixed task order, with the choice bound by
+provenance. Donor construction and normalization use the eligible fit bank.
+
+\paragraph{Why the teacher arm is scored on transfer only.}
+The teacher bank was exported over the eligible adaptation states, which is
+all guidance needs: every donor target is a pair of training rows. A
+benchmark readout needs features for each task's own context, validation
+and query rows as well, and MiniMol was never run over those, so the
+arrays that a frozen-teacher benchmark arm would need do not exist in this
+study. The transfer evaluation is different: its endpoint molecules were
+embedded for the released ExpansionRx cohort, so T is scored there under
+the identical procedure, which is where \cref{sec:q3} reports it.
+Nothing was dropped after seeing a score: the benchmark teacher arm was
+never fitted, because the features it would read were never made.
+
+\begin{table}[h]
+\centering
+\caption{Shared encoder fit populations and mean assigned-donor Tanimoto
+similarities. Every row has zero recorded state, parent, and scaffold overlap
+between encoder fit states and the globally excluded populations.}
+\label{tab:donor-populations}
+\small
+\input{tables/m52_boundaries_and_donors}
+\end{table}
+
+\paragraph{Saved donor-cycle audit.}
+The original preparation receipts hash-bind all ten C/S donor arrays.
+Reconstructing their cycle decompositions verifies that every S array is
+one cycle, with lengths 12,767, 12,597, 12,593, 12,582, and 12,524 in
+split-seed order. In C, the numbers of states in reciprocal pairs are
+10,300, 10,172, 10,100, 10,094, and 10,062, respectively
+(80.2--80.7\%). The remaining cycles have lengths three through seven.
+Both arms remain nonself bijections and preserve full-bank teacher
+spectra. They do not preserve permutation cycle structure relative to
+each other, which is why C--S cannot isolate correspondence.
+
+The R arm removes that confound. For each split seed we draw a uniform
+relabeling $\sigma$ and set $\pi_R=\sigma\circ\pi_C\circ\sigma^{-1}$, a
+uniform conjugate of that seed's C permutation, so cycle type is preserved
+exactly while molecular assignment is randomized;
+\cref{prop:cycle-class} characterizes its mean target. Each receipt in
+\texttt{donors/SEED/} records the realized cycle decomposition, confirms
+it matches C's, and reports donor-similarity diagnostics; similarity never
+selects or redraws the assignment, and the randomization is written before
+any encoder fit. Realized donor Tanimoto for R matches the random control
+rather than C. The compact donor arrays, original
+preparation receipts, and \texttt{audit\_m52\_donor\_cycles.py} permit
+reproduction of the audit without the full teacher feature bank.
+
+Each TabPFN fit uses that task's original fit context from the prepared
+benchmark split. The encoder exclusion rule therefore applies to encoder
+optimization, while the readout retains the published benchmark's overlap
+properties. Original train/test partitions have exact-state overlaps in
+three tasks and connectivity-parent overlaps in five tasks. The archived
+identity audit records sums of three exact-state and 13 parent overlaps
+across tasks. Across the actual five fit contexts, exact-state overlap occurs
+in 12 task--seed pairs and parent overlap in 24 task--seed pairs. These
+counts describe repeated benchmark populations and are shared across the
+compared arms.
+
+The historical audit also finds test states present in earlier
+ESOL/FreeSolv/Lipophilicity development identities in 48 tasks, and parent
+matches in 49 tasks. Their sums across tasks are 1,894 state and 2,031 parent
+overlaps; these are task-specific counts and can count the same molecule
+more than once. Earlier ChEMBL development and foundation-model pretraining
+membership are incompletely audited. M51 scores on this suite had already
+been examined before M52 was designed.
+
+ExpansionRx has 5,326 released training rows and 2,282 test rows. Its test
+states and connectivity parents have zero overlap with the M52 inventory.
+The test-parent exclusion removes zero ExpansionRx training rows. All 2,282
+rows enter the primary cohort, and 1,649 also have scaffolds absent from
+both M52 and ExpansionRx training contexts. Endpoint contexts contain
+222--5,128 observed training labels. All encoders remain fixed during
+ExpansionRx prediction. This audit establishes the stated project-level
+exclusions; foundation-model pretraining membership remains unknown.
+
+\subsection{ExpansionRx aggregation and uncertainty}
+\label{app:transfer-metric}
+The endpoint definitions and units follow the released dataset
+\citep{expansionrx2026}. LogD measures lipophilicity; its assay pH is not
+specified in the checked release. KSOL denotes kinetic solubility
+($\mu$M). HLM and MLM CLint measure intrinsic clearance in human and mouse
+liver microsomes (mL/min/kg). Caco-2 Papp A$>$B measures apical-to-basolateral
+permeability ($10^{-6}$ cm/s), and efflux is the directional permeability
+ratio. MPPB, MBPB and MGMB denote mouse plasma protein, mouse brain protein,
+and mouse gastrocnemius muscle binding; all three report percent unbound.
+
+Let $o_{it}$ indicate an observed test label for row $i$ and endpoint $t$,
+and let $s_t$ be the mean absolute deviation from the median of that
+endpoint's observed training context. For arm $a$ and fitted repetition $r$,
+\[
+ E^{a}_{rt}=\frac{\sum_i o_{it}|\hat y^{a}_{rit}-y_{it}|}
+ {s_t\sum_i o_{it}},\qquad
+ \overline E^{a}=\frac{1}{5\cdot9}\sum_{r=1}^{5}\sum_{t=1}^{9}E^{a}_{rt}.
+\]
+The primary difference is $\Delta_{\mathrm{F3},C}=\overline E^{\mathrm{F3}}
+-\overline E^C$, with relative reduction
+$100\Delta_{\mathrm{F3},C}/\overline E^{\mathrm{F3}}$.
+The mean of fitted-model errors is used, with no prediction ensembling.
+This normalization uses the released numerical target values and provides
+a comparison within this study. Endpoint reporting requires at least 20
+observed test labels, a criterion satisfied for both reported populations.
+
+For the paired interval, first average the normalized per-row error
+difference across the five fitted models. Group these differences and
+observed-label counts by exact Bemis--Murcko scaffold
+\citep{bemis1996scaffolds} as computed by RDKit \citep{rdkit}. A resample
+draws the original number of scaffold clusters with replacement and uses
+the same cluster multiplicities for every endpoint. For each endpoint,
+divide its resampled difference sum by its resampled observed-label count,
+then average the nine endpoint means. Empty-scaffold strings constitute
+one cluster. The 2.5th and 97.5th percentiles of 2,000 draws, with generator
+seed 53001, define the reported interval. Secondary intervals are marginal and are
+not adjusted for multiple comparisons. All 2,000 resamples have adequate
+label support. The primary and strict populations contain 875 and 759
+scaffold clusters respectively.
+
+This resampling preserves paired predictions and cross-endpoint scaffold
+membership. It conditions on the five fitted models and observed endpoint
+support. The paired-seed values provide a separate description of training
+variation. The strict cohort is nested within the primary cohort. Its
+interval and scores are a diagnostic analysis of the same released test
+population.
+
+\subsection{Compute and verification scope}
+\label{app:verification}
+The runs used an NVIDIA L4. Summed recorded TabPFN fit-and-predict durations
+are 75.55 hours for the 1,740 M52 fits and 47.19 hours for the 180 M53 fits.
+Recorded encoder training-and-export durations sum to 5.99 hours for the
+25 M52 fits and 1.10 hours for the five added M53 D fits. Preparation, graph
+construction before timing, assignment, loading, other feature exports,
+and integrity checks add overhead. The sums describe timed stages, rather
+than elapsed experiment duration or billed accelerator use.
+
+The M52 audit checks 25 encoder receipts, 1,740 prediction receipts, 1,740
+official-score records, and the validation-only rate choices. Its test lock
+matches the separately retained pre-scoring copy byte for byte. Offline
+recalculation uses the saved official evaluator outputs for test metrics;
+validation losses and aggregation are recomputed from available evidence.
+For M53, verification rehashes all 180 prediction vectors and their lock,
+checks 20 export manifests and five aligned-control curves, and scores
+against the hash-pinned released CSV. An independent calculation agrees
+with the endpoint and aggregate MAEs for both populations. Model weights
+and complete embedding arrays are represented by their recorded hashes
+in the compact reviews. Replaying their generation requires the original
+GPU environments and retained large artifacts.

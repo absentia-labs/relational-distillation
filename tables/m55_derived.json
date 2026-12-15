@@ -1,0 +1,72 @@
+{
+ "C_minus_R_by_lambda": {
+  "0.1": -0.0009478982887566878,
+  "0.3": -8.888908367193915e-05,
+  "1.0": 0.0009692058146578697,
+  "3.0": 0.0031206556622573878
+ },
+ "C_outranks_R_at_every_shared_lambda": false,
+ "R_beats_ordinary_by_lambda": {
+  "0.1": false,
+  "0.3": false,
+  "1.0": false,
+  "3.0": false
+ },
+ "R_improves_on_ordinary_at_some_lambda": false,
+ "best_lambda_by_arm": {
+  "C": 3.0,
+  "R": 0.1
+ },
+ "cohort_tasks": 42,
+ "cohort_tasks_where_C_is_below_R_by_lambda": {
+  "0.1": 23,
+  "0.3": 20,
+  "1.0": 26,
+  "3.0": 27
+ },
+ "complete": true,
+ "configurations_present": 9,
+ "lambdas_present": [
+  0.0,
+  0.1,
+  0.3,
+  1.0,
+  3.0
+ ],
+ "missing": [],
+ "paired_C_minus_R_per_seed_by_lambda": {
+  "0.1": [
+   -0.004961807992442933,
+   0.0010004422191722511,
+   0.0011176709070006639
+  ],
+  "0.3": [
+   -0.0007675413228240729,
+   0.0009882696138452593,
+   -0.00048739554203691926
+  ],
+  "1.0": [
+   0.002175477185096085,
+   -2.9943954357390435e-05,
+   0.0007620842132348849
+  ],
+  "3.0": [
+   -0.00019148419986348393,
+   0.00531972400659145,
+   0.0042337271800441814
+  ]
+ },
+ "seeds_favouring_C_by_lambda": {
+  "0.1": 2,
+  "0.3": 1,
+  "1.0": 2,
+  "3.0": 2
+ },
+ "test_scores_used": false,
+ "weights_where_C_is_below_R_on_more_than_half_the_cohort": [
+  "0.1",
+  "1.0",
+  "3.0"
+ ],
+ "win_column_added_after_the_means_were_read": true
+}

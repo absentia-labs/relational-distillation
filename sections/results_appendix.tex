@@ -1,0 +1,212 @@
+\section{Complete Benchmark and Transfer Results}
+\label{app:taskresults}
+
+\paragraph{Arithmetic audit.}
+Every table the paper builds from the result files is written by a script,
+as is every figure, so neither can drift from the records. A few small
+tables are typed by hand---\cref{tab:arms}, the protocol and coverage
+summaries, and the per-comparator tables of this appendix and
+\cref{app:sensitivity}---and those, like sentences, can drift. So
+each numeric claim the abstract, introduction and results make is restated as
+an assertion in \texttt{scripts/audit\_prose\_numbers.py}, which re-derives
+it from \texttt{benchmark/method\_comparison.csv},
+\texttt{benchmark/cliff\_comparison.csv} and
+\texttt{transfer/M54\_transfer\_results.json} and fails if any disagrees.
+That covers all 229 of them: the task-win counts, the MoleculeACE and
+activity-cliff means and their relative gains, every transfer contrast,
+percentage and crossed interval quoted in the text, the share of the teacher
+gap each guided arm closes, the mismatch percentages of
+\cref{app:mismatch}, the columns the readout offered each ensemble member in
+\cref{app:coverage}, and the study's counts and descriptive statistics---fit
+and encoder-fit totals, task, suite and seed counts, donor Tanimoto and
+reciprocal-pair fractions, and the ExpansionRx test-row counts. Four body
+numbers are not re-derivable from the delivered records, and the script names
+them rather than passing over them: the encoder's parameter count, which is a
+property of the CheMeleon checkpoint; the released ExpansionRx training-row
+count and endpoint context sizes, which are organizer inputs; and the count
+of unique new transfer fits, which the M54 run archive records. The audit also
+pins every interval, count and adjudicated prediction of
+\cref{app:task-variation,app:lambda}, including both of the registered
+predictions \cref{app:lambda} reports as failing and the four
+standard-error ratios it rests that reading on, so neither appendix can
+drift from the record its pre-registered script wrote, and the counts in this paragraph itself: how
+many records the replay re-derives, how many pages the clean rebuild
+compared, and how many claims the audit makes. The sentence saying five
+records agreed outlived the arrival of a sixth, which is why those are
+pinned too. The delivered \texttt{README.md} restates the headline
+numbers for a reader who never opens the PDF, so they are read back out of
+it and checked against the same records; its page structure is checked the
+same way by \texttt{check\_package.py}, which caught it describing a
+42-page document. The script also fixes the conventions behind those
+figures, which the prose does not repeat each time: a relative gain is
+$(\text{reference}-\text{candidate})/\text{reference}$ with the reference
+the second arm named, a task win compares five-repetition means in that
+task's own metric direction, and the share of the teacher gap is
+$(\mathrm{F3}-\text{arm})/(\mathrm{F3}-\mathrm{T})$ on the macro score.
+
+\paragraph{What the supplement lets a reader check.}
+The benchmark and transfer records every number above comes from are
+delivered under \texttt{data/m54/}, together with the test locks written
+before any score was computed. From those records alone,
+\texttt{build\_m54\_tables.py}, \texttt{build\_m54\_longtable.py} and
+\texttt{build\_m54\_figure.py} reproduce every delivered table and
+\cref{fig:results} byte for byte, and the prose audit above runs with no
+other input. The archived verification records---the exhaustive
+single-cycle checks, the donor cycle-type audit, the numerical theory
+checks, the crossed resampling, the task-level resampling of
+\cref{app:task-variation} and the metric sensitivity---are re-derived
+and compared rather than hash-matched, by
+\texttt{scripts/replay\_records.py}: their contents are error magnitudes
+that should all be zero, and a re-derivation on a different numerical
+library lands a few last bits away, which a digest cannot distinguish from
+a changed result. All six agree, the crossed draws across
+$481{,}959$ values to $2.7\times10^{-13}$. A seventh script,
+\texttt{clean\_rebuild\_check.py}, copies the delivered files into an empty
+directory, compiles there, and compares the result with the delivered PDF
+page by page on extracted text; every page agrees. What the supplement cannot
+replay is the fitting itself: the encoder feature banks and teacher banks
+run to tens of gigabytes, so the mismatch diagnostic of
+\cref{app:mismatch} needs the original run directories.
+
+\subsection{All 58 benchmark tasks}
+\Cref{tab:m52-all} reports the native metrics and paired-repetition
+variability for each condition, including the two arms added in M54:
+same-molecule guidance D, re-exported from the five M53 checkpoints onto
+the original task contexts, and the cycle-matched random control R. F
+denotes the F1/F3 choice fixed using validation losses and inherited
+unchanged from M52. A task win compares seed-averaged scores in its
+official metric direction. The M52-only arms B and S are omitted from the
+printed table for width; their scores are unchanged in the archived
+record and in \texttt{benchmark/method\_comparison.csv}.
+
+\input{tables/m54_all_tasks_longtable}
+
+\subsection{Activity-cliff and subgroup summaries}
+\begin{table}[h]
+\centering
+\caption{MoleculeACE means over 30 tasks and five repetitions. Gains are
+relative reductions in the displayed mean RMSE. Overall and cliff task-win
+counts use the corresponding per-task mean metric.}
+\label{tab:cliff-detail}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Comparator & Overall RMSE & C RMSE & Gain (\%) & Cliff RMSE & C cliff RMSE & Gain (\%)\\
+\midrule
+F3, same rate & 0.647412 & 0.646114 & 0.201 & 0.754999 & 0.751698 & 0.437\\
+F, selected rate & 0.647709 & 0.646114 & 0.246 & 0.755986 & 0.751698 & 0.567\\
+C0, frozen & 0.652552 & 0.646114 & 0.987 & 0.764736 & 0.751698 & 1.705\\
+S, random donors & 0.647091 & 0.646114 & 0.151 & 0.755630 & 0.751698 & 0.520\\
+B, Morgan guidance & 0.648675 & 0.646114 & 0.395 & 0.755725 & 0.751698 & 0.533\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against F3, C improves 23/30 MoleculeACE and 18/28 Polaris/TDC tasks,
+comprising 34/47 regression and 7/11 classification tasks. Against selected
+F, the corresponding counts are 23/30, 19/28, 35/47, and 7/11. Cliff RMSE
+improves on 24/30 tasks against F3 and 25/30 against F. The five individual
+paired repetitions improve 31, 35, 37, 37, and 31 overall task metrics
+against F. These summaries describe this overlapping benchmark collection.
+
+\begin{table}[h]
+\centering
+\caption{The three design contrasts, split by suite and by task type. MolACE
+is the 30 MoleculeACE datasets; Reg.\ and Cls.\ are the 47 regression and 11
+classification tasks, a cut that crosses both suites. F is the per-task
+validation-selected ordinary arm.}
+\label{tab:contrast-subgroups}
+\small
+\input{tables/m54_benchmark_contrasts}
+\end{table}
+
+\paragraph{No single suite or task type carries the result.}
+\Cref{tab:contrast-subgroups} splits each contrast two ways. Every direction
+reported in \cref{sec:q1,sec:q2,sec:q3} is the same inside the MoleculeACE
+suite and inside the 47 regression tasks as it is overall: guidance with a
+real correspondence wins 25 of 30 MoleculeACE and 38 of 47 regression tasks
+for D and 21 of 30 and 34 of 47 head to head against R for C, while
+structural reassignment loses both cuts, 9 of 30 and 17 of 47. The
+MoleculeACE suite is 30 of the 58 tasks, so this is the cut most able to
+drive the aggregate, and it does not.
+
+The 11 classification tasks are the loose subset. Every contrast sits nearer
+one half there, and it is the one cut in which both C$-$D and R$-$F exceed
+one half, each at 7 of 11. With eleven tasks and threshold metrics that is
+three more wins than losses, well inside the task-resampling width of
+\cref{app:task-variation}, and it should not be read as reassignment or the
+random control winning: the aggregate and MoleculeACE cuts put C$-$D at 24 of
+58 and 9 of 30. We report it because it is the only subgroup that points the
+other way.
+
+\subsection{ExpansionRx endpoint results}
+\Cref{tab:transfer-endpoints} reports each endpoint in its released units
+and \cref{tab:transfer-all-contrasts} the M53 macro contrasts on both
+cohorts.
+
+\begin{table}[h]
+\centering
+\caption{ExpansionRx primary-cohort MAE in the released numeric units,
+averaged over the five fitted repetitions. Lower is better. Test-label
+counts vary by endpoint. The final column is
+$100(1-\mathrm{MAE}_C/\mathrm{MAE}_{\mathrm{F3}})$.}
+\label{tab:transfer-endpoints}
+\small
+\input{tables/m53_endpoints_tabular}
+\end{table}
+
+C improves seven endpoints over F3, with changes ranging from a 1.69\%
+worsening for MBPB to a 4.19\% reduction for MPPB. Efflux contributes about
+50\% of C's normalized error sum because its test MAE is approximately five
+times its training-context scale. MPPB and MGMB together contribute about
+59\% of the net normalized gain over F3. These descriptive decompositions
+explain why the raw endpoint table accompanies the prespecified macro
+criterion. \Cref{fig:transfer-uncertainty} shows the same four-arm M53
+population twice: the repetition-to-repetition spread on the left, and the
+scaffold-only intervals it supports on the right.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/transfer_uncertainty.pdf}
+\caption{Variation and uncertainty in the M53 primary population. Left,
+paired macro nMAE gains for the five retained encoder repetitions. Right,
+mean gains and 95\% paired scaffold-bootstrap intervals, conditional on
+those fitted models. Positive values favor C. The C--D comparison crosses
+zero under both summaries. The legend follows M53's own naming: ``Ordinary
+FT'' is F3, ``Same molecule'' is D, and ``Morgan guidance'' is C, whose
+donors are assigned by Morgan--Tanimoto similarity; it is not arm B, which
+is absent here.}
+\label{fig:transfer-uncertainty}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{M53 paired macro normalized-MAE differences. Positive values
+favor C. The strict-scaffold cohort is nested within the primary cohort.
+Intervals jointly resample scaffolds while holding fitted seeds fixed.}
+\label{tab:transfer-all-contrasts}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Population & Comparator & C nMAE & Comparator nMAE & Gain & 95\% interval\\
+\midrule
+Primary, 2,282 rows & F3 & 1.112886 & 1.127055 & 0.014169 & [0.008281, 0.020345]\\
+& D & 1.112886 & 1.113830 & 0.000944 & [$-$0.004865, 0.006992]\\
+& B & 1.112886 & 1.132108 & 0.019222 & [0.014066, 0.024572]\\
+\midrule
+Strict, 1,649 rows & F3 & 1.304138 & 1.325484 & 0.021346 & [0.014817, 0.028250]\\
+& D & 1.304138 & 1.308269 & 0.004131 & [$-$0.002765, 0.011158]\\
+& B & 1.304138 & 1.329557 & 0.025419 & [0.019644, 0.031256]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As an additional post-hoc control comparison computed during manuscript
+revision, D improves primary macro nMAE by 1.17\% over F3. Its absolute gain
+is 0.013226, with a conditional scaffold interval of [0.007511, 0.018861]
+under the same resampling rule---the M54 recomputation's, as in
+\cref{tab:crossed-full}; the superseded M53 run gave [0.007727,
+0.018899]---and all five seedwise gains are positive.
+This calculation further characterizes same-molecule guidance alongside
+the prespecified C comparisons. A complete frozen-CheMeleon and direct
+MiniMol readout comparison remains outside the four-arm M53 design.

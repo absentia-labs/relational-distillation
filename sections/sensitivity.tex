@@ -1,0 +1,155 @@
+\section{Post-Hoc Sensitivity to the Organizer's Endpoint Scale}
+\label{app:sensitivity}
+
+\paragraph{Status and scope.}
+This analysis was added during manuscript revision, after the original M53
+results had been inspected. It changes only the scoring of the same 180
+locked prediction vectors. No encoder, readout, hyperparameter, prediction,
+or population definition was changed. The originally specified raw-scale
+nMAE remains the primary metric. The sensitivity uses the organizer's
+endpoint transformation and relative absolute error (RAE) definition
+\citep{openadmet2026scoring}, but our aggregation and uncertainty procedure
+remain a within-study comparison rather than a recreation of the official
+leaderboard. In particular, the organizer code summarizes endpointwise
+row-bootstrap results; we report plug-in endpoint RAE averaged over fitted
+repetitions and use a joint paired scaffold bootstrap.
+
+\paragraph{Metric.}
+Let $\mathcal{O}_t$ be the observed-label rows of endpoint $t$ in the analysis
+population. For both predictions and targets, define
+\begin{equation}
+ h_t(v)=
+ \begin{cases}
+ v,&t=\text{LogD},\\
+ \log_{10}(1+\max(v,0)),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+With $\bar z_t=|\mathcal{O}_t|^{-1}\sum_{i\in\mathcal{O}_t}h_t(y_{it})$,
+the endpoint denominator and score for arm $a$, fitted repetition $s$, are
+\begin{align}
+ d_t^{\mathrm{test}}
+ &=\frac{1}{|\mathcal{O}_t|}\sum_{i\in\mathcal{O}_t}
+       |h_t(y_{it})-\bar z_t|,\\
+ \mathrm{RAE}_{a,s,t}
+ &=\frac{\sum_{i\in\mathcal{O}_t}|h_t(\hat y_{a,s,it})-h_t(y_{it})|}
+ {|\mathcal{O}_t|d_t^{\mathrm{test}}},\qquad
+ \overline{\mathrm{RAE}}_a=\frac{1}{45}\sum_{s=1}^{5}\sum_{t=1}^{9}
+ \mathrm{RAE}_{a,s,t}.
+\end{align}
+Thus the denominator is computed from transformed \emph{test} values
+about their mean, separately for the primary and strict populations. This
+differs from the original training-context normalization about its median.
+Missing target values are excluded endpointwise; predictions are available
+for every query. The repetitions are averaged as scores, not ensembled as
+predictions.
+
+\begin{table}[h]
+\centering
+\caption{Post-hoc organizer-scale macro RAE of the unchanged M53 predictions.
+Lower is better. The strict population is nested in the primary population.}
+\label{tab:sensitivity-macro}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Population & Rows & F3 & C & D & B\\
+\midrule
+Primary & 2,282 & 0.735233 & 0.729916 & \textbf{0.723493} & 0.742011\\
+Strict scaffold & 1,649 & 0.829452 & 0.820262 & \textbf{0.814610} & 0.836077\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conditional uncertainty.}
+For each population, we draw its number of distinct scaffold clusters with
+replacement, use the same cluster draw across all arms and endpoints, and
+retain all rows of each sampled cluster with their multiplicities. There
+are 875 primary and 759 strict clusters; an empty scaffold constitutes one
+cluster. We use 2,000 draws and seed 53001. Each draw recomputes its observed
+endpoint counts, transformed test means, and denominators
+$d_t^{\mathrm{test}}$. All 2,000 draws have positive denominators and
+endpoint support. Percentile intervals are conditional on the five fitted
+repetitions per arm and the observed endpoint support, and are reported in
+\cref{tab:sensitivity-contrasts}. These marginal secondary intervals have no
+multiplicity adjustment.
+They do not include model refitting or uncertainty over future training seeds.
+
+\begin{table}[h]
+\centering
+\caption{Post-hoc paired organizer-scale RAE contrasts. For ``A vs B'',
+the gain is $\overline{\mathrm{RAE}}_B-\overline{\mathrm{RAE}}_A$,
+so positive favors A. Relative gain divides this difference by B's score.
+Endpoint and seed wins compare their respective averaged scores.}
+\label{tab:sensitivity-contrasts}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Population & Contrast & Gain & Relative (\%) & 95\% interval & Endpoints & Seeds\\
+\midrule
+Primary & C vs F3 & 0.005317 & 0.723 & [0.001880, 0.009007] & 7/9 & 5/5\\
+ & C vs D & $-$0.006422 & $-$0.888 & [$-$0.009598, $-$0.003012] & 3/9 & 2/5\\
+ & C vs B & 0.012095 & 1.630 & [0.008626, 0.016055] & 7/9 & 4/5\\
+ & D vs F3 & 0.011740 & 1.597 & [0.008089, 0.015751] & 6/9 & 5/5\\
+\midrule
+Strict & C vs F3 & 0.009190 & 1.108 & [0.004883, 0.013655] & 7/9 & 5/5\\
+ & C vs D & $-$0.005652 & $-$0.694 & [$-$0.010158, $-$0.000881] & 4/9 & 2/5\\
+ & C vs B & 0.015814 & 1.891 & [0.010960, 0.020636] & 7/9 & 4/5\\
+ & D vs F3 & 0.014842 & 1.789 & [0.009704, 0.019837] & 5/9 & 4/5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interpretation.}
+C retains an improvement over F3: 0.72\% on the primary cohort and 1.11\%
+on the strict cohort, with positive differences in all five fitted
+repetitions. However, D has lower organizer-scale RAE than C on both
+populations, and both conditional C--D intervals favor D. This contrasts
+with their near tie under the original raw-scale metric. The experiment
+therefore supports a modest benefit of teacher guidance while providing
+no consistent advantage for structural donor assignment over same-molecule
+guidance. The sensitivity is evidence of dependence on the scoring scale,
+not a replacement for the original primary analysis or a new confirmatory
+experiment. These intervals condition on fitted repetitions. The later
+crossed sensitivity in \cref{app:crossed} widens the primary C--F3 interval
+and both C--D intervals to include zero. The fixed-repetition intervals
+must therefore not be interpreted as accounting for all observed fitting
+variation. \Cref{tab:sensitivity-macro} gives the macro scores these
+contrasts are formed from and \cref{tab:sensitivity-endpoints} the
+endpoint detail.
+
+\begin{table}[h]
+\centering
+\caption{Primary-population organizer-scale endpoint RAE, averaged over
+five repetitions. All endpoints use the transformation above; lower is
+better. The relative-gain column compares C to F3 on the transformed scale.}
+\label{tab:sensitivity-endpoints}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Endpoint & Observed & F3 & C & D & B & C/F3 gain (\%)\\
+\midrule
+LogD & 2,270 & 0.610698 & 0.618895 & 0.621174 & 0.607907 & -1.342\\
+KSOL & 2,170 & 0.682882 & 0.681411 & 0.681071 & 0.687068 & 0.215\\
+HLM CLint & 782 & 0.787699 & 0.783153 & 0.779232 & 0.800515 & 0.577\\
+MLM CLint & 1,170 & 0.934675 & 0.930255 & 0.908891 & 0.947653 & 0.473\\
+Caco-2 Papp A$>$B & 1,616 & 1.095616 & 1.087409 & 1.043171 & 1.113985 & 0.749\\
+Caco-2 efflux & 1,616 & 0.770381 & 0.756266 & 0.746989 & 0.776855 & 1.832\\
+MPPB & 454 & 0.661625 & 0.638417 & 0.637109 & 0.673527 & 3.508\\
+MBPB & 451 & 0.465440 & 0.477946 & 0.480197 & 0.465871 & -2.687\\
+MGMB & 209 & 0.608083 & 0.595492 & 0.613608 & 0.604722 & 2.071\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recomputable evidence.}
+An accompanying compressed evidence file contains all four arms, five
+repetitions, nine endpoints, row identities, targets and missingness masks,
+scaffold identifiers, strict-cohort membership, and the original public
+CSV bytes. The scoring script checks the original lock/manifest hash chain
+and reconstructs all 180 prediction files byte for byte before computing
+either metric. It also checks exact ordered identity agreement with the
+pinned test CSV. Recalculation reproduces the original raw-scale scores
+and all six original paired confidence intervals to numerical precision.
+An additional endpointwise implementation and explicit duplicated-row
+bootstrap check agree with the vectorized sensitivity calculation.
+These checks reproduce scoring from archived predictions; they do not
+replay GPU training or inference.

@@ -1,0 +1,62 @@
+\subsection{What the Random-Donor Control Preserves}
+\label{sec:cycle}
+Random reassignment does not remove the relational penalty: the
+full-bank spectrum is unchanged while the correspondence changes. S's
+exact randomization links each state to its successor in a uniform
+ordering, a uniform single $n$-cycle.
+
+Let $A\in\R^{n\times2048}$ and $U\in\R^{n\times512}$ collect the
+row-normalized student and teacher vectors of \cref{sec:method}, let
+$\off(\cdot)$ zero a matrix's diagonal, let $G_\pi$ have entries
+$u_{\pi(i)}^\top u_{\pi(j)}$ and write
+$\mathcal L_\pi(A)=\|\off(AA^\top-G_\pi)\|_F^2/m$ for the full-bank
+guidance loss under assignment $\pi$. Let $G=UU^\top$,
+$\rho_i=\sum_{j\ne i}G_{ij}$,
+$T_G=\sum_i\rho_i$, $m=n(n-1)$, and $\mu=T_G/m$.
+
+\begin{theorem}[Mean target of a random donor cycle]
+\label{thm:cycle}
+For $n\ge3$, fixed $A,U$, and a uniform single $n$-cycle $\pi$,
+the mean off-diagonal target is
+\begin{equation}
+ \bar G^{\rm cyc}_{ij}
+ =\E_\pi G_{\pi(i),\pi(j)}
+ =\frac{T_G-\rho_i-\rho_j}{(n-1)(n-2)},\quad i\ne j.
+ \label{eq:cycle-mean}
+\end{equation}
+Set its diagonal to zero. Then
+\begin{equation}
+ \E_\pi\mathcal L_\pi(A)
+ =\frac{\|\off(AA^\top)-\bar G^{\rm cyc}\|_F^2}{m}+c_U,
+ \label{eq:cycle-risk}
+\end{equation}
+where $c_U=(\|\off G\|_F^2-\|\bar G^{\rm cyc}\|_F^2)/m\ge0$
+is independent of $A$. For teacher rows of norm at most one,
+$|\bar G^{\rm cyc}_{ij}-\mu|\le4/(n-2)$.
+\end{theorem}
+
+The approximation to a constant has an exact bank-specific diagnostic.
+Let $r_i=\rho_i/(n-1)$ be each state's off-diagonal teacher row mean and
+$s_{\rm row}^2=n^{-1}\sum_i(r_i-\mu)^2$. Then
+\begin{equation}
+ \left[\frac1m\sum_{i\ne j}(\bar G^{\rm cyc}_{ij}-\mu)^2\right]^{1/2}
+ =\frac{\sqrt2\,s_{\rm row}}{\sqrt{(n-1)(n-2)}}.
+ \label{eq:cycle-rms}
+\end{equation}
+Thus the cycle and unrestricted-permutation mean targets coincide exactly
+if and only if the teacher row means are equal. This concerns target
+\emph{means}, not the variation of a realized cycle. Under an unrestricted
+uniform permutation the mean is exactly $\mu$. If student rows have unit
+norm, its expected loss, up to a constant, is
+\begin{equation}
+ \frac{\|A^\top A\|_F^2-2\mu\|\textstyle\sum_i a_i\|_2^2}{m}.
+ \label{eq:frame-potential}
+\end{equation}
+The first term is the classical frame potential
+\citep{benedetto2003frames}; the second acts on the representation centroid.
+The random control thus carries a geometric regularization without any
+molecule-specific correspondence.
+The identities concern a \emph{fixed} student averaged over assignments.
+S trains with one fixed cycle, so they do not identify the loss at its
+assignment-dependent trained solution. Proofs and exhaustive small-bank
+checks appear in \cref{app:cycle}.

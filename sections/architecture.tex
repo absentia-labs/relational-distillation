@@ -1,0 +1,114 @@
+\section{Architecture and Executable Data Flow}
+\label{app:architecture}
+The intervention changes the training objective and donor correspondence,
+while retaining the original CheMeleon architecture. There is no feature
+concatenation with MiniMol, no cross-attention module, and no teacher at
+inference. ``Structure'' refers to chirality-aware molecular graph
+fingerprints used to assign donors; it does not mean that this pipeline
+consumes three-dimensional coordinates.
+
+\subsection{Directed bond encoder}
+For a graph with atom attributes $x_v$ and directed bond attributes $e_{vw}$,
+write the inherited message-passing block as
+\begin{align}
+ q_{vw}&=W_i[x_v\Vert e_{vw}],\\
+ h_{vw}^{(0)}&=\tau(q_{vw}),\\
+ m_{vw}^{(\ell)}&=\sum_{u\in\mathcal N(v)\setminus\{w\}}h_{uv}^{(\ell-1)},\\
+ h_{vw}^{(\ell)}&=\tau\{q_{vw}+W_hm_{vw}^{(\ell)}\},\\
+ h_v&=\tau\!\left(W_o[x_v\Vert\sum_{u\in\mathcal N(v)}h_{uv}^{(L-1)}]+b_o\right),\\
+ f_\theta(x)&=|V(x)|^{-1}\sum_{v\in V(x)}h_v\in\mathbb R^{2048}.
+ \label{eq:architecture-dmpnn}
+\end{align}
+Here $\tau$ is ReLU, reverse-edge exclusion prevents immediate backtracking,
+and the incoming messages to $v$ are used before atom pooling. The bond
+update reuses the \emph{preactivation} $q_{vw}$, not the activated
+$h_{vw}^{(0)}$. The checkpoint supplies the depth and all architectural
+hyperparameters; the source pretraining recipe specifies depth six and
+hidden width 2,048. The adaptation code reconstructs
+\texttt{BondMessagePassing} from the serialized hyperparameters, loads its
+weights strictly, and asserts exactly 8,714,240 encoder parameters.
+Pooling is \texttt{MeanAggregation}. The foundation checkpoint SHA-256 is
+\begin{center}\small
+\texttt{c376624d3407204e780a0ed13a9ac097cc9bb1c13ef89cdbc633c1715c183651}.
+\end{center}
+These are inherited model components
+\citep{yang2019representations,heid2024chemprop,burns2025chemeleon}, not
+architectural contributions of this study.
+
+The temporary head has parameters
+$W_1\in\mathbb R^{128\times2048}$ and
+$W_2\in\mathbb R^{58\times128}$, with biases:
+\[
+ h_\phi(z)=W_2\operatorname{ReLU}(W_1z+b_1)+b_2.
+\]
+The guidance branch instead computes normalized rows of $z$ and the frozen
+512-dimensional MiniMol vectors. Both produce a $b\times b$ Gram matrix;
+no learned projection between their unequal feature widths is required.
+Only off-diagonal entries enter the loss. Teacher rows are never optimized,
+and teacher donors never replace the student's supervised labels.
+
+\subsection{Three distinct normalizations}
+Let $\mathcal B_r$ be repetition $r$'s eligible encoder-training bank and
+$\mathcal C_t$ a downstream endpoint's context. The normalization stages are
+\begin{align}
+ z_i^{\rm train}&=\clip[(f_\theta(x_i)-\mu_{0,r})/s_{0,r},-6,6],
+ &&(\mu_{0,r},s_{0,r})\text{ fixed from }f_{\theta_0}(\mathcal B_r),\\
+ a_i&=z_i^{\rm train}/\max(\|z_i^{\rm train}\|,10^{-6}),
+ &&\text{student cosine-guidance rows},\\
+ \widetilde z_{at}(x)&=\clip[(f_{\theta_a}(x)-\mu_{at}^{\rm ctx})/
+                       s_{at}^{\rm ctx},-6,6],
+ &&(\mu_{at}^{\rm ctx},s_{at}^{\rm ctx})\text{ fitted on }\mathcal C_t.
+\end{align}
+MiniMol has its own training-bank feature scaler followed by clipping and
+row normalization. At inference, the raw encoder output is freshly scaled
+on each endpoint context. The prediction is
+\[
+ \widehat y_{at}(x)=\operatorname{TabPFN}_{\psi}
+ \big(\{(\widetilde z_{at}(x_i),y_{it}):i\in\mathcal C_t\},
+      \widetilde z_{at}(x)\big).
+\]
+The pretrained TabPFN weights $\psi$ and inference recipe are fixed across
+arms. There is no gradient through this predictor during encoder
+adaptation. ``Matched readout'' fixes the algorithm, not its numerical
+predictions: changing the encoder changes the context and query features.
+
+\begin{algorithm}[ht]
+\caption{Executed guided encoder and matched readout}
+\label{alg:executed}
+\begin{algorithmic}[1]
+\REQUIRE Foundation encoder $\theta_0$; eligible states $\mathcal B_r$;
+eligible labels and measurement counts; frozen teacher bank; fixed arm $a$.
+\STATE Fit training-bank normalization using $\theta_0$ and teacher rows.
+\STATE Fix donors: structure assignment C, random single cycle S, or identity D.
+\STATE Initialize $\theta\leftarrow\theta_0$ and the paired temporary head $\phi$.
+\FOR{epochs $1,\ldots,20$}
+\STATE Shuffle unique states with the paired encoder seed.
+\FOR{state minibatches $I$}
+\STATE Compute $z_I$, temporary predictions, and the count-weighted
+loss in \cref{eq:supervision}.
+\STATE Compute $\widehat{\mathcal L}_\pi$ from two normalized Gram matrices;
+use Morgan targets for B and zero auxiliary loss for F1/F3.
+\STATE Update $\theta,\phi$ by the specified AdamW step on
+$\widehat{\mathcal L}_{\rm sup}+\lambda\widehat{\mathcal L}_\pi$.
+\ENDFOR
+\ENDFOR
+\STATE Discard $\phi$; freeze the epoch-20 encoder and export native features.
+\FOR{downstream endpoints $t$}
+\STATE Fit a fresh context scaler; apply it to context and blind queries.
+\STATE Fit/predict with the fixed eight-member TabPFN procedure.
+\STATE Save predictions and provenance before scoring test targets.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational consequences}
+Each minibatch guidance computation costs
+$O(b^2(d_s+d_t))$ for $d_s=2048,d_t=512$, with $O(b^2)$ Gram storage.
+It introduces no new trainable teacher or alignment parameters. The
+structure assignment is less scalable: a dense $n\times n$ float32
+similarity matrix requires $4n^2$ bytes, approximately 0.64 GB at
+$n=12{,}600$, before solver and temporary-array overhead. Global assignment
+also incurs a substantial preprocessing cost. The present study does not
+show that this extra cost improves on identity donors. TabPFN dominates
+the recorded fit/predict stage totals. These costs are part of the
+comparison, even though the teacher is absent at inference.

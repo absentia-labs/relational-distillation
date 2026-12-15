@@ -1,0 +1,465 @@
+{
+ "review_date": "2026-11-23",
+ "review_timezone": "America/Louisville",
+ "scope": "Focused primary-source review for this manuscript; not an exhaustive systematic review or a new benchmark.",
+ "compiled_reference_count_before": 25,
+ "compiled_reference_count_after": 65,
+ "bibliography_entry_count_before": 38,
+ "bibliography_entry_count_after": 76,
+ "new_bibliography_entries": 38,
+ "retained_entries_newly_cited": 2,
+ "methods": "Read closest methodological papers and relevant primary abstracts/metadata. Record the depth of source access separately. Bibliographic years follow published editions where available; preprints remain labeled as such.",
+ "limitations": [
+  "Abstract-only entries support the limited descriptions recorded here, not a reproduction of their algorithms.",
+  "Publisher search metadata was used when a publisher blocked full-text access; alternative author/preprint copies were used for close-method details.",
+  "The source audit is not a certificate of novelty or publication readiness.",
+  "No cited external method was newly trained in this revision.",
+  "The two entries added on 2026-12-05 (peng2019cckd, liu2019irg) rest on search-result summaries of the publisher pages, which carry the venue, author list, pages and the described objective; their rows in the correspondence table state only what those summaries support.",
+  "The three further entries added later on 2026-12-05 (zhang2025vrm, sheshanarayana2025kdscalability, guan2026tabularicl) rest on the arXiv and publisher abstract pages read that day, which carry the venue, author list and the described contribution; the appendix states only what those pages support, and none of the three was rerun or used as a baseline."
+ ],
+ "sources": [
+  {
+   "key": "hinton2015distilling",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Distilling the Knowledge in a Neural Network",
+   "year": 2015,
+   "source_url": "https://arxiv.org/abs/1503.02531",
+   "evidence_level": "abstract_and_primary_metadata",
+   "claim_scope": "Prediction-level knowledge transfer; no new performance comparison."
+  },
+  {
+   "key": "romero2015fitnets",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{FitNets}: Hints for Thin Deep Nets",
+   "year": 2015,
+   "source_url": "https://arxiv.org/abs/1412.6550",
+   "evidence_level": "abstract_and_primary_metadata",
+   "claim_scope": "Intermediate hints provide a precedent for feature transfer."
+  },
+  {
+   "key": "passalis2018pkt",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Learning Deep Representations with Probabilistic Knowledge Transfer",
+   "year": 2018,
+   "source_url": "https://arxiv.org/pdf/1803.10837",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "Shifted cosine conditional probabilities and teacher-to-student KL; distinct from a softmax loss."
+  },
+  {
+   "key": "tian2020crd",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Contrastive Representation Distillation",
+   "year": 2020,
+   "source_url": "https://arxiv.org/pdf/1910.10699",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "Contrastive representation transfer with paired examples."
+  },
+  {
+   "key": "zheng2021ressl",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{ReSSL}: Relational Self-Supervised Learning with Weak Augmentation",
+   "year": 2021,
+   "source_url": "https://proceedings.neurips.cc/paper/2021/hash/14c4f36143b4b09cbc320d7c95a50ee7-Abstract.html",
+   "evidence_level": "publisher_abstract_and_metadata",
+   "claim_scope": "Sharpened pairwise distributions, augmentations and a momentum teacher."
+  },
+  {
+   "key": "yuan2020smoothing",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Revisiting Knowledge Distillation via Label Smoothing Regularization",
+   "year": 2020,
+   "source_url": "https://arxiv.org/abs/1909.11723",
+   "evidence_level": "abstract_and_primary_metadata",
+   "claim_scope": "Distillation/label-smoothing connection; final published title used."
+  },
+  {
+   "key": "mobahi2020selfdistillation",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Self-Distillation Amplifies Regularization in Hilbert Space",
+   "year": 2020,
+   "source_url": "https://proceedings.neurips.cc/paper/2020/hash/2288f691b58edecadcc9a8691762b4fd-Abstract.html",
+   "evidence_level": "full_paper_theory",
+   "claim_scope": "Hilbert-space spectral regularization from repeated self-distillation; a different statistical model."
+  },
+  {
+   "key": "sarnthein2023random",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Random Teachers are Good Teachers",
+   "year": 2023,
+   "source_url": "https://proceedings.mlr.press/v202/sarnthein23a.html",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "Random teacher parameters and training dynamics, not shuffled rows of a trained molecular teacher."
+  },
+  {
+   "key": "das2023noise",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Understanding Self-Distillation in the Presence of Label Noise",
+   "year": 2023,
+   "source_url": "https://proceedings.mlr.press/v202/das23d.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Self-distillation with label noise; does not prove benefits of our donor reassignment."
+  },
+  {
+   "key": "cortes2012alignment",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Algorithms for Learning Kernels Based on Centered Alignment",
+   "year": 2012,
+   "source_url": "https://jmlr.org/papers/v13/cortes12a.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Centered kernel alignment differs from the executed off-diagonal cosine discrepancy."
+  },
+  {
+   "key": "vogelstein2015faq",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Fast Approximate Quadratic Programming for Graph Matching",
+   "year": 2015,
+   "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121002",
+   "evidence_level": "full_article_method",
+   "claim_scope": "Quadratic graph-matching trace objective; no claim that its solver was executed here."
+  },
+  {
+   "key": "xu2019gromov",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Gromov--Wasserstein Learning for Graph Matching and Node Embedding",
+   "year": 2019,
+   "source_url": "https://proceedings.mlr.press/v97/xu19b.html",
+   "evidence_level": "full_paper_method_and_author_list",
+   "claim_scope": "Relation comparison through couplings; full PDF resolves a publisher author-metadata error."
+  },
+  {
+   "key": "hu2020pretraining",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Strategies for Pre-training Graph Neural Networks",
+   "year": 2020,
+   "source_url": "https://arxiv.org/abs/1905.12265",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Graph pretraining and transfer behavior."
+  },
+  {
+   "key": "wang2022molclr",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Molecular contrastive learning of representations via graph neural networks",
+   "year": 2022,
+   "source_url": "https://arxiv.org/abs/2102.10056",
+   "evidence_level": "primary_abstract_and_publisher_metadata",
+   "claim_scope": "Molecular contrastive representation learning."
+  },
+  {
+   "key": "wang2022imolclr",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Improving Molecular Contrastive Learning via Faulty Negative Mitigation and Decomposed Fragment Contrast",
+   "year": 2022,
+   "source_url": "https://arxiv.org/abs/2202.09346",
+   "evidence_level": "full_paper_method_and_publisher_metadata",
+   "claim_scope": "Chemical similarity mitigates faulty contrastive negatives; not a bijective donor assignment."
+  },
+  {
+   "key": "liu2022graphmvp",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Pre-training Molecular Graph Representation with {3D} Geometry",
+   "year": 2022,
+   "source_url": "https://arxiv.org/pdf/2110.07728",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "Paired 2D/3D pretraining with contrastive and generative components."
+  },
+  {
+   "key": "stark2022infomax",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{3D} Infomax improves {GNNs} for Molecular Property Prediction",
+   "year": 2022,
+   "source_url": "https://proceedings.mlr.press/v162/stark22a.html",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "3D-informed representation transfer to a 2D molecular predictor."
+  },
+  {
+   "key": "li2022geomgcl",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{GeomGCL}: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+   "year": 2022,
+   "source_url": "https://ojs.aaai.org/index.php/AAAI/article/view/20377",
+   "evidence_level": "primary_abstract_and_publisher_metadata",
+   "claim_scope": "Dual-view 2D/3D geometric contrastive learning."
+  },
+  {
+   "key": "zhou2025mmfrl",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Multimodal fusion with relational learning for molecular property prediction",
+   "year": 2025,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12228680/",
+   "evidence_level": "full_article_method",
+   "claim_scope": "Relative-similarity distributions and cross-entropy from auxiliary molecular modalities."
+  },
+  {
+   "key": "lim2026ark",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Angular relational knowledge distillation of machine learning interatomic potentials for scalable catalyst exploration",
+   "year": 2026,
+   "source_url": "https://snu.elsevierpure.com/en/publications/angular-relational-knowledge-distillation-of-machine-learning-int/",
+   "evidence_level": "author_institution_abstract_and_metadata",
+   "claim_scope": "Interatomic relational distillation for potentials; no detailed objective reproduction claimed."
+  },
+  {
+   "key": "yang2019representations",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Analyzing Learned Molecular Representations for Property Prediction",
+   "year": 2019,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6727618/",
+   "evidence_level": "full_article_method_and_correction",
+   "claim_scope": "Directed bond message passing is inherited; no original benchmark advantage is reused."
+  },
+  {
+   "key": "heid2024chemprop",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{Chemprop}: A Machine Learning Package for Chemical Property Prediction",
+   "year": 2024,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10777403/",
+   "evidence_level": "primary_article_abstract_and_metadata",
+   "claim_scope": "Chemprop implementation attribution; issue year is 2024."
+  },
+  {
+   "key": "huang2021tdc",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development",
+   "year": 2021,
+   "source_url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/4c56ff4ce4aaf9573aa5dff913df997a-Abstract-round1.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Drug-discovery benchmark infrastructure and tasks."
+  },
+  {
+   "key": "sheridan2013timesplit",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Time-Split Cross-Validation as a Method for Estimating the Goodness of Prospective Prediction",
+   "year": 2013,
+   "source_url": "https://pubs.acs.org/doi/10.1021/ci400084k",
+   "evidence_level": "publisher_search_metadata_and_abstract",
+   "claim_scope": "Temporal validation targets prospective prediction; no numerical result imported."
+  },
+  {
+   "key": "landrum2023simpd",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{SIMPD}: an algorithm for generating simulated time splits for validating machine learning approaches",
+   "year": 2023,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10712068/",
+   "evidence_level": "full_article_introduction_and_method",
+   "claim_scope": "Simulated project evolution motivates chemical-shift evaluation."
+  },
+  {
+   "key": "demsar2006comparisons",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+   "year": 2006,
+   "source_url": "https://www.jmlr.org/papers/v7/demsar06a.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Across-dataset comparisons have distinct statistical units; no independence assumption imported."
+  },
+  {
+   "key": "bouthillier2021variance",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Accounting for Variance in Machine Learning Benchmarks",
+   "year": 2021,
+   "source_url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Benchmark uncertainty includes data and training variation."
+  },
+  {
+   "key": "owen2012arrays",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Bootstrapping data arrays of arbitrary order",
+   "year": 2012,
+   "source_url": "https://arxiv.org/abs/1106.2125",
+   "evidence_level": "primary_abstract_and_publication_metadata",
+   "claim_scope": "Product reweighting for crossed data; not an automatic coverage theorem for our nonlinear metrics."
+  },
+  {
+   "key": "zbontar2021barlow",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Barlow Twins: Self-Supervised Learning via Redundancy Reduction",
+   "year": 2021,
+   "source_url": "https://proceedings.mlr.press/v139/zbontar21a.html",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Cross-view feature-correlation regularization; different from an example Gram penalty."
+  },
+  {
+   "key": "bardes2022vicreg",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{VICReg}: Variance-Invariance-Covariance Regularization for Self-Supervised Learning",
+   "year": 2022,
+   "source_url": "https://arxiv.org/abs/2105.04906",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Explicit variance/covariance terms; our centroid term is not an automatic anti-collapse guarantee."
+  },
+  {
+   "key": "wu2018moleculenet",
+   "status": "retained_entry_newly_cited",
+   "bibliography_title": "{MoleculeNet}: a benchmark for molecular machine learning",
+   "year": 2018,
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5868307/",
+   "evidence_level": "primary_article_abstract",
+   "claim_scope": "Molecular benchmark task organization; endpoints are not thereby independent."
+  },
+  {
+   "key": "ash2025comparison",
+   "status": "retained_entry_newly_cited",
+   "bibliography_title": "Practically Significant Method Comparison Protocols for Machine Learning in Small Molecule Drug Discovery",
+   "year": 2025,
+   "source_url": "https://research.chalmers.se/publication/548496/file/548496_Fulltext.pdf",
+   "evidence_level": "full_paper_evaluation_guidelines",
+   "claim_scope": "Practical significance requires effect size and decision-relevant metrics."
+  },
+  {
+   "key": "park2019rkd",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Relational Knowledge Distillation",
+   "year": 2019,
+   "source_url": "https://arxiv.org/pdf/1904.05068",
+   "evidence_level": "full_paper_method_and_publisher_metadata",
+   "claim_scope": "Distance-wise and angle-wise relational targets on corresponding examples."
+  },
+  {
+   "key": "tung2019similarity",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Similarity-Preserving Knowledge Distillation",
+   "year": 2019,
+   "source_url": "https://arxiv.org/pdf/1907.09682",
+   "evidence_level": "full_paper_method",
+   "claim_scope": "Normalizes Gram rows after forming the activation Gram; unlike our feature-row normalization."
+  },
+  {
+   "key": "burns2025chemeleon",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Deep Learning Foundation Models from Classical Molecular Descriptors",
+   "year": 2025,
+   "source_url": "https://arxiv.org/abs/2506.15792",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Descriptor-pretrained foundation encoder; preserves original attribution."
+  },
+  {
+   "key": "minimol2025",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "{MiniMol}: A Parameter-Efficient Foundation Model for Molecular Learning",
+   "year": 2024,
+   "source_url": "https://arxiv.org/abs/2404.14986",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Frozen molecular teacher; existing key retained while bibliographic year remains 2024."
+  },
+  {
+   "key": "banaszewski2026monroe",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Monroe: A Molecular Foundation Model for In-Context Probabilistic Inference",
+   "year": 2026,
+   "source_url": "https://arxiv.org/abs/2608.18982",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Molecular foundation representations and in-context probabilistic inference are prior work. Also cited, from the same abstract, for reporting frozen MiniMol and frozen CheMeleon paired with a prior-data-fitted downstream predictor as state-of-the-art variants, which is the design of our T and C0 arms; its scores are not reused and no configuration of ours is taken from it.",
+   "note": "Re-checked 2026-12-05: the arXiv record for 2608.18982v3 carries the authors' comment \"40th Conference on Neural Information Processing Systems (NeurIPS 2026)\", so the entry was changed from a preprint to the conference paper. The venue rests on that comment, not on a proceedings page."
+  },
+  {
+   "key": "benhicham2026tfm",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Tabular foundation models for in-context prediction of molecular properties",
+   "year": 2026,
+   "source_url": "https://arxiv.org/abs/2604.16123",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Molecular representation plus tabular foundation model is prior art."
+  },
+  {
+   "key": "lee2026molpair",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "Molecular Property Prediction under Structural Shift with Tabular Foundation Models",
+   "year": 2026,
+   "source_url": "https://arxiv.org/abs/2609.38744",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Pairwise prediction under structural shift; an inference intervention rather than our encoder adaptation."
+  },
+  {
+   "key": "tabpfn35_2026",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "{TabPFN-3.5}: Technical Report",
+   "year": 2026,
+   "source_url": "https://arxiv.org/abs/2609.17895",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Technical-report attribution; no revision of the executed predictor version."
+  },
+  {
+   "key": "menon2021distillation",
+   "status": "retained_entry_rechecked",
+   "bibliography_title": "A statistical perspective on distillation",
+   "year": 2021,
+   "source_url": "https://proceedings.mlr.press/v139/menon21a.html",
+   "evidence_level": "primary_paper_summary",
+   "claim_scope": "Statistical bias/variance interpretation of distillation precedes our conditional relational specialization."
+  },
+  {
+   "key": "nguyen2026glacier",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "GLACIER: A Multimodal Student-Teacher Foundation Model for Molecular Property Prediction",
+   "year": 2026,
+   "source_url": "https://arxiv.org/pdf/2606.11382",
+   "evidence_level": "primary_full_text_sections_3_3_and_4_1_and_authors_repository_metadata",
+   "claim_scope": "Prior molecular distillation from fixed MiniMol/MolFormer embeddings through projected contrastive objectives into a multimodal student. No external performance comparison or superiority claim."
+  },
+  {
+   "key": "peng2019cckd",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Correlation Congruence for Knowledge Distillation",
+   "year": 2019,
+   "source_url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Peng_Correlation_Congruence_for_Knowledge_Distillation_ICCV_2019_paper.html",
+   "evidence_level": "search_result_abstract_summary_and_publisher_metadata",
+   "claim_scope": "Transfers instance-correlation matrices with a kernel expansion, under corresponding examples; cited for the relation-transfer family and for one row of the correspondence table. No new performance comparison."
+  },
+  {
+   "key": "liu2019irg",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Knowledge Distillation via Instance Relationship Graph",
+   "year": 2019,
+   "source_url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Liu_Knowledge_Distillation_via_Instance_Relationship_Graph_CVPR_2019_paper.html",
+   "evidence_level": "search_result_abstract_summary_and_publisher_metadata",
+   "claim_scope": "Transfers instance features, their pairwise edges and layer transformations, under corresponding examples; cited for the relation-transfer family and for one row of the correspondence table. No new performance comparison."
+  },
+  {
+   "key": "zhang2025vrm",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "{VRM}: Knowledge Distillation via Virtual Relation Matching",
+   "year": 2025,
+   "source_url": "https://arxiv.org/abs/2502.20760",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Published evidence that what a relational objective encodes, and not only that one is present, affects what transfers; cited to make the loss form a variable rather than a setting. Not reproduced or compared against here."
+  },
+  {
+   "key": "sheshanarayana2025kdscalability",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Knowledge Distillation for Molecular Property Prediction: A Scalability Analysis",
+   "year": 2025,
+   "source_url": "https://doi.org/10.1002/advs.202503271",
+   "evidence_level": "publisher_abstract_and_metadata",
+   "claim_scope": "Distillation for molecular property prediction whose reported gains are against training without distillation; cited as an instance of the comparison structure this paper separates. Its scores are not reused and its models were not rerun."
+  },
+  {
+   "key": "guan2026tabularicl",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "Can Tabular In-Context Learners Generalize to Biomolecular Property Prediction?",
+   "year": 2026,
+   "source_url": "https://arxiv.org/abs/2606.31126",
+   "evidence_level": "primary_abstract_and_metadata",
+   "claim_scope": "Tabular in-context prediction on biomolecular endpoints, reported competitive only with an expressive representation and weaker under non-random holdouts; cited for the standing of the frozen-representation baselines and for the holdout caveat. No score of ours comes from it."
+  },
+  {
+   "key": "bemis1996scaffolds",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+   "year": 1996,
+   "source_url": "https://doi.org/10.1021/jm9602928",
+   "evidence_level": "primary_abstract_and_publisher_metadata",
+   "claim_scope": "Definition of the molecular framework used as this paper's scaffold key; no performance claim."
+  },
+  {
+   "key": "rdkit",
+   "status": "new_bibliography_entry",
+   "bibliography_title": "RDKit: Open-source cheminformatics",
+   "year": 2026,
+   "source_url": "https://www.rdkit.org",
+   "evidence_level": "primary_project_documentation",
+   "claim_scope": "Software that computes the Morgan fingerprints and Bemis-Murcko scaffolds used here; no performance claim."
+  }
+ ],
+ "final_review_date": "2026-12-15"
+}

@@ -1,0 +1,220 @@
+\section{Development History}
+\label{app:history}
+The experiments below explain how the present matched-readout study
+developed. They retain their original populations and selection rules.
+The initial activity study used ChEMBL37/ChEMBL3D, with 50,432 repaired
+molecular states and 300,772 conformers. Later studies introduced
+original-training scaffold holdouts, a reserved auxiliary target screen,
+and three physical-property datasets. Absolute errors across these
+populations are distinct quantities. Repeated inspection informed later
+method choices, so the history supplies development evidence. M52 and
+M53 are reported separately in the main text and preceding appendices.
+
+\subsection{Chirality, cliffs and spectral interventions}
+\paragraph{Early structure controls through M18.}
+The initial models combined frozen Uni-Mol2 \citep{ji2024unimol} and
+zero-$\chi$ GCPNet \citep{morehead2024gcp} conformer features. On the selected single-run primary validation cohort,
+Uni-Mol2 reached RMSE 0.896004, compared with 1.013749 for GCPNet and
+0.938930 for their tested fusion. Explicit signed-volume features and
+pairwise cliff losses then tested whether local structural sensitivity
+would improve activity prediction. A pair-loss run achieved 98.88\%
+training ordering, while validation ordering was 58.28\% and primary
+rowwise error worsened. The 307 validation cliff pairs included only
+three involving explicit R/S states, limiting stereochemical inference.
+
+M17 fixed the Uni-Mol2 baseline and added a residual active only on
+explicit-R/S molecules. Unsigned magnitude outperformed the old
+rank-ordered sign. M18 replaced that sign by a chemically assigned
+Cahn--Ingold--Prelog sign multiplied by permutation-invariant geometric
+magnitude. On 493 explicit-R/S rows, selected validation RMSE was
+0.936162 for the frozen base, 0.913666 for magnitude, 0.913392 for
+conformer-level random signs, and 0.909627 for semantic CIP.
+The 0.44\% improvement over magnitude was a single-seed development
+finding. The residual was exactly zero on all other rows. This study
+motivated explicit correspondence and feature controls, with limited
+evidence about matched enantiomer activity.
+
+\paragraph{M19--M20.}
+M19 tested the upper tail of training pChEMBL values. Generalized-Pareto
+shape estimates were negative at four pooled thresholds, so the data
+did not support the proposed generic Pareto-tail label model.
+The subsequent spectral study concerned representation covariance,
+a separate object. An initial sampler deduplicated molecules within
+supervision minibatches, which retained multiplicity-dependent inclusion
+probabilities. The corrected protocol sampled unique training states
+independently of activity rows and isolated its random-number stream.
+Across five paired seeds, this intervention stabilized a mid-rank
+covariance spectrum. On the later locked primary test cohort, mean RMSE
+changed from 0.900334 to 0.895345, with four favorable seeds and a paired
+95\% interval for candidate-minus-baseline error of
+$[-0.011553,0.001575]$. Mean all-row error increased by 0.001834.
+The geometric change was reproducible while predictive improvement
+remained modest and cohort dependent.
+
+\subsection{Strong graph baselines and representation correspondence}
+\paragraph{M21--M23.}
+Frozen CheMeleon features improved the earlier five-seed primary
+validation mean to 0.819265 from the historical Uni-Mol2 mean of
+0.883006, under the common data split and target/endpoint conditioning.
+Model capacities differed. M22 evaluated frozen CheMeleon features on
+30 MoleculeACE tasks and obtained task-mean test RMSE 0.697066 overall
+and 0.800279 on cliff molecules. This exposed the importance of strong
+graph baselines and separate cliff reporting.
+
+Direct Uni-Mol2 concatenation worsened the tested CheMeleon model, so
+M23 used a bounded residual and controlled its molecular correspondence.
+The prospectively fixed 15-seed aligned-versus-shuffled comparison
+reduced RMSE by 0.002625 on average, with 13 favorable seeds and a
+paired 95\% interval $[0.001432,0.003818]$. A separate 15-seed
+native-versus-affine-warped geometry comparison had mean reduction
+0.000384 and interval $[-0.000091,0.000860]$. The alignment result
+therefore established correspondence sensitivity within that residual
+protocol, while the native-geometry mechanism remained unresolved.
+The experiments used different source-model seeds, precluding a ranking
+of their absolute errors as a geometry effect.
+
+\paragraph{M24--M28.}
+M24 fitted output corrections using scaffold-cross-fitted residuals
+within the original training partition. Across three outer scaffold
+folds and three optimizer seeds, CheMeleon alone retained the lowest
+mean primary, strict and target-macro errors. M25C and M26C then
+changed the predictor on frozen features. Across 46,557 supported
+development measurements and 101 target--endpoint tasks, shared-MLP,
+Ridge and TabPFN RMSEs were 0.951043, 0.903031 and 0.843788.
+The large readout effect motivated the matched-TabPFN comparisons in
+the present study. Full mean Uni-Mol2 fusion reached 0.849758 with
+TabPFN, exceeding the graph-only error.
+
+M27 prepared a $40{,}601\times6\times768$ individual-conformer tensor,
+exactly reproducing the previously audited mean embeddings. M28 used
+these features to test target-conditioned pooling on eight Ki tasks
+and 2,507 original-training held-out measurements. Target pooling
+reached RMSE 0.873437, compared with 0.873499 for uniform pooling and
+0.871555 for graph-only TabPFN. The conditional interval for the
+target-versus-uniform reduction included zero. The preparation and
+pooling studies established a usable conformer comparison without an
+additional predictive gain from the tested pooling mechanism.
+
+\subsection{Fine-tuning and architectural adaptation under fixed readouts}
+M29 and the initial M30 attempted a matched end-to-end comparator.
+Graph-identity checks interrupted the initial attempt. The eventual
+M30B comparison reproduced the frozen features on its selected states
+and completed the same eight-task development cohort. Twelve
+graph-versus-3D identifier discrepancies remained chemically unresolved,
+including three selected fitting states and zero selected evaluation
+states. The fixed TabPFN predictor reached RMSE 0.871555, versus
+0.899151 for the tested end-to-end encoder with a neural head, winning
+seven of eight tasks. The comparison changed the final predictor and
+used one fine-tuning initialization.
+
+M31 applied the same TabPFN recipe to the already fine-tuned encoder
+features. RMSE was 0.875518, above the frozen-feature value of 0.871555,
+with uncertainty spanning zero. M32 tested shared multitask,
+feature-anchored and kernel-episode adaptation. All learned-versus-original
+family intervals included zero. M33 selected checkpoints with the
+intended TabPFN readout on 16 reserved auxiliary targets and extended
+training to 60 epochs. Its three final encoder seeds averaged 0.871255,
+with one seed improving on the original and a primary-family interval
+for improvement of $[-0.009456,0.009010]$.
+
+M34 appended pooled-vector, uniform-neighbor and learned atom/bond
+attention modules. All added modules selected epoch zero on the
+auxiliary screen. M35 instead inserted internal low-rank and nonlinear
+adapters into message passing. Both adapters updated successfully and
+had selected auxiliary improvements, but both lost to frozen CheMeleon
+in all three final development seeds. Their mean TabPFN RMSEs were
+0.876610 and 0.873927. Original-architecture full fine-tuning averaged
+0.868423, a 0.36\% improvement over 0.871555, with its descriptive
+interval including zero. These studies showed that active parameter
+updates and selected auxiliary gains can fail to transfer to the final
+predictor.
+
+\subsection{Additional representations and objective screens}
+M36--M38 and M41 shared the 16-target auxiliary screen, with 2,121
+context measurements and 1,078 queries. This screen was drawn from
+the original training partition and differs from the eight-task
+development cohort above. \Cref{tab:history-screens} lists these screens
+and what each returned.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Additional development screens. The entries retain their own
+predictor and population. Readiness outcomes have no accuracy score.}
+\label{tab:history-screens}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.09\textwidth}p{0.30\textwidth}p{0.54\textwidth}@{}}
+\toprule
+Study & Intervention & Recorded outcome and lesson\\
+\midrule
+M36 & Convex mixtures of frozen depth-1, depth-3 and depth-6 features
+& All five nontrivial mixtures worsened the declared TabPFN criterion.
+Selection retained final-depth features.\\[3pt]
+M37 & Chirality side blocks with matched augmented-width controls
+& Semantic CIP/volume failed the declared gate. Its eligible-R/S RMSE
+was 1.047458 versus 1.025811 for the original. A topology-CIP secondary
+arm improved overall RMSE by 0.31\% while worsening R/S RMSE.\\[3pt]
+M38/M38B & Ordinary, kernel and differentiable frozen-TabPFN objectives
+& Initial MSE/kernel gains missed the continuation gates. All six
+new-seed MSE/kernel runs worsened the original TabPFN score. The
+TabPFN objective selected the original checkpoint.\\[3pt]
+M39 & Uni-Mol2 teacher-eligibility check on 61 auxiliary targets
+& Nested out-of-fold Ridge correction RMSE was 0.945927 versus
+0.938988 for CheMeleon. The eligibility gate failed before encoder
+training.\\[3pt]
+M40/M41 & Monroe runtime checks and frozen-feature comparison
+& Runtime readiness passed. Monroe reached pooled TabPFN RMSE
+0.930363 versus 0.923680 for CheMeleon, failing the declared gate.
+A small coordinate-centering probe had no activity evaluation.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The M37 zero-side-block control changed TabPFN's feature allocation
+despite adding no information, illustrating the need to hold input
+width and feature allocation fixed. M36--M41 produced no new final
+eight-task evaluation. Post-hoc blends from inspected query predictions
+were exploratory and did not replace the declared outcomes.
+
+\subsection{MiniMol and the matched learning-rate follow-up}
+M42 checked MiniMol runtime and molecular identity readiness.
+M43 compared frozen encoders on custom scaffold development splits
+of ESOL, FreeSolv and Lipophilicity. Native MiniMol improved all three
+dataset RMSEs, while the primary fusion candidate failed its gate.
+M44 repeated the native-feature comparison with three new predictor
+seeds. MiniMol improved all nine seed/dataset comparisons and reduced
+mean normalized MSE by 10.39\%. These were repeated evaluations of the
+same three development cohorts. The partial public-source audit found
+some structure matches and left exact pretrained-checkpoint membership
+unresolved.
+
+M47 then compared guided and ordinary encoder adaptation on reused
+inner cohorts. Across 60 training jobs and 723 predictor fits, the
+tuned ordinary baseline achieved normalized MSE 0.226781. The
+structure-guided and same-molecule variants at the original learning
+rate gave 0.242270 and 0.246759. The guidance families therefore
+failed to beat the tuned ordinary control, although structural guidance
+improved over ordinary adaptation at its own original rate.
+
+M48 tested the omitted learning-rate interaction. It fixed both
+encoder/head peaks at $3\cdot10^{-4}/9\cdot10^{-4}$, retained the
+30-epoch decay schedule, and evaluated epoch 20. Structure guidance
+used weight 1.0 and same-molecule guidance used weight 0.3. Across
+three paired encoder seeds and three properties, mean normalized MSE
+was 0.213535 for structural guidance, 0.219121 for same-molecule
+guidance, and 0.226781 for the reused ordinary control. The reductions
+were 5.84\% and 3.38\%, respectively, with three favorable seedwise
+averages for each. Both improved ESOL and FreeSolv and slightly
+worsened Lipophilicity. These development results motivated the later
+benchmark transfer. Their population, normalization and same-molecule
+guidance weight differ from M53's fixed campaign-transfer evaluation.
+
+\paragraph{Historical normalization and provenance.}
+The M48 development nMSE divides each property's MSE by its inner-context
+label variance and then averages equally over the three properties and
+three seeds. The reported 5.84\% is the relative reduction of these
+aggregates (ordinary 0.226780904; C 0.213534758), not a raw RMSE reduction.
+These reused inner cohorts are distinct from earlier outer-development
+panels. The source package retains the historical M48/M51 report digests;
+this revision checks report arithmetic, not a replay of their original
+prediction vectors. Primary M52/M53 evidence is audited separately above.

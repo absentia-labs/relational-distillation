@@ -1,0 +1,1453 @@
+{
+  "status": "VERIFIED_LOCKED_PREDICTIONS",
+  "prediction_vectors_verified": 180,
+  "post_hoc_notice": "Organizer-scale RAE was computed during manuscript revision after original results were viewed. Models, hyperparameters and predictions were not changed.",
+  "aggregation": "Equally weighted mean over nine endpoint scores and five fitted repetitions; not a prediction ensemble or an official leaderboard result.",
+  "sensitivity_definition": "LogD unchanged; otherwise transform both targets and predictions as log10(1+max(value,0)). Endpoint RAE denominator is mean absolute deviation of transformed observed test values about their test mean, calculated separately for each analysis population.",
+  "original_metric_definition": "Raw-release-scale MAE divided by training-context mean absolute deviation about its median.",
+  "bootstrap_definition": "Paired joint scaffold cluster resampling over rows, fitted models fixed, 2000 draws by default and seed 53001; transformed test-based RAE denominator recomputed within each bootstrap draw.",
+  "split_seeds": [
+    42,
+    117,
+    709,
+    1701,
+    9001
+  ],
+  "evidence_sha256": "fe5f8cebdbfcc081294704e8452ad6a681632ee87baacbccc148fb0ad453de58",
+  "original_raw_nMAE": {
+    "primary": {
+      "test_rows": 2282,
+      "metric": "raw_nMAE",
+      "macro_scores": {
+        "F3": 1.1270552800446179,
+        "C": 1.1128861273272743,
+        "D": 1.1138297364432022,
+        "B": 1.1321079572327302
+      },
+      "seed_macro_scores": {
+        "F3": [
+          1.1154157485385925,
+          1.125185609165196,
+          1.1292152953100085,
+          1.123736827991473,
+          1.141722919217819
+        ],
+        "C": [
+          1.099844601469681,
+          1.1152713568875714,
+          1.1166878739783808,
+          1.1080094851352242,
+          1.124617319165515
+        ],
+        "D": [
+          1.1091838749311769,
+          1.114700299180289,
+          1.111151614483861,
+          1.1166601422323772,
+          1.117452751388307
+        ],
+        "B": [
+          1.1519753594721422,
+          1.1255043274145198,
+          1.1179085601060212,
+          1.1414604272300208,
+          1.123691111940947
+        ]
+      },
+      "comparisons": {
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.014169152717343536,
+          "relative_reduction_percent": 1.2571834734479537,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.015571147068911488,
+            0.009914252277624621,
+            0.012527421331627733,
+            0.015727342856248803,
+            0.017105600052304097
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.007066208292117149,
+            "KSOL": 0.001699454172276371,
+            "HLM CLint": 0.0010866925218902534,
+            "MLM CLint": 0.0045793221681901695,
+            "Caco-2 Permeability Papp A>B": 0.0066367134067505384,
+            "Caco-2 Permeability Efflux": 0.053147585880127225,
+            "MPPB": 0.029046780855653553,
+            "MBPB": -0.007798934392009393,
+            "MGMB": 0.04619096813532857
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.00828118826867726,
+              0.020344611303690488
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": 0.0009436091159278348,
+          "relative_reduction_percent": 0.08471753671625004,
+          "endpoint_wins": 5,
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.0093392734614957,
+            -0.0005710577072826381,
+            -0.00553625949451974,
+            0.008650657097152743,
+            -0.007164567777208376
+          ],
+          "seed_wins": 2,
+          "endpoint_gains": {
+            "LogD": 0.0019647291139463174,
+            "KSOL": 0.00034593353388052696,
+            "HLM CLint": -0.006646270058335213,
+            "MLM CLint": -0.011277577817776519,
+            "Caco-2 Permeability Papp A>B": -0.03528996197133427,
+            "Caco-2 Permeability Efflux": -0.031373153122856934,
+            "MPPB": 0.0015489214585381328,
+            "MBPB": 0.012734968995945329,
+            "MGMB": 0.07648489191134047
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              -0.004865133894153761,
+              0.006991786163791277
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_B": {
+          "absolute_gain_positive_favors_first_arm": 0.019221829905455845,
+          "relative_reduction_percent": 1.6978795867172214,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.05213075800246118,
+            0.010232970526948338,
+            0.0012206861276405972,
+            0.033450942094796626,
+            -0.0009262072245681972
+          ],
+          "seed_wins": 4,
+          "endpoint_gains": {
+            "LogD": -0.009471983260126927,
+            "KSOL": 0.010356721941857262,
+            "HLM CLint": 0.007875805332337827,
+            "MLM CLint": 0.01272618835976691,
+            "Caco-2 Permeability Papp A>B": 0.02250515788360836,
+            "Caco-2 Permeability Efflux": 0.0765796364724272,
+            "MPPB": 0.04479141372688962,
+            "MBPB": -0.00901433254442231,
+            "MGMB": 0.01664786123676345
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.014066179467814055,
+              0.024571638152185736
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.013225543601415701,
+          "relative_reduction_percent": 1.1734600631915892,
+          "endpoint_wins": 6,
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.006231873607415789,
+            0.010485309984907258,
+            0.018063680826147472,
+            0.0070766857590960595,
+            0.024270167829512475
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.009030937406063467,
+            "KSOL": 0.0013535206383958442,
+            "HLM CLint": 0.007732962580225466,
+            "MLM CLint": 0.015856899985966687,
+            "Caco-2 Permeability Papp A>B": 0.04192667537808481,
+            "Caco-2 Permeability Efflux": 0.08452073900298415,
+            "MPPB": 0.02749785939711542,
+            "MBPB": -0.020533903387954723,
+            "MGMB": -0.0302939237760119
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.0077269411279609675,
+              0.018898836938737982
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        }
+      },
+      "endpoints": [
+        {
+          "endpoint": "LogD",
+          "observed_test_rows": 2270,
+          "normalization_scale": 0.9417146259178408,
+          "F3_MAE": 0.49574755254594904,
+          "C_MAE": 0.5024019042444177,
+          "D_MAE": 0.5042521183869875,
+          "B_MAE": 0.49348199907190715,
+          "F3_score_mean": 0.526430766712123,
+          "C_score_mean": 0.5334969750042401,
+          "D_score_mean": 0.5354617041181864,
+          "B_score_mean": 0.5240249917441132,
+          "F3_score_sd_across_seeds": 0.010225611585263732,
+          "C_score_sd_across_seeds": 0.006552086428917375,
+          "D_score_sd_across_seeds": 0.009286287756011908,
+          "B_score_sd_across_seeds": 0.01566045462237419,
+          "C_vs_F3_percent_reduction": -1.342286343985899
+        },
+        {
+          "endpoint": "KSOL",
+          "observed_test_rows": 2170,
+          "normalization_scale": 109.33191836973481,
+          "F3_MAE": 80.85198383764805,
+          "C_MAE": 80.66617925281163,
+          "D_MAE": 80.7040008296992,
+          "B_MAE": 81.7984995307368,
+          "F3_score_mean": 0.7395094227124568,
+          "C_score_mean": 0.7378099685401805,
+          "D_score_mean": 0.7381559020740611,
+          "B_score_mean": 0.7481666904820379,
+          "F3_score_sd_across_seeds": 0.0066780811591143335,
+          "C_score_sd_across_seeds": 0.0064293240497374235,
+          "D_score_sd_across_seeds": 0.010977955619027088,
+          "B_score_sd_across_seeds": 0.010262390098045028,
+          "C_vs_F3_percent_reduction": 0.2298083188775113
+        },
+        {
+          "endpoint": "HLM CLint",
+          "observed_test_rows": 782,
+          "normalization_scale": 46.278983772279865,
+          "F3_MAE": 21.103505268711537,
+          "C_MAE": 21.053214243125517,
+          "D_MAE": 20.74563161894963,
+          "B_MAE": 21.417698510294414,
+          "F3_score_mean": 0.45600623757326514,
+          "C_score_mean": 0.45491954505137483,
+          "D_score_mean": 0.44827327499303965,
+          "B_score_mean": 0.46279535038371267,
+          "F3_score_sd_across_seeds": 0.012746545769075135,
+          "C_score_sd_across_seeds": 0.010859938500300627,
+          "D_score_sd_across_seeds": 0.0059990470495948625,
+          "B_score_sd_across_seeds": 0.006175957237184535,
+          "C_vs_F3_percent_reduction": 0.23830650380428642
+        },
+        {
+          "endpoint": "MLM CLint",
+          "observed_test_rows": 1170,
+          "normalization_scale": 485.9471472799646,
+          "F3_MAE": 216.620913137037,
+          "C_MAE": 214.39560459292906,
+          "D_MAE": 208.9152978241528,
+          "B_MAE": 220.5798595221053,
+          "F3_score_mean": 0.4457705212378519,
+          "C_score_mean": 0.4411911990696617,
+          "D_score_mean": 0.4299136212518852,
+          "B_score_mean": 0.45391738742942866,
+          "F3_score_sd_across_seeds": 0.015148446458898953,
+          "C_score_sd_across_seeds": 0.008742400010599465,
+          "D_score_sd_across_seeds": 0.007416087704551455,
+          "B_score_sd_across_seeds": 0.016939343293302045,
+          "C_vs_F3_percent_reduction": 1.0272824132636638
+        },
+        {
+          "endpoint": "Caco-2 Permeability Papp A>B",
+          "observed_test_rows": 1616,
+          "normalization_scale": 8.658836346777933,
+          "F3_MAE": 5.484950564516896,
+          "C_MAE": 5.4274843492473765,
+          "D_MAE": 5.121914343853577,
+          "B_MAE": 5.622352828319942,
+          "F3_score_mean": 0.633451233497203,
+          "C_score_mean": 0.6268145200904525,
+          "D_score_mean": 0.5915245581191183,
+          "B_score_mean": 0.6493196779740609,
+          "F3_score_sd_across_seeds": 0.00571569775157981,
+          "C_score_sd_across_seeds": 0.012680599526463445,
+          "D_score_sd_across_seeds": 0.013913587538140454,
+          "B_score_sd_across_seeds": 0.02476849030968688,
+          "C_vs_F3_percent_reduction": 1.0477070776403807
+        },
+        {
+          "endpoint": "Caco-2 Permeability Efflux",
+          "observed_test_rows": 1616,
+          "normalization_scale": 3.26654789449329,
+          "F3_MAE": 16.55756610845875,
+          "C_MAE": 16.38395697370462,
+          "D_MAE": 16.28147506642754,
+          "B_MAE": 16.63410802398469,
+          "F3_score_mean": 5.068826982874279,
+          "C_score_mean": 5.015679396994152,
+          "D_score_mean": 4.984306243871295,
+          "B_score_mean": 5.092259033466578,
+          "F3_score_sd_across_seeds": 0.019750392374474905,
+          "C_score_sd_across_seeds": 0.03477213352653048,
+          "D_score_sd_across_seeds": 0.025278787444692377,
+          "B_score_sd_across_seeds": 0.03108275534591314,
+          "C_vs_F3_percent_reduction": 1.04851844538576
+        },
+        {
+          "endpoint": "MPPB",
+          "observed_test_rows": 454,
+          "normalization_scale": 11.18763440860215,
+          "F3_MAE": 7.7500063877730145,
+          "C_MAE": 7.425041622813177,
+          "D_MAE": 7.44237038981894,
+          "B_MAE": 7.926151584234061,
+          "F3_score_mean": 0.6927296785649385,
+          "C_score_mean": 0.6636828977092849,
+          "D_score_mean": 0.665231819167823,
+          "B_score_mean": 0.7084743114361746,
+          "F3_score_sd_across_seeds": 0.019831972932921313,
+          "C_score_sd_across_seeds": 0.01346414669100038,
+          "D_score_sd_across_seeds": 0.023156495360914128,
+          "B_score_sd_across_seeds": 0.029057356596612714,
+          "C_vs_F3_percent_reduction": 4.193090285351586
+        },
+        {
+          "endpoint": "MBPB",
+          "observed_test_rows": 451,
+          "normalization_scale": 6.342574358974359,
+          "F3_MAE": 2.928805427477817,
+          "C_MAE": 2.978270748779899,
+          "D_MAE": 3.0590432365959153,
+          "B_MAE": 2.921096674320378,
+          "F3_score_mean": 0.4617691905075948,
+          "C_score_mean": 0.4695681248996043,
+          "D_score_mean": 0.4823030938955496,
+          "B_score_mean": 0.4605537923551819,
+          "F3_score_sd_across_seeds": 0.021164897346140125,
+          "C_score_sd_across_seeds": 0.012390866973722136,
+          "D_score_sd_across_seeds": 0.006243661630179546,
+          "B_score_sd_across_seeds": 0.009043539093779274,
+          "C_vs_F3_percent_reduction": -1.6889248031979998
+        },
+        {
+          "endpoint": "MGMB",
+          "observed_test_rows": 209,
+          "normalization_scale": 5.5507333333333335,
+          "F3_MAE": 6.21128995386319,
+          "C_MAE": 5.954896207335484,
+          "D_MAE": 6.379443446364157,
+          "B_MAE": 6.047304045631094,
+          "F3_score_mean": 1.1190034867218486,
+          "C_score_mean": 1.0728125185865198,
+          "D_score_mean": 1.1492974104978604,
+          "B_score_mean": 1.0894603798232834,
+          "F3_score_sd_across_seeds": 0.05398721512696655,
+          "C_score_sd_across_seeds": 0.08165905240877055,
+          "D_score_sd_across_seeds": 0.05599318890484122,
+          "B_score_sd_across_seeds": 0.08326059680647341,
+          "C_vs_F3_percent_reduction": 4.127866327802632
+        }
+      ]
+    },
+    "strict_scaffold_diagnostic": {
+      "test_rows": 1649,
+      "metric": "raw_nMAE",
+      "macro_scores": {
+        "F3": 1.3254842528858783,
+        "C": 1.3041379695821578,
+        "D": 1.3082686982329133,
+        "B": 1.3295571351618851
+      },
+      "seed_macro_scores": {
+        "F3": [
+          1.3103186407952283,
+          1.320777920536054,
+          1.328020251578252,
+          1.3250050928331316,
+          1.3432993586867268
+        ],
+        "C": [
+          1.288219715710956,
+          1.3067799737291559,
+          1.3059931164778391,
+          1.3014895894511902,
+          1.318207452541647
+        ],
+        "D": [
+          1.3013453080105788,
+          1.3107752532092034,
+          1.3054639755752755,
+          1.3112799292202644,
+          1.3124790251492435
+        ],
+        "B": [
+          1.3528621943243235,
+          1.321924291832615,
+          1.3112222451352693,
+          1.3463124660448036,
+          1.3154644784724132
+        ]
+      },
+      "comparisons": {
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.02134628330372057,
+          "relative_reduction_percent": 1.6104516713227546,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.022098925084272438,
+            0.013997946806897933,
+            0.022027135100412782,
+            0.023515503381941544,
+            0.02509190614507968
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.006952616501184528,
+            "KSOL": 0.0036046438981388153,
+            "HLM CLint": 0.0021147730826196476,
+            "MLM CLint": 0.007194963920577035,
+            "Caco-2 Permeability Papp A>B": 0.010017684184543695,
+            "Caco-2 Permeability Efflux": 0.06923015432732438,
+            "MPPB": 0.04690413475675046,
+            "MBPB": -0.005390096396153421,
+            "MGMB": 0.0653929084608718
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.01481713511299752,
+              0.02824977163291437
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": 0.0041307286507554775,
+          "relative_reduction_percent": 0.3157400812489719,
+          "endpoint_wins": 5,
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.013125592299623049,
+            0.0039952794800474705,
+            -0.0005291409025637233,
+            0.009790339769074001,
+            -0.005728427392403614
+          ],
+          "seed_wins": 3,
+          "endpoint_gains": {
+            "LogD": 0.005970078405798285,
+            "KSOL": 0.0015272646748317742,
+            "HLM CLint": -0.002696577270806111,
+            "MLM CLint": -0.013391415498395842,
+            "Caco-2 Permeability Papp A>B": -0.044332255887028736,
+            "Caco-2 Permeability Efflux": -0.04309015682197117,
+            "MPPB": 0.0032143303460341775,
+            "MBPB": 0.02054653776544486,
+            "MGMB": 0.10942875214289169
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              -0.002765150284274304,
+              0.011157797637408637
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_B": {
+          "absolute_gain_positive_favors_first_arm": 0.025419165579727343,
+          "relative_reduction_percent": 1.9118520676911221,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.06464247861336757,
+            0.01514431810345891,
+            0.005229128657430169,
+            0.044822876593613524,
+            -0.0027429740692335664
+          ],
+          "seed_wins": 4,
+          "endpoint_gains": {
+            "LogD": -0.011510285661170582,
+            "KSOL": 0.012791232240247452,
+            "HLM CLint": 0.010629010752742007,
+            "MLM CLint": 0.017441089655597874,
+            "Caco-2 Permeability Papp A>B": 0.028689296861741154,
+            "Caco-2 Permeability Efflux": 0.0963269459865023,
+            "MPPB": 0.06041309937555357,
+            "MBPB": -0.014188303910338785,
+            "MGMB": 0.02818040491667091
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.019643681347170466,
+              0.03125594349930435
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.017215554652965093,
+          "relative_reduction_percent": 1.2988124615953,
+          "endpoint_wins": 6,
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.00897333278464939,
+            0.010002667326850463,
+            0.022556276002976508,
+            0.013725163612867543,
+            0.030820333537483296
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.012922694906982812,
+            "KSOL": 0.002077379223307041,
+            "HLM CLint": 0.004811350353425758,
+            "MLM CLint": 0.02058637941897288,
+            "Caco-2 Permeability Papp A>B": 0.054349940071572435,
+            "Caco-2 Permeability Efflux": 0.11232031114929555,
+            "MPPB": 0.04368980441071628,
+            "MBPB": -0.025936634161598283,
+            "MGMB": -0.04403584368201989
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.01021034130564854,
+              0.02389089127175705
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": false,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        }
+      },
+      "endpoints": [
+        {
+          "endpoint": "LogD",
+          "observed_test_rows": 1638,
+          "normalization_scale": 0.9417146259178408,
+          "F3_MAE": 0.5305295160621244,
+          "C_MAE": 0.5370768967096876,
+          "D_MAE": 0.5426990068623042,
+          "B_MAE": 0.5262374923540709,
+          "F3_score_mean": 0.5633654840446431,
+          "C_score_mean": 0.5703181005458277,
+          "D_score_mean": 0.576288178951626,
+          "B_score_mean": 0.5588078148846571,
+          "F3_score_sd_across_seeds": 0.011709188682129395,
+          "C_score_sd_across_seeds": 0.008669802814090011,
+          "D_score_sd_across_seeds": 0.01012003740234668,
+          "B_score_sd_across_seeds": 0.017222160727156374,
+          "C_vs_F3_percent_reduction": -1.2341218441834112
+        },
+        {
+          "endpoint": "KSOL",
+          "observed_test_rows": 1545,
+          "normalization_scale": 109.33191836973481,
+          "F3_MAE": 88.00989502461991,
+          "C_MAE": 87.61579239219665,
+          "D_MAE": 87.78277116895433,
+          "B_MAE": 89.01428235133571,
+          "F3_score_mean": 0.8049789698831697,
+          "C_score_mean": 0.8013743259850308,
+          "D_score_mean": 0.8029015906598627,
+          "B_score_mean": 0.8141655582252783,
+          "F3_score_sd_across_seeds": 0.011965744395605023,
+          "C_score_sd_across_seeds": 0.008198455407986319,
+          "D_score_sd_across_seeds": 0.013304316018982158,
+          "B_score_sd_across_seeds": 0.01319152141107324,
+          "C_vs_F3_percent_reduction": 0.4477935490242446
+        },
+        {
+          "endpoint": "HLM CLint",
+          "observed_test_rows": 549,
+          "normalization_scale": 46.278983772279865,
+          "F3_MAE": 22.09468094221853,
+          "C_MAE": 21.996811393045924,
+          "D_MAE": 21.872016537289586,
+          "B_MAE": 22.488711209187453,
+          "F3_score_mean": 0.47742364117020175,
+          "C_score_mean": 0.47530886808758205,
+          "D_score_mean": 0.47261229081677597,
+          "B_score_mean": 0.4859378788403241,
+          "F3_score_sd_across_seeds": 0.014173554693269247,
+          "C_score_sd_across_seeds": 0.008530867039791374,
+          "D_score_sd_across_seeds": 0.00664829056605637,
+          "B_score_sd_across_seeds": 0.006097733264857313,
+          "C_vs_F3_percent_reduction": 0.4429552498565248
+        },
+        {
+          "endpoint": "MLM CLint",
+          "observed_test_rows": 846,
+          "normalization_scale": 485.9471472799646,
+          "F3_MAE": 230.94065331674287,
+          "C_MAE": 227.4442811247562,
+          "D_MAE": 220.93676096527005,
+          "B_MAE": 235.91972888834812,
+          "F3_score_mean": 0.4752382118290181,
+          "C_score_mean": 0.4680432479084411,
+          "D_score_mean": 0.4546518324100452,
+          "B_score_mean": 0.48548433756403897,
+          "F3_score_sd_across_seeds": 0.022284512996086216,
+          "C_score_sd_across_seeds": 0.012292452865975433,
+          "D_score_sd_across_seeds": 0.010499161343492327,
+          "B_score_sd_across_seeds": 0.024504261014909764,
+          "C_vs_F3_percent_reduction": 1.5139699926245864
+        },
+        {
+          "endpoint": "Caco-2 Permeability Papp A>B",
+          "observed_test_rows": 1201,
+          "normalization_scale": 8.658836346777933,
+          "F3_MAE": 5.735153192262788,
+          "C_MAE": 5.648411704335119,
+          "D_MAE": 5.264545955725856,
+          "B_MAE": 5.896827630765065,
+          "F3_score_mean": 0.6623468746348249,
+          "C_score_mean": 0.652329190450281,
+          "D_score_mean": 0.6079969345632524,
+          "B_score_mean": 0.6810184873120224,
+          "F3_score_sd_across_seeds": 0.010098553229441627,
+          "C_score_sd_across_seeds": 0.01712652379491741,
+          "D_score_sd_across_seeds": 0.017178357698081206,
+          "B_score_sd_across_seeds": 0.033218491647923766,
+          "C_vs_F3_percent_reduction": 1.5124528503386858
+        },
+        {
+          "endpoint": "Caco-2 Permeability Efflux",
+          "observed_test_rows": 1201,
+          "normalization_scale": 3.26654789449329,
+          "F3_MAE": 20.42561172183128,
+          "C_MAE": 20.19946810697791,
+          "D_MAE": 20.058712045937718,
+          "B_MAE": 20.51412468957309,
+          "F3_score_mean": 6.252965632698833,
+          "C_score_mean": 6.183735478371509,
+          "D_score_mean": 6.140645321549538,
+          "B_score_mean": 6.280062424358012,
+          "F3_score_sd_across_seeds": 0.01836375672385633,
+          "C_score_sd_across_seeds": 0.047620851730176966,
+          "D_score_sd_across_seeds": 0.03498968747749481,
+          "B_score_sd_across_seeds": 0.03482189839464994,
+          "C_vs_F3_percent_reduction": 1.1071571218190912
+        },
+        {
+          "endpoint": "MPPB",
+          "observed_test_rows": 310,
+          "normalization_scale": 11.18763440860215,
+          "F3_MAE": 9.279058486455273,
+          "C_MAE": 8.754312174544939,
+          "D_MAE": 8.790272927324846,
+          "B_MAE": 9.430191843849185,
+          "F3_score_mean": 0.8294030844733917,
+          "C_score_mean": 0.7824989497166415,
+          "D_score_mean": 0.7857132800626756,
+          "B_score_mean": 0.842912049092195,
+          "F3_score_sd_across_seeds": 0.030549385122803096,
+          "C_score_sd_across_seeds": 0.01845304930486997,
+          "D_score_sd_across_seeds": 0.03749134014961726,
+          "B_score_sd_across_seeds": 0.04513271992707652,
+          "C_vs_F3_percent_reduction": 5.655167630167557
+        },
+        {
+          "endpoint": "MBPB",
+          "observed_test_rows": 309,
+          "normalization_scale": 6.342574358974359,
+          "F3_MAE": 3.4545541390295087,
+          "C_MAE": 3.488741226224152,
+          "D_MAE": 3.619059169820961,
+          "B_MAE": 3.398750853645101,
+          "F3_score_mean": 0.5446611964653634,
+          "C_score_mean": 0.5500512928615168,
+          "D_score_mean": 0.5705978306269616,
+          "B_score_mean": 0.5358629889511779,
+          "F3_score_sd_across_seeds": 0.033118756729977855,
+          "C_score_sd_across_seeds": 0.02203075215047304,
+          "D_score_sd_across_seeds": 0.008886638190384228,
+          "B_score_sd_across_seeds": 0.008582461384002062,
+          "C_vs_F3_percent_reduction": -0.9896237204216396
+        },
+        {
+          "endpoint": "MGMB",
+          "observed_test_rows": 164,
+          "normalization_scale": 5.5507333333333335,
+          "F3_MAE": 7.321279501758608,
+          "C_MAE": 6.958300905001231,
+          "D_MAE": 7.565710727145851,
+          "B_MAE": 7.114722817919026,
+          "F3_score_mean": 1.3189751807734607,
+          "C_score_mean": 1.2535822723125887,
+          "D_score_mean": 1.3630110244554805,
+          "B_score_mean": 1.2817626772292599,
+          "F3_score_sd_across_seeds": 0.07313153250442203,
+          "C_score_sd_across_seeds": 0.10100086754130425,
+          "D_score_sd_across_seeds": 0.0729064284316306,
+          "B_score_sd_across_seeds": 0.10946645634691285,
+          "C_vs_F3_percent_reduction": 4.957857389137887
+        }
+      ]
+    }
+  },
+  "post_hoc_organizer_scale_RAE": {
+    "primary": {
+      "test_rows": 2282,
+      "metric": "organizer_scale_RAE",
+      "macro_scores": {
+        "F3": 0.7352331106745226,
+        "C": 0.7299159327317268,
+        "D": 0.7234934640859011,
+        "B": 0.7420113402186571
+      },
+      "seed_macro_scores": {
+        "F3": [
+          0.7230261310595524,
+          0.7391605940051429,
+          0.740253439681831,
+          0.7323867236987834,
+          0.7413386649273034
+        ],
+        "C": [
+          0.7218958262132819,
+          0.7288011809310281,
+          0.7283943308458436,
+          0.7320954940544167,
+          0.7383928316140639
+        ],
+        "D": [
+          0.7229308597368038,
+          0.7210661612185976,
+          0.7290330823301939,
+          0.7255801112404674,
+          0.7188571059034428
+        ],
+        "B": [
+          0.7526054268303544,
+          0.736808691066688,
+          0.7384972548301619,
+          0.7455943796908433,
+          0.7365509486752378
+        ]
+      },
+      "comparisons": {
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.005317177942795737,
+          "relative_reduction_percent": 0.7231962034350725,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.0011303048462705553,
+            0.010359413074114853,
+            0.011859108835987212,
+            0.00029122964436682926,
+            0.002945833313239363
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.008197311685198928,
+            "KSOL": 0.0014713673626317147,
+            "HLM CLint": 0.004545784452455593,
+            "MLM CLint": 0.004420254931458212,
+            "Caco-2 Permeability Papp A>B": 0.008206592745268892,
+            "Caco-2 Permeability Efflux": 0.01411449316577098,
+            "MPPB": 0.023207612041399005,
+            "MBPB": -0.01250565744110178,
+            "MGMB": 0.012591465912478172
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.0018801255356266366,
+              0.009006567948602088
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": -0.006422468645825741,
+          "relative_reduction_percent": -0.8877023725349265,
+          "endpoint_wins": 3,
+          "endpoint_losses": 6,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.0010350335235219418,
+            -0.007735019712430359,
+            0.0006387514843502565,
+            -0.0065153828139491755,
+            -0.019535725710621163
+          ],
+          "seed_wins": 2,
+          "endpoint_gains": {
+            "LogD": 0.002279227593951516,
+            "KSOL": -0.000339414623913914,
+            "HLM CLint": -0.0039217457797039,
+            "MLM CLint": -0.021363593261508673,
+            "Caco-2 Permeability Papp A>B": -0.044238273031829235,
+            "Caco-2 Permeability Efflux": -0.009277280060333414,
+            "MPPB": -0.001307949917968876,
+            "MBPB": 0.002250901574784059,
+            "MGMB": 0.018115909694091138
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              -0.009597691734307297,
+              -0.003012059440319335
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_B": {
+          "absolute_gain_positive_favors_first_arm": 0.012095407486930276,
+          "relative_reduction_percent": 1.6300839126482836,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.030709600617072605,
+            0.008007510135659954,
+            0.010102923984318342,
+            0.013498885636426674,
+            -0.0018418829388261448
+          ],
+          "seed_wins": 4,
+          "endpoint_gains": {
+            "LogD": -0.010988184306265802,
+            "KSOL": 0.005657171001833184,
+            "HLM CLint": 0.017362050523295,
+            "MLM CLint": 0.01739816459108474,
+            "Caco-2 Permeability Papp A>B": 0.026575600360756547,
+            "Caco-2 Permeability Efflux": 0.020588792346556705,
+            "MPPB": 0.035110237645055206,
+            "MBPB": -0.012075355722885695,
+            "MGMB": 0.009230190942942685
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.008626005711629558,
+              0.016055326200315086
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.011739646588621477,
+          "relative_reduction_percent": 1.5967244154512006,
+          "endpoint_wins": 6,
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            9.52713227486135e-05,
+            0.01809443278654521,
+            0.011220357351636956,
+            0.006806612458316004,
+            0.022481559023860526
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.010476539279150442,
+            "KSOL": 0.0018107819865456286,
+            "HLM CLint": 0.008467530232159492,
+            "MLM CLint": 0.025783848192966884,
+            "Caco-2 Permeability Papp A>B": 0.05244486577709813,
+            "Caco-2 Permeability Efflux": 0.023391773226104397,
+            "MPPB": 0.024515561959367882,
+            "MBPB": -0.01475655901588584,
+            "MGMB": -0.005524443781612964
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.008088777104764374,
+              0.015751440953137574
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 875,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        }
+      },
+      "endpoints": [
+        {
+          "endpoint": "LogD",
+          "observed_test_rows": 2270,
+          "normalization_scale": 0.81177243882086,
+          "F3_MAE": 0.49574755254594904,
+          "C_MAE": 0.5024019042444177,
+          "D_MAE": 0.5042521183869875,
+          "B_MAE": 0.49348199907190715,
+          "F3_score_mean": 0.6106976892022191,
+          "C_score_mean": 0.6188950008874181,
+          "D_score_mean": 0.6211742284813695,
+          "B_score_mean": 0.6079068165811522,
+          "F3_score_sd_across_seeds": 0.011862447563242307,
+          "C_score_sd_across_seeds": 0.007600893212575447,
+          "D_score_sd_across_seeds": 0.010772764117270081,
+          "B_score_sd_across_seeds": 0.018167257794357017,
+          "C_vs_F3_percent_reduction": -1.342286343985899
+        },
+        {
+          "endpoint": "KSOL",
+          "observed_test_rows": 2170,
+          "normalization_scale": 0.5745420424554734,
+          "F3_MAE": 0.39234437599566807,
+          "C_MAE": 0.39149901358593925,
+          "D_MAE": 0.3913040056146765,
+          "B_MAE": 0.39474929616785237,
+          "F3_score_mean": 0.6828819250874483,
+          "C_score_mean": 0.6814105577248165,
+          "D_score_mean": 0.6810711431009026,
+          "B_score_mean": 0.6870677287266497,
+          "F3_score_sd_across_seeds": 0.002579953508438384,
+          "C_score_sd_across_seeds": 0.004235545834490072,
+          "D_score_sd_across_seeds": 0.006280502991157397,
+          "B_score_sd_across_seeds": 0.007320732810932174,
+          "C_vs_F3_percent_reduction": 0.21546438828988768
+        },
+        {
+          "endpoint": "HLM CLint",
+          "observed_test_rows": 782,
+          "normalization_scale": 0.3675914229190853,
+          "F3_MAE": 0.2895514226612535,
+          "C_MAE": 0.28788043128609186,
+          "D_MAE": 0.28643883117460356,
+          "B_MAE": 0.29426257214274293,
+          "F3_score_mean": 0.7876990718714073,
+          "C_score_mean": 0.7831532874189516,
+          "D_score_mean": 0.7792315416392477,
+          "B_score_mean": 0.8005153379422467,
+          "F3_score_sd_across_seeds": 0.011269902359359131,
+          "C_score_sd_across_seeds": 0.013531514753855197,
+          "D_score_sd_across_seeds": 0.007886139198538249,
+          "B_score_sd_across_seeds": 0.00921232268227523,
+          "C_vs_F3_percent_reduction": 0.57709658609294
+        },
+        {
+          "endpoint": "MLM CLint",
+          "observed_test_rows": 1170,
+          "normalization_scale": 0.4233527503625398,
+          "F3_MAE": 0.3956971538584681,
+          "C_MAE": 0.3938258267759317,
+          "D_MAE": 0.38478149081104535,
+          "B_MAE": 0.40119138760682754,
+          "F3_score_mean": 0.9346748155518331,
+          "C_score_mean": 0.9302545606203749,
+          "D_score_mean": 0.9088909673588661,
+          "B_score_mean": 0.9476527252114595,
+          "F3_score_sd_across_seeds": 0.026941548542353963,
+          "C_score_sd_across_seeds": 0.014674513714088197,
+          "D_score_sd_across_seeds": 0.013336162064228612,
+          "B_score_sd_across_seeds": 0.027433954314272545,
+          "C_vs_F3_percent_reduction": 0.4729190150318141
+        },
+        {
+          "endpoint": "Caco-2 Permeability Papp A>B",
+          "observed_test_rows": 1616,
+          "normalization_scale": 0.357944332646697,
+          "F3_MAE": 0.3921693797560949,
+          "C_MAE": 0.38923187639258644,
+          "D_MAE": 0.3733970372747659,
+          "B_MAE": 0.39874446192840274,
+          "F3_score_mean": 1.0956155580291844,
+          "C_score_mean": 1.0874089652839154,
+          "D_score_mean": 1.0431706922520863,
+          "B_score_mean": 1.113984565644672,
+          "F3_score_sd_across_seeds": 0.00854220127784666,
+          "C_score_sd_across_seeds": 0.014999757277231348,
+          "D_score_sd_across_seeds": 0.018173617204997924,
+          "B_score_sd_across_seeds": 0.02658169859892714,
+          "C_vs_F3_percent_reduction": 0.7490394495703323
+        },
+        {
+          "endpoint": "Caco-2 Permeability Efflux",
+          "observed_test_rows": 1616,
+          "normalization_scale": 0.470765532243034,
+          "F3_MAE": 0.3626686858829523,
+          "C_MAE": 0.35602406899542755,
+          "D_MAE": 0.35165664531005697,
+          "B_MAE": 0.3657165627826956,
+          "F3_score_mean": 0.770380711933098,
+          "C_score_mean": 0.756266218767327,
+          "D_score_mean": 0.7469889387069936,
+          "B_score_mean": 0.7768550111138837,
+          "F3_score_sd_across_seeds": 0.00720199512464047,
+          "C_score_sd_across_seeds": 0.009469870217852791,
+          "D_score_sd_across_seeds": 0.006790249274839987,
+          "B_score_sd_across_seeds": 0.01073530576267218,
+          "C_vs_F3_percent_reduction": 1.8321451909606656
+        },
+        {
+          "endpoint": "MPPB",
+          "observed_test_rows": 454,
+          "normalization_scale": 0.32101362558474883,
+          "F3_MAE": 0.21239050661172265,
+          "C_MAE": 0.2049405469291489,
+          "D_MAE": 0.2045206771838984,
+          "B_MAE": 0.21621141161073024,
+          "F3_score_mean": 0.6616245843921374,
+          "C_score_mean": 0.6384169723507386,
+          "D_score_mean": 0.6371090224327697,
+          "B_score_mean": 0.6735272099957937,
+          "F3_score_sd_across_seeds": 0.022841027693797648,
+          "C_score_sd_across_seeds": 0.012163961773408966,
+          "D_score_sd_across_seeds": 0.021016983114699444,
+          "B_score_sd_across_seeds": 0.02723739331212559,
+          "C_vs_F3_percent_reduction": 3.507670753002745
+        },
+        {
+          "endpoint": "MBPB",
+          "observed_test_rows": 451,
+          "normalization_scale": 0.3515536929730297,
+          "F3_MAE": 0.1636272736505471,
+          "C_MAE": 0.1680236837070221,
+          "D_MAE": 0.16881499646815623,
+          "B_MAE": 0.16377854780867862,
+          "F3_score_mean": 0.4654403492871292,
+          "C_score_mean": 0.47794600672823095,
+          "D_score_mean": 0.480196908303015,
+          "B_score_mean": 0.46587065100534525,
+          "F3_score_sd_across_seeds": 0.01542044634352725,
+          "C_score_sd_across_seeds": 0.01682257826243524,
+          "D_score_sd_across_seeds": 0.005683097699996541,
+          "B_score_sd_across_seeds": 0.009272065837011265,
+          "C_vs_F3_percent_reduction": -2.6868442884798283
+        },
+        {
+          "endpoint": "MGMB",
+          "observed_test_rows": 209,
+          "normalization_scale": 0.3786927440334992,
+          "F3_MAE": 0.23027672996225546,
+          "C_MAE": 0.22550843318445485,
+          "D_MAE": 0.23236879673717326,
+          "B_MAE": 0.22900383952059095,
+          "F3_score_mean": 0.6080832907162467,
+          "C_score_mean": 0.5954918248037685,
+          "D_score_mean": 0.6136077344978595,
+          "B_score_mean": 0.6047220157467111,
+          "F3_score_sd_across_seeds": 0.017429405735515695,
+          "C_score_sd_across_seeds": 0.02712610080295462,
+          "D_score_sd_across_seeds": 0.009726261350299628,
+          "B_score_sd_across_seeds": 0.01735002947401528,
+          "C_vs_F3_percent_reduction": 2.070681122917706
+        }
+      ]
+    },
+    "strict_scaffold_diagnostic": {
+      "test_rows": 1649,
+      "metric": "organizer_scale_RAE",
+      "macro_scores": {
+        "F3": 0.8294524650993667,
+        "C": 0.8202621861159434,
+        "D": 0.8146101352840533,
+        "B": 0.8360765191690659
+      },
+      "seed_macro_scores": {
+        "F3": [
+          0.8120454874473227,
+          0.8330846006033643,
+          0.8367566389666301,
+          0.829387798967545,
+          0.8359877995119707
+        ],
+        "C": [
+          0.8094669283596535,
+          0.819731231595854,
+          0.8159096472762121,
+          0.8252124641988791,
+          0.8309906591491185
+        ],
+        "D": [
+          0.8136024875135494,
+          0.8135488995996228,
+          0.8215533305877174,
+          0.8162169657472473,
+          0.8081289929721303
+        ],
+        "B": [
+          0.8480637719003422,
+          0.8297934140826718,
+          0.8306065359966369,
+          0.8459688565459682,
+          0.8259500173197102
+        ]
+      },
+      "comparisons": {
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.009190278983423283,
+          "relative_reduction_percent": 1.107993449910638,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.002578559087669229,
+            0.013353369007510139,
+            0.020846991690418173,
+            0.00417533476866605,
+            0.00499714036285221
+          ],
+          "seed_wins": 5,
+          "endpoint_gains": {
+            "LogD": -0.00817852943366626,
+            "KSOL": 0.0016598614486331709,
+            "HLM CLint": 0.002787942118013964,
+            "MLM CLint": 0.010127134656237758,
+            "Caco-2 Permeability Papp A>B": 0.010982668107253879,
+            "Caco-2 Permeability Efflux": 0.020721274456908922,
+            "MPPB": 0.036442501320684204,
+            "MBPB": -0.013784447947051314,
+            "MGMB": 0.021954106123794115
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.004882712142844128,
+              0.013655339544361954
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": -0.005652050831890021,
+          "relative_reduction_percent": -0.6938350736231724,
+          "endpoint_wins": 4,
+          "endpoint_losses": 5,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.004135559153895851,
+            -0.006182331996231194,
+            0.005643683311505344,
+            -0.00899549845163166,
+            -0.022861666176988246
+          ],
+          "seed_wins": 2,
+          "endpoint_gains": {
+            "LogD": 0.007022746322164863,
+            "KSOL": 0.0022097874411389773,
+            "HLM CLint": -0.0015826948601852964,
+            "MLM CLint": -0.026332737966225837,
+            "Caco-2 Permeability Papp A>B": -0.05613844910839157,
+            "Caco-2 Permeability Efflux": -0.012924640767176232,
+            "MPPB": -0.0022181646206270943,
+            "MBPB": 0.007330078987028754,
+            "MGMB": 0.0317656170852636
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              -0.010157777316631053,
+              -0.0008806619888248259
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "C_vs_B": {
+          "absolute_gain_positive_favors_first_arm": 0.01581433305312252,
+          "relative_reduction_percent": 1.8914935045466374,
+          "endpoint_wins": 7,
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            0.03859684354068874,
+            0.010062182486817771,
+            0.014696888720424862,
+            0.02075639234708926,
+            -0.005040641829408295
+          ],
+          "seed_wins": 4,
+          "endpoint_gains": {
+            "LogD": -0.013539824906745813,
+            "KSOL": 0.005954108894496613,
+            "HLM CLint": 0.019823202036031894,
+            "MLM CLint": 0.026389538986437568,
+            "Caco-2 Permeability Papp A>B": 0.032863035482987926,
+            "Caco-2 Permeability Efflux": 0.02649505501312177,
+            "MPPB": 0.048153385708409505,
+            "MBPB": -0.01901403832403281,
+            "MGMB": 0.015204534587395568
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.010959949559605067,
+              0.020635567637238776
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.014842329815313304,
+          "relative_reduction_percent": 1.7894129488825183,
+          "endpoint_wins": 5,
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "seed_gains": [
+            -0.0015570000662266227,
+            0.019535701003741333,
+            0.015203308378912829,
+            0.01317083322029771,
+            0.027858806539840457
+          ],
+          "seed_wins": 4,
+          "endpoint_gains": {
+            "LogD": -0.015201275755831124,
+            "KSOL": -0.0005499259925058064,
+            "HLM CLint": 0.00437063697819926,
+            "MLM CLint": 0.0364598726224636,
+            "Caco-2 Permeability Papp A>B": 0.06712111721564544,
+            "Caco-2 Permeability Efflux": 0.03364591522408515,
+            "MPPB": 0.038660665941311304,
+            "MBPB": -0.02111452693408007,
+            "MGMB": -0.009811510961469483
+          },
+          "paired_scaffold_bootstrap": {
+            "95pct_percentile": [
+              0.009704453932050796,
+              0.01983699278741687
+            ],
+            "successful_resamples": 2000,
+            "scaffold_clusters": 759,
+            "draws_requested": 2000,
+            "seed": 53001,
+            "rae_denominator_recomputed_per_resample": true,
+            "interpretation": "Conditional on the five fitted repetitions per arm and observed endpoint support; no seed or model refitting."
+          }
+        }
+      },
+      "endpoints": [
+        {
+          "endpoint": "LogD",
+          "observed_test_rows": 1638,
+          "normalization_scale": 0.8005572029381542,
+          "F3_MAE": 0.5305295160621244,
+          "C_MAE": 0.5370768967096876,
+          "D_MAE": 0.5426990068623042,
+          "B_MAE": 0.5262374923540709,
+          "F3_score_mean": 0.6627003218695787,
+          "C_score_mean": 0.670878851303245,
+          "D_score_mean": 0.6779015976254098,
+          "B_score_mean": 0.6573390263964992,
+          "F3_score_sd_across_seeds": 0.013773799297693335,
+          "C_score_sd_across_seeds": 0.010198496851802016,
+          "D_score_sd_across_seeds": 0.011904442557818954,
+          "B_score_sd_across_seeds": 0.020258840451559738,
+          "C_vs_F3_percent_reduction": -1.2341218441834112
+        },
+        {
+          "endpoint": "KSOL",
+          "observed_test_rows": 1545,
+          "normalization_scale": 0.5565020951373969,
+          "F3_MAE": 0.4105408019783673,
+          "C_MAE": 0.4096170856045652,
+          "D_MAE": 0.41084683694536733,
+          "B_MAE": 0.4129305596790287,
+          "F3_score_mean": 0.7377165433258744,
+          "C_score_mean": 0.7360566818772412,
+          "D_score_mean": 0.7382664693183802,
+          "B_score_mean": 0.7420107907717378,
+          "F3_score_sd_across_seeds": 0.005768007345729144,
+          "C_score_sd_across_seeds": 0.004645032466322456,
+          "D_score_sd_across_seeds": 0.007292038949450293,
+          "B_score_sd_across_seeds": 0.00773525849290172,
+          "C_vs_F3_percent_reduction": 0.22499989510196272
+        },
+        {
+          "endpoint": "HLM CLint",
+          "observed_test_rows": 549,
+          "normalization_scale": 0.3707653027724076,
+          "F3_MAE": 0.32359712059190676,
+          "C_MAE": 0.3225634483884094,
+          "D_MAE": 0.3219766400493765,
+          "B_MAE": 0.32991320389321743,
+          "F3_score_mean": 0.8727815633561192,
+          "C_score_mean": 0.8699936212381052,
+          "D_score_mean": 0.8684109263779198,
+          "B_score_mean": 0.8898168232741372,
+          "F3_score_sd_across_seeds": 0.015608099608857997,
+          "C_score_sd_across_seeds": 0.012848459550579448,
+          "D_score_sd_across_seeds": 0.009115570420789738,
+          "B_score_sd_across_seeds": 0.01049499013999889,
+          "C_vs_F3_percent_reduction": 0.3194318298032517
+        },
+        {
+          "endpoint": "MLM CLint",
+          "observed_test_rows": 846,
+          "normalization_scale": 0.40774593121320096,
+          "F3_MAE": 0.4378507127374668,
+          "C_MAE": 0.43372141478653764,
+          "D_MAE": 0.42298434802310564,
+          "B_MAE": 0.4444816419348497,
+          "F3_score_mean": 1.0738322058412515,
+          "C_score_mean": 1.0637050711850136,
+          "D_score_mean": 1.0373723332187879,
+          "B_score_mean": 1.0900946101714513,
+          "F3_score_sd_across_seeds": 0.0408379279988397,
+          "C_score_sd_across_seeds": 0.022406765394956285,
+          "D_score_sd_across_seeds": 0.01913213941549068,
+          "B_score_sd_across_seeds": 0.040173646657174565,
+          "C_vs_F3_percent_reduction": 0.9430835284274242
+        },
+        {
+          "endpoint": "Caco-2 Permeability Papp A>B",
+          "observed_test_rows": 1201,
+          "normalization_scale": 0.3536554876683729,
+          "F3_MAE": 0.4399132651583798,
+          "C_MAE": 0.436029184313009,
+          "D_MAE": 0.4161755137166347,
+          "B_MAE": 0.44765137715300823,
+          "F3_score_mean": 1.243903404577994,
+          "C_score_mean": 1.23292073647074,
+          "D_score_mean": 1.1767822873623486,
+          "B_score_mean": 1.265783771953728,
+          "F3_score_sd_across_seeds": 0.013359928997716609,
+          "C_score_sd_across_seeds": 0.019998897933024236,
+          "D_score_sd_across_seeds": 0.022379789683717864,
+          "B_score_sd_across_seeds": 0.03581757363820584,
+          "C_vs_F3_percent_reduction": 0.8829196919016291
+        },
+        {
+          "endpoint": "Caco-2 Permeability Efflux",
+          "observed_test_rows": 1201,
+          "normalization_scale": 0.4744574537923112,
+          "F3_MAE": 0.4047221083348682,
+          "C_MAE": 0.3948907452167116,
+          "D_MAE": 0.3887585530671368,
+          "B_MAE": 0.40746152155632454,
+          "F3_score_mean": 0.8530208664653651,
+          "C_score_mean": 0.8322995920084562,
+          "D_score_mean": 0.81937495124128,
+          "B_score_mean": 0.8587946470215779,
+          "F3_score_sd_across_seeds": 0.005076285390480524,
+          "C_score_sd_across_seeds": 0.012010667716716059,
+          "D_score_sd_across_seeds": 0.007601201879805576,
+          "B_score_sd_across_seeds": 0.0109132420439572,
+          "C_vs_F3_percent_reduction": 2.429163842470927
+        },
+        {
+          "endpoint": "MPPB",
+          "observed_test_rows": 310,
+          "normalization_scale": 0.3104551733776,
+          "F3_MAE": 0.22674420672385837,
+          "C_MAE": 0.21543044365803193,
+          "D_MAE": 0.21474180297615506,
+          "B_MAE": 0.23037991136685462,
+          "F3_score_mean": 0.7303605356515487,
+          "C_score_mean": 0.6939180343308645,
+          "D_score_mean": 0.6916998697102372,
+          "B_score_mean": 0.742071420039274,
+          "F3_score_sd_across_seeds": 0.033401199810008386,
+          "C_score_sd_across_seeds": 0.019205327101465205,
+          "D_score_sd_across_seeds": 0.032126464403666684,
+          "B_score_sd_across_seeds": 0.03784009557535957,
+          "C_vs_F3_percent_reduction": 4.989659153499327
+        },
+        {
+          "endpoint": "MBPB",
+          "observed_test_rows": 309,
+          "normalization_scale": 0.3302757718838033,
+          "F3_MAE": 0.18032111630911346,
+          "C_MAE": 0.18487378549481798,
+          "D_MAE": 0.1872947329902281,
+          "B_MAE": 0.1785939093107198,
+          "F3_score_mean": 0.545971371985934,
+          "C_score_mean": 0.5597558199329853,
+          "D_score_mean": 0.5670858989200142,
+          "B_score_mean": 0.5407417816089526,
+          "F3_score_sd_across_seeds": 0.024384457814142568,
+          "C_score_sd_across_seeds": 0.028362318169938682,
+          "D_score_sd_across_seeds": 0.008079098896217721,
+          "B_score_sd_across_seeds": 0.009510213424724358,
+          "C_vs_F3_percent_reduction": -2.524756544818718
+        },
+        {
+          "endpoint": "MGMB",
+          "observed_test_rows": 164,
+          "normalization_scale": 0.34728474618795224,
+          "F3_MAE": 0.2586525991645131,
+          "C_MAE": 0.25102827299152786,
+          "D_MAE": 0.26205998725848734,
+          "B_MAE": 0.2563085759266175,
+          "F3_score_mean": 0.7447853728206335,
+          "C_score_mean": 0.7228312666968394,
+          "D_score_mean": 0.7545968837821031,
+          "B_score_mean": 0.738035801284235,
+          "F3_score_sd_across_seeds": 0.02395580117676884,
+          "C_score_sd_across_seeds": 0.036973552676123,
+          "D_score_sd_across_seeds": 0.015949520490077716,
+          "B_score_sd_across_seeds": 0.02613538034952333,
+          "C_vs_F3_percent_reduction": 2.947709088411632
+        }
+      ]
+    }
+  }
+}

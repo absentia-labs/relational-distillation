@@ -1,0 +1,8 @@
+{
+  "description": "Source archives consulted for the manuscript revision. Large review archives are not repeated in this compact package.",
+  "archives": {
+    "original_development_manuscript": "28c0c9230f49e924f32e11da07b1578ce30232ff7ce5f260c3f6b8b23c899119",
+    "transfer_prediction_review": "fa79f2b2eb3ab918c7f9328e8475265b63eea8974142ded19c9db22951d12920",
+    "scored_58_task_review": "91e5f9107ba54f04d614be79cc6666bbadc0fac0682ce381112a22d11c09b407"
+  }
+}

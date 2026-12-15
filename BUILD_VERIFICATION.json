@@ -1,0 +1,190 @@
+{
+ "appendices_begin_page": 15,
+ "attestations": {
+  "compiler": {
+   "claim": "Tectonic 0.17.0 (XeTeX engine) with `-X compile --keep-logs --keep-intermediates`, run in a directory holding the delivered files and nothing else; explicit T1 font encoding; the supplied ICML 2027 style files (icml2027.sty, icml2027.bst, algorithm.sty, algorithmic.sty, fancyhdr.sty) are delivered unchanged and pinned by the manifest. The build directory is part of the recipe, and that was found the hard way. This engine has two fixed points on this document, one line break inside one arXiv URL apart, with sub-pixel glyph placement differing on the three reference pages around it; which one a build lands on turns on whether files that are not inputs sit beside the sources, and adding any single unused file to the delivered set is enough to move it. The source files, `paper.bbl` and the final `paper.aux` are byte-identical either way, and so is every line of the log except the recorded size of the XDV, so nothing inside the build reports the difference. An earlier revision read the same symptom as a build made over leftover intermediates, which deleting them appeared to fix; deleting them also deleted `paper.bbl`, which ships, and the real variable was the working tree's own non-delivered files. The delivered PDF is therefore no longer built in the working tree at all: `clean_rebuild_check.py --install` builds it from the delivered files in an empty directory and copies it back with the log and intermediates of that same build, and the `clean_rebuild` check above then compares what shipped with what a reader's own rebuild produces. The separate claim that PDFLaTeX and latexmk also build this source was checked at 554da61c and has not been repeated since; neither is installed in the environment that produced this build.",
+   "made_at": "3ea777b7",
+   "pdf_sha256": "0f25dd6465340438b032d87b3cc7a5256834ab555daa59730cdafda8ce4f01a3"
+  },
+  "official_style_verification": {
+   "claim": "The five style files delivered here -- icml2027.sty, icml2027.bst, algorithm.sty, algorithmic.sty and fancyhdr.sty -- are byte-identical to the official ICML 2027 author kit, downloaded on the date in data/ICML2027_STYLE_DIGESTS.json from the URL that record names, and check_package.py re-checks them against the recorded digests offline. The preamble follows the kit example: hyperref before icml2027, and icml2027 loaded without [accepted], which is the submission form. The kit may be revised before the deadline; re-download it and re-run the check before submitting.",
+   "depends_on": [
+    "icml2027.sty",
+    "icml2027.bst",
+    "algorithm.sty",
+    "algorithmic.sty",
+    "fancyhdr.sty",
+    "data/ICML2027_STYLE_DIGESTS.json"
+   ],
+   "depends_sha256": "be71ff177cc32fe284153718c34faa0bd3203f8c1d088f7269bcf7665e693044",
+   "made_at": "d2e19448"
+  },
+  "remaining_warnings": {
+   "claim": "The compiler leaves no errors, no overfull boxes and no undefined references (all three measured above). The underfull boxes that remain come from justification in narrow two-column paragraphs; their count is measured above too, and is not repeated here, because a number written into a claim goes stale while the claim still reads as current. The contact-sheet pass recorded under visual_review found no clipping or overlap at any of them.",
+   "made_at": "3ea777b7",
+   "pdf_sha256": "0f25dd6465340438b032d87b3cc7a5256834ab555daa59730cdafda8ce4f01a3"
+  },
+  "scope_limit": {
+   "claim": "No step here replays neural fitting, TabPFN inference, evaluation from raw test predictions, the original split boundary construction, or upstream pretraining exposure. The clean-rebuild check compiles the delivered sources and compares text; it fits nothing. Digests document internal consistency, not chronology. Three resampling analyses are delivered and they estimate different things: crossed repetition-scaffold percentile intervals over the fixed transfer population, a two-level task-and-repetition bootstrap of the benchmark win fractions, and the endpoint-omission sensitivity. None is a significance test, and none quantifies a new campaign on new targets.",
+   "depends_on": [
+    "scripts/"
+   ],
+   "depends_sha256": "44fe0bc6ae4cfafa1fdcbe39c3e3353eb30731ad4f4718cc61b6b6b031ca5e0e",
+   "made_at": "d4ba27d7"
+  },
+  "visual_review": {
+   "claim": "Every page of the delivered build was rendered at 72 dpi and inspected in 3x3 contact sheets, looking for clipping, overlap, float placement, table overflow and figure legibility; none was found, and the body ends where the measured structure says it does. Where a later build changed only PDF bytes and not content, the pass is carried forward by re-rendering every page and comparing it pixel for pixel with the inspected sheets, not by assuming the content had not moved. The carry covers only the pages that compare with no differing pixel; a page that differs at all is rendered at full resolution and read again, however small the difference. This revision added seven words to the last sentence of the introduction. Page 2 is the only page in the document whose pixels differ; all 49 others carry forward, the sparse page 38 noted earlier among them, where Table 12 still sits alone and complete at 759 points of inked height. Page 2 was rendered at full resolution and read: the contributions paragraph gains one line and the column still ends in ordinary slack. A multiset comparison of that page with the margin line numbers stripped finds one token lost and seven gained, which is the added clause and the full stop it displaced. Float placement was checked explicitly because it is what this body has least room for: Figure 2 and Table 2 remain on page 7 and Table 3 on page 8, exactly as before. A longer draft of this edit was measured and abandoned for that reason --- it moved Figure 2 onto page 8, which pushed the whole Conclusion to page 9 and put 104 words of body text past the limit.",
+   "made_at": "3ea777b7",
+   "pdf_sha256": "0f25dd6465340438b032d87b3cc7a5256834ab555daa59730cdafda8ce4f01a3"
+  }
+ },
+ "attestations_not_re_verified_at_this_revision": [
+  "compiler",
+  "remaining_warnings",
+  "scope_limit",
+  "visual_review"
+ ],
+ "author_record_delivered": false,
+ "body_words_spilling_past_the_limit": 0,
+ "clean_rebuild": {
+  "compared_against": "the delivered PDF",
+  "delivered_files_copied": 134,
+  "method": "every delivered file copied into an empty directory, `tectonic -X compile` run there, and the result compared with the delivered PDF page by page on extracted text",
+  "pages_compared": 51,
+  "pages_whose_text_differs": [],
+  "pages_with_identical_extracted_text": 51,
+  "pdf_sha256": "ad676651fae4755705273d9dc06aad0f2b8aec2c82380ac4baf97edf08c14c1c",
+  "scope": "PDF metadata can differ between builds; text content does not.",
+  "status": "PASS",
+  "verified_at_revision": "b3c558b"
+ },
+ "compiled_references": 65,
+ "files_with_an_unfilled_placeholder": [],
+ "font_audit": {
+  "fonts_in_pdf": 24,
+  "fonts_not_embedded": [],
+  "type3_fonts": []
+ },
+ "generated_by": "scripts/build_package_manifest.py",
+ "impact_statement_page": 9,
+ "input_data_files_unchanged_byte_for_byte": [
+  "data/LITERATURE_SOURCE_AUDIT.json",
+  "data/M52_DONOR_CYCLE_AUDIT.json",
+  "data/M52_donor_permutations.npz",
+  "data/M52_donor_provenance.json",
+  "data/M53_EVIDENCE_README.md",
+  "data/M53_endpoint_results.csv",
+  "data/M53_prediction_evidence.npz",
+  "data/M53_prediction_provenance.json",
+  "data/M53_results.json",
+  "data/RANDOM_CYCLE_VERIFICATION.json",
+  "data/THEORY_VERIFICATION.json",
+  "data/benchmark_comparison.json",
+  "data/m53_crossed/M53_crossed_draws.npz",
+  "data/m53_crossed/M53_crossed_uncertainty.json",
+  "data/m53_sensitivity/M53_metric_sensitivity.json",
+  "data/m53_sensitivity/M53_sensitivity_verification.json",
+  "data/m53_sensitivity/organizer_scale_RAE_primary_endpoints.csv",
+  "data/m53_sensitivity/organizer_scale_RAE_strict_scaffold_diagnostic_endpoints.csv",
+  "data/m53_sensitivity/raw_nMAE_primary_endpoints.csv",
+  "data/m53_sensitivity/raw_nMAE_strict_scaffold_diagnostic_endpoints.csv",
+  "data/method_comparison.csv",
+  "data/official_scores.csv",
+  "data/source_archive_hashes.json",
+  "data/verified_numeric_summary.json"
+ ],
+ "input_zip_sha256": "fd14ad2c98dcea92e2dabf3b9fa7ecb8ee557df2235686b0a7f0553082245c45",
+ "latex_errors": 0,
+ "local_path_scan": {
+  "delivered_files_scanned": 118,
+  "files_naming_a_local_path": [],
+  "local_path_strings_found_in_pdf": 0,
+  "patterns_searched": 3
+ },
+ "main_text_last_page": 9,
+ "main_text_page_budget": 10,
+ "manifest_files": 132,
+ "measured_fields": [
+  "appendices_begin_page",
+  "author_record_delivered",
+  "body_words_spilling_past_the_limit",
+  "compiled_references",
+  "files_with_an_unfilled_placeholder",
+  "font_audit",
+  "impact_statement_page",
+  "latex_errors",
+  "local_path_scan",
+  "main_text_last_page",
+  "main_text_page_budget",
+  "manifest_files",
+  "overfull_boxes",
+  "pdf_pages",
+  "pdf_sha256",
+  "references_begin_page",
+  "revision",
+  "title",
+  "undefined_references_or_citations",
+  "underfull_boxes"
+ ],
+ "numeric_review": {
+  "bootstrap_arrays_replayed": 48,
+  "bootstrap_draws_per_array": 10000,
+  "bootstrap_max_abs_error": 1.1102230246251565e-15,
+  "depends_on": [
+   "data/M53_prediction_evidence.npz",
+   "data/M53_endpoint_results.csv",
+   "data/m53_crossed/"
+  ],
+  "depends_sha256": "2e3d8a2a08293e2c1fa872c5301491031336c38a518331c264853d216e9c453f",
+  "direct_endpoint_repetition_scores": 720,
+  "macro_max_abs_error": 6.661338147750939e-16,
+  "macro_scores_checked": 16,
+  "scope": "Independent direct scoring of archived vectors and public CSV labels; replay of supplied resampling code. No neural training, original inference, or M52 raw-label evaluation.",
+  "scores": {
+   "organizer_scale_RAE__primary": {
+    "B": 0.7420113402186571,
+    "C": 0.7299159327317268,
+    "D": 0.7234934640859014,
+    "F3": 0.7352331106745229
+   },
+   "organizer_scale_RAE__strict_scaffold_diagnostic": {
+    "B": 0.8360765191690662,
+    "C": 0.8202621861159438,
+    "D": 0.8146101352840537,
+    "F3": 0.8294524650993669
+   },
+   "raw_nMAE__primary": {
+    "B": 1.1321079572327302,
+    "C": 1.1128861273272743,
+    "D": 1.1138297364432017,
+    "F3": 1.1270552800446176
+   },
+   "raw_nMAE__strict_scaffold_diagnostic": {
+    "B": 1.3295571351618851,
+    "C": 1.3041379695821573,
+    "D": 1.3082686982329126,
+    "F3": 1.3254842528858783
+   }
+  },
+  "status": "PASS",
+  "verified_at_revision": "62c08895"
+ },
+ "other_checks": {
+  "conjugacy_classes": 6,
+  "constant_row_mean_examples": 18,
+  "m52_saved_score_records": 1740,
+  "prediction_vectors_verified": 180,
+  "quadratic_systems": 18,
+  "realized_selection_cases": 78,
+  "single_cycles": 5912
+ },
+ "overfull_boxes": 0,
+ "pdf_pages": 51,
+ "pdf_sha256": "ad676651fae4755705273d9dc06aad0f2b8aec2c82380ac4baf97edf08c14c1c",
+ "records_not_re_verified_at_this_revision": [],
+ "references_begin_page": 10,
+ "revision": "b3c558b",
+ "title": "Correspondence, Not Similarity: What Transfers in Relational Distillation",
+ "undefined_references_or_citations": 0,
+ "underfull_boxes": 58
+}

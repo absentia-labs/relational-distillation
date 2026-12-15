@@ -1,0 +1,30 @@
+{
+  "by_width": {
+    "2048": {
+      "features_offered_to_each_member": 768,
+      "fits": 670,
+      "member_appearances_per_feature": [
+        2,
+        4
+      ],
+      "representation_width": 2048,
+      "whole_representation_per_member": false
+    },
+    "512": {
+      "features_offered_to_each_member": 512,
+      "fits": 45,
+      "member_appearances_per_feature": [
+        8,
+        8
+      ],
+      "representation_width": 512,
+      "whole_representation_per_member": true
+    }
+  },
+  "fits_on_the_constant_target_path": 0,
+  "fits_with_recorded_coverage": 715,
+  "members": 8,
+  "prediction_receipts_scanned": 715,
+  "readout": "one eight-member TabPFN v3.5 predictor, seed 2601, balanced feature subsampling, per-member budget 768",
+  "scope": "Columns offered to each ensemble member, read back from the executed fits. It does not say a column influenced a prediction: a constant or transformed column need not. M53's receipts predate the recorder and are not counted."
+}

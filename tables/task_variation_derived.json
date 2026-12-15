@@ -1,0 +1,99 @@
+{
+  "excluding_half": [
+    "C_vs_C0",
+    "C_vs_R",
+    "C_vs_selected_F",
+    "D_vs_selected_F"
+  ],
+  "rows": {
+    "C_vs_C0": {
+      "task_only_ci": [
+        0.638,
+        0.862
+      ],
+      "two_level_ci": [
+        0.638,
+        0.862
+      ],
+      "two_level_excludes_half": true,
+      "wins": 44
+    },
+    "C_vs_D": {
+      "task_only_ci": [
+        0.293,
+        0.534
+      ],
+      "two_level_ci": [
+        0.276,
+        0.534
+      ],
+      "two_level_excludes_half": false,
+      "wins": 24
+    },
+    "C_vs_R": {
+      "task_only_ci": [
+        0.569,
+        0.81
+      ],
+      "two_level_ci": [
+        0.517,
+        0.776
+      ],
+      "two_level_excludes_half": true,
+      "wins": 40
+    },
+    "C_vs_selected_F": {
+      "task_only_ci": [
+        0.603,
+        0.845
+      ],
+      "two_level_ci": [
+        0.517,
+        0.776
+      ],
+      "two_level_excludes_half": true,
+      "wins": 42
+    },
+    "D_vs_C": {
+      "task_only_ci": [
+        0.466,
+        0.707
+      ],
+      "two_level_ci": [
+        0.466,
+        0.724
+      ],
+      "two_level_excludes_half": false,
+      "wins": 34
+    },
+    "D_vs_selected_F": {
+      "task_only_ci": [
+        0.672,
+        0.879
+      ],
+      "two_level_ci": [
+        0.586,
+        0.828
+      ],
+      "two_level_excludes_half": true,
+      "wins": 45
+    },
+    "R_vs_selected_F": {
+      "task_only_ci": [
+        0.328,
+        0.569
+      ],
+      "two_level_ci": [
+        0.328,
+        0.586
+      ],
+      "two_level_excludes_half": false,
+      "wins": 26
+    }
+  },
+  "straddling_half": [
+    "C_vs_D",
+    "D_vs_C",
+    "R_vs_selected_F"
+  ]
+}

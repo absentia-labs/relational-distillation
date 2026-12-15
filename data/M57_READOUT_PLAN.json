@@ -1,0 +1,33 @@
+{
+ "question": "Is the arm ordering reported in the paper a property of the adapted representations, or of the TabPFN readout that scores them?",
+ "written_before": "Any M57 number. No readout in this study had been run when this file was written; the arms' TabPFN results are of course already known, which is why the predictions below are stated as falsifiable in advance rather than as discoveries.",
+ "design": "Replace the fixed TabPFN v3.5 readout with a deterministic linear readout on CPU and change nothing else: the same archived encoder features, the same per-task split seeds, the same context rows, the same context-fitted StandardScaler and clip to [-6,6], the same validation-loss definition. Only the predictor differs.",
+ "readout": {
+  "regression": "RidgeCV over alphas logspace(-2, 6, 17), intercept fitted, leave-one-out generalized cross-validation on the context rows only",
+  "classification": "LogisticRegressionCV, L2, Cs logspace(-4, 4, 17), 5-fold stratified cross-validation seeded at the protocol predictor_seed, on the context rows only; the positive-class probability is the prediction",
+  "label_discipline": "Validation and test labels are never supplied to a fit and never used to choose a penalty. Only context rows are fitted and tuned on."
+ },
+ "evaluation": "Mean validation loss over the 58 tasks, per arm and seed, as math_m52.validation_loss: context-sd-normalized MSE for regression, binary cross-entropy for classification. Paired within task and seed.",
+ "test_discipline": "Test feature rows are never indexed, standardized, predicted or scored, exactly as in M55. This study cannot expose the held-out populations however it turns out.",
+ "arms": ["C0", "F1", "F3", "B", "S", "R", "C", "D"],
+ "arms_excluded": {
+  "T": "The frozen teacher bank covers 52,425 of the 62,119 inventory states, so a task's validation rows need not all have a MiniMol vector. Q3 is a different claim from the ordering under test here and keeps its own 2,048- against 512-wide caveat."
+ },
+ "split_seeds": [42, 117, 709, 1701, 9001],
+ "tasks": "All 58, the full benchmark cohort, not the 30-task M55 subset.",
+ "feature_sources": {
+  "C0": "m52_shared_encoder_tabpfn_58/base/features.npy (frozen CheMeleon, one export, split-independent)",
+  "F1,F3,B,S,C": "m52_shared_encoder_tabpfn_58/models/s{seed}_{arm}/features.npy",
+  "R": "m54_relational_controls/models/s{seed}_R/features.npy",
+  "D": "m54_relational_controls/benchmark/features/s{seed}_D/features.npy"
+ },
+ "prediction_under_test": {
+  "R1": "C has lower mean validation loss than R. This is the paper's Q1 answer; if the correspondence matters to the representation rather than to TabPFN's use of it, the linear readout must see it too.",
+  "R2": "D is at least as good as C, with no clear margin for C. This is the paper's Q2 answer and the risk decomposition's P2.",
+  "R3": "The guided arms C and D are at least as good as F3 at this guidance weight. This one is exploratory: the weak-guidance corollary guarantees benefit only for small alpha, and the readout has changed."
+ },
+ "falsification": "A reversal of R1 or R2 that holds across seeds, with a paired margin larger than the seed-to-seed spread, would mean the reported ordering is specific to the TabPFN readout. That is a result, and it would be reported as one.",
+ "scope": "A declared robustness check on a population the paper already uses for selection, not a new confirmatory experiment. It establishes whether the ordering survives a different readout; it does not re-estimate any reported effect size, and a linear readout is not a claim about what a practitioner should use.",
+ "expected_counts": {"arm_seed_cells": 40, "readout_fits": 2320, "gpu_hours": 0},
+ "analysis_policy": "analyze_m57.py reports, per arm, the mean validation loss over tasks and seeds, and for each of the three predictions the paired per-task difference, its seed-wise sign agreement, and the fraction of tasks favouring each arm. No p-values: tasks share molecular populations and are not independent."
+}

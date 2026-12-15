@@ -1,0 +1,335 @@
+\section{Extended Literature Review and Objective-Level Positioning}
+\label{app:related}
+This section locates the implemented method within prior work and identifies
+which comparisons the present experiments support. It is a literature
+comparison, not an additional performance leaderboard. None of the methods
+in \cref{tab:literature} was newly trained for this manuscript revision.
+
+\subsection{The closest methods and their correspondence assumptions}
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Closest methodological connections. Correspondence describes how
+examples or entities are paired, not a claim that every cited paper uses
+the same experimental protocol. The final column identifies the distinction
+that must be preserved when interpreting our results. No method in this
+table was implemented, trained or run as a baseline for this work: the rows
+compare published descriptions, not measured scores.}
+\label{tab:literature}\\
+\toprule
+Prior work & Transferred object & Correspondence & Present distinction\\
+\midrule
+\endfirsthead
+\toprule
+Prior work & Transferred object & Correspondence & Present distinction\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KD / FitNets \citep{hinton2015distilling,romero2015fitnets}
+& Predictions / intermediate features
+& Paired teacher--student inputs
+& Relations allow different feature dimensions without a learned coordinate map.\\
+PKT \citep{passalis2018pkt}
+& Probability distributions derived from pairwise similarities
+& Corresponding examples
+& We use squared cosine-Gram errors and explicitly vary donor identity.\\
+RKD \citep{park2019rkd}
+& Inter-example distances and triplet angles
+& Corresponding examples
+& Our target is a pairwise cosine matrix with a fixed donor permutation.\\
+CCKD \citep{peng2019cckd}
+& Instance-correlation matrices, with a kernel expansion
+& Corresponding examples
+& The correlation target is the teacher's own; we replace whose vector supplies it.\\
+IRG \citep{liu2019irg}
+& Instance features, their pairwise edges, and layer transformations
+& Corresponding examples
+& Our graph has the same vertices and a permuted edge set, which no prior row varies.\\
+SPKD \citep{tung2019similarity}
+& Row-normalized activation Gram matrices
+& Corresponding examples
+& Our normalization acts on feature rows before the Gram; these objectives differ.\\
+CRD / ReSSL \citep{tian2020crd,zheng2021ressl}
+& Contrastive representations / similarity distributions
+& Paired representations / augmented views
+& Our frozen teacher and donor mapping remain fixed during supervised adaptation.\\
+MolCLR / iMolCLR \citep{wang2022molclr,wang2022imolclr}
+& Augmentation-based molecular relations; chemically informed negative weights
+& Molecular views and contrasting examples
+& Chemical similarity selects a bijection here, rather than weighting negative pairs.\\
+GraphMVP / 3D Infomax / GeomGCL
+\citep{liu2022graphmvp,stark2022infomax,li2022geomgcl}
+& Relations between 2D and 3D molecular views
+& Views of the same molecule
+& The executed guidance uses frozen MiniMol vectors and 2D donor similarity.\\
+MMFRL \citep{zhou2025mmfrl}
+& Relative-similarity distributions from auxiliary modalities
+& Molecules represented across modalities
+& We isolate permutations of a single teacher bank under a common downstream predictor.\\
+GLACIER \citep{nguyen2026glacier}
+& Fixed MiniMol and MolFormer embeddings, projected contrastive loss
+& Matching molecules across a fused multimodal student and teachers
+& We vary donor correspondence in a cosine-Gram objective; MiniMol distillation itself is prior art.\\
+ARK \citep{lim2026ark}
+& Interatomic relational vectors for potential models
+& Atomic interactions within structures
+& Our relations are between whole-molecule representations for assay prediction.\\
+Molecular TFMs / Monroe
+\citep{benhicham2026tfm,banaszewski2026monroe}
+& Molecular representations used by an in-context predictor
+& Labeled context and query molecules
+& The encoder-plus-TabPFN design is prior art; our intervention is adaptation.\\
+MolPAIR \citep{lee2026molpair}
+& Pairwise residual information at inference
+& Query--reference molecular pairs
+& Guidance changes encoder weights during training; MolPAIR changes the prediction procedure.\\
+Molecular KD scalability \citep{sheshanarayana2025kdscalability}
+& Teacher predictions and representations for molecular property models
+& Paired teacher--student molecules
+& Its gains are measured against training without distillation; our contrast holds the penalty fixed and varies only which molecule donates each target.\\
+Present study
+& Frozen teacher cosine relations
+& Structure assignment, random cycle, or identity
+& Exact donor-control analysis and conditional risk criteria, with matched readouts.\\
+\end{longtable}
+\endgroup
+
+GLACIER also makes a fixed molecular teacher bank an established design
+\citep{nguyen2026glacier}. Its student fuses graph, SMILES and descriptor
+representations, with learned projection heads and a contrastive objective.
+Our study retains the CheMeleon architecture and varies whole-molecule
+correspondence under a cosine-Gram loss and a matched TabPFN readout.
+GLACIER was not run as a baseline, and the reason is the design of this
+study rather than an omission: running it would mean implementing its
+multimodal student and its inputs, which changes the architecture, the
+teacher set and the objective at once---the confound these controls exist
+to remove. The present results therefore establish neither
+superiority to its system nor the novelty of MiniMol-to-student transfer.
+Its auxiliary modalities include Morgan fingerprints, so arm B---Tanimoto
+similarities used directly as targets---has the closest published
+antecedent of any arm here, differing in the loss and in that B's targets
+replace the teacher's relations rather than supplementing them.
+
+\subsection{Feature, Gram, and probability normalization are different}
+Let $Z$ and $V$ collect student and teacher features. Write
+$\mathcal N_\epsilon(Z)_i=z_i/\max(\|z_i\|_2,\epsilon)$.
+The executed similarity target uses
+\[
+ K_{\cos}(Z)=\mathcal N_\epsilon(Z)\mathcal N_\epsilon(Z)^\top.
+\]
+SPKD constructs an activation Gram first and then normalizes its rows
+\citep{tung2019similarity}. In the same notation its matrix operation is
+$\mathcal N_\epsilon(ZZ^\top)$, where row normalization now acts on
+an $n\times n$ matrix. These operations need not commute:
+\[
+ \mathcal N_\epsilon(ZZ^\top)
+ \ne \mathcal N_\epsilon(Z)\mathcal N_\epsilon(Z)^\top.
+\]
+They also induce different derivatives and scale sensitivities.
+For example, with $Z=\left[\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right]$
+and inactive norm floors,
+\[
+ K_{\cos}(Z)=
+ \begin{bmatrix}1&1/\sqrt2\\1/\sqrt2&1\end{bmatrix},\qquad
+ \mathcal N_\epsilon(ZZ^\top)=
+ \begin{bmatrix}1/\sqrt2&1/\sqrt2\\1/\sqrt5&2/\sqrt5\end{bmatrix}.
+\]
+The second matrix is not even symmetric in general.
+Accordingly, D is our same-molecule cosine-guidance control, not an
+implementation of every published similarity-preserving loss.
+
+Probabilistic transfer and relation-distribution objectives
+\citep{passalis2018pkt,zheng2021ressl,zhou2025mmfrl} introduce another
+choice: a distribution over neighbors. For eligible neighbors
+$\mathcal N_i$, a common form is
+\[
+ q_\tau(K)_{ij}=
+ \frac{\exp(K_{ij}/\tau)}
+ {\sum_{k\in\mathcal N_i}\exp(K_{ik}/\tau)},\qquad j\in\mathcal N_i.
+\]
+Temperature, diagonal masks and the loss applied to this distribution are
+part of the method. PKT instead normalizes shifted cosine affinities
+\citep{passalis2018pkt}; for unit rows and a positive denominator,
+\[
+ q_{\rm PKT}(K)_{ij}=\frac{1+K_{ij}}
+ {\sum_{k\ne i}(1+K_{ik})},\qquad j\ne i,
+\]
+and minimizes teacher-to-student KL divergence. This differs from a
+temperature-softmax parameterization. MMFRL uses cross-entropy between learned
+and auxiliary-modality relative-similarity distributions. Our squared
+cosine loss retains numerical similarity magnitudes and does not apply
+this softmax transformation. A comparison that changes both the loss and
+donor mapping cannot identify which change caused an improvement.
+The proposed follow-up therefore crosses a small, validation-fixed set of
+losses with identity and structure assignments.
+
+Relation-based distillation is also being revised at the level of what the
+relation encodes, rather than whether one is present. VRM reports that
+relation-based objectives had fallen behind instance-matching ones, and
+closes that gap by replacing pairwise sample affinities with a graph over
+inter-sample, inter-class and inter-view correlations whose unreliable edges
+are pruned \citep{zhang2025vrm}. We take no position on that comparison, and
+its setting is not ours; what matters here is that a published result makes
+the encoding of the relation, and not only its presence, a determinant of
+what transfers. Our squared cosine target is accordingly one point in a space
+of objectives and not a representative of it, which is why the cross above
+varies the loss form against the assignment rather than either alone, and why
+an assignment ordering measured under one relational loss is in the first
+instance evidence about that loss.
+
+\subsection{Why the Morgan assignment is a surrogate for relation matching}
+The connection to graph matching can be made exact without a new
+optimization claim. For a fixed student, put
+$K=\off(AA^\top)$ and $T=\off(UU^\top)$. Since every feasible permutation
+preserves $\|PTP^\top\|_F$,
+\begin{equation}
+ \argmin_{P\in\mathcal P}\|K-PTP^\top\|_F^2
+ =\argmax_{P\in\mathcal P}\tr(K^\top PTP^\top).
+ \label{eq:qap-connection}
+\end{equation}
+Here $\mathcal P$ can enforce the no-self-donor constraint. Expanding the
+trace shows that this objective couples two assignments:
+\[
+ \tr(K^\top PTP^\top)
+ =\sum_{i,j,a,b}K_{ij}T_{ab}P_{ia}P_{jb}.
+\]
+It is the familiar quadratic graph-matching form
+\citep{vogelstein2015faq}; Gromov--Wasserstein methods similarly compare
+relations through a coupling \citep{xu2019gromov}.
+The executed Morgan objective instead maximizes
+$\sum_{i,a}s_{ia}P_{ia}$, up to its numerical tie perturbation. This is
+a linear assignment based on chemistry, selected before student training.
+
+Three optimization targets must therefore be distinguished: chemical
+donor similarity, agreement with a fixed student's relations, and downstream
+prediction risk. \Cref{eq:qap-connection} links only the middle target to
+graph matching. \Cref{thm:risk} involves the additional
+curvature- and task-weighted mismatch $\delta_P^\top W_\alpha\delta_P$.
+Neither minimizing a Gram loss nor maximizing Morgan similarity is a
+general solution of that statistical objective.
+The fingerprint assignment is a transparent, label-free surrogate, with
+the donor perturbation bound in \cref{eq:perturbation} stating the extra
+teacher-smoothness assumption needed to bound deviation from identity
+guidance. That bound does not identify the assignment minimizing
+student--teacher mismatch.
+We do not claim that a graph-matching or transport solver was executed.
+
+Kernel alignment gives another useful connection
+\citep{cortes2012alignment,kornblith2019cka}. Centered kernel alignment
+normalizes an inner product of centered Gram matrices. Our loss uses an
+uncentered, off-diagonal squared discrepancy after feature standardization,
+clipping and row normalization. Those preprocessing steps do not make it
+the same objective as centered kernel alignment. High representation
+similarity also leaves the downstream predictor and label relationship to
+be assessed separately.
+
+\subsection{What regularization theory explains, and what it does not}
+The interpretation of distillation as regularization has substantial
+precedent. \citet{yuan2020smoothing} connect prediction distillation to label
+smoothing. \citet{mobahi2020selfdistillation} analyze repeated distillation
+through spectral regularization in a Hilbert space.
+\citet{menon2021distillation} study teacher class probabilities and a
+bias--variance tradeoff; \citet{das2023noise} analyze self-distillation with
+label noise. Our conditional law specializes quadratic estimation to a
+\emph{relational} Jacobian $J$, donor target $t_P$ and prediction metric
+$Q$. The useful distinction is the projected donor mismatch: an unchanged
+teacher spectrum does not fix its contribution to risk.
+Student--teacher deviations can themselves be beneficial
+\citep{nagarajan2023deviations}, reinforcing the need to measure
+downstream prediction rather than alignment alone.
+
+The S arm also differs from random-teacher distillation
+\citep{sarnthein2023random}. S retains a trained MiniMol encoder and permutes
+its output rows once, whereas that work studies untrained teacher
+parameters and teacher--student training dynamics. This distinction
+prevents a result about randomly initialized teachers from becoming
+evidence that arbitrary molecular reassignment must help.
+
+A second connection is geometric. Barlow Twins regularizes cross-view
+feature correlations \citep{zbontar2021barlow}; VICReg explicitly controls
+variance and covariance alongside view agreement \citep{bardes2022vicreg}.
+Our permutation-averaged penalty instead has the frame term
+$\|A^\top A\|_F^2$ and the centroid term
+$-2\mu\|\sum_i a_i\|^2$ in \cref{eq:frame-potential}.
+The sign of $\mu$ changes the centroid preference. This identity does not
+by itself assert whitening, prevent collapse in the full training problem,
+or equate the implemented single fixed cycle with a newly sampled
+permutation at every update. These distinctions suggest train-only
+covariance and gradient diagnostics, not additional empirical results.
+
+\subsection{Molecular representations and the matched-readout estimand}
+The student architecture inherits the message-passing framework
+\citep{gilmer2017neural}, directed-bond representation learning
+\citep{yang2019representations}, and the Chemprop implementation
+\citep{heid2024chemprop}. The contribution is an adaptation objective
+and its analysis, not the directed-bond update itself.
+Pretraining choices can change transfer behavior
+\citep{hu2020pretraining}; chemically informed pair construction
+\citep{wang2022imolclr} is also established. Our comparison asks which
+teacher molecule should supply each relation target while controlling the
+downstream computation.
+
+The 2D/3D literature provides a different use of molecular geometry
+\citep{liu2022graphmvp,stark2022infomax,li2022geomgcl}.
+In the executed experiments, structure guidance does not mean access to
+three-dimensional coordinates at prediction time. MiniMol's learned
+representation supplies the teacher signal; Morgan fingerprints define
+the assignment. Activity cliffs further caution against identifying
+structural similarity with property smoothness
+\citep{vantilborg2022cliffs}. The method retains the student's own labels.
+
+The estimand is improvement under the specified TabPFN recipe.
+Results from another loss, model capacity, context size or predictor
+would answer a different comparison. The molecular-TFM literature already
+motivates strong frozen-representation baselines
+\citep{benhicham2026tfm,banaszewski2026monroe}, the second of which reports
+frozen MiniMol and frozen CheMeleon read by a prior-data-fitted predictor as
+state-of-the-art variants in their own right---the design of our T and C0
+arms, though not their exact configuration. The arm that finishes ahead of
+every adapted student in \cref{sec:q3} is therefore a published pairing and
+not a baseline of our choosing.
+Our 58-task study includes frozen CheMeleon, and M54 adds frozen CheMeleon
+and direct frozen MiniMol readouts on the transfer campaign
+(\cref{sec:q3}). The literature motivated those comparisons; it does not
+supply their scores, and the measured outcome---the frozen teacher ahead of
+every adapted student---is reported whether or not it favors the method.
+
+A tabular in-context evaluation on biomolecular endpoints bears on this
+design twice over \citep{guan2026tabularicl}: such a predictor is reported
+competitive on those endpoints only when the representation handed to it is
+expressive, and its accuracy is reported to fall under holdouts that are not
+random. The first is consistent with \cref{sec:q3}, where the frozen teacher
+read directly finishes ahead of every adapted student, and it is why those
+frozen readouts are reported as baselines a method must beat rather than as
+weak controls. The second applies to every arm alike and so bounds the
+absolute level rather than the paired contrasts; it is one reason the nested
+scaffold subset is reported beside the primary cohort instead of pooled into
+it.
+
+\subsection{Evaluation units, chemical shift, and practical effect}
+MoleculeNet and TDC organize molecular prediction tasks
+\citep{wu2018moleculenet,huang2021tdc}; their endpoints need not be independent.
+Across-dataset comparisons \citep{demsar2006comparisons} and training
+variation \citep{bouthillier2021variance} address different uncertainty units.
+Our win counts describe a related task panel; five fitted repetitions
+are not five independent medicinal chemistry campaigns.
+
+Temporal validation \citep{sheridan2013timesplit} and simulated project
+evolution such as SIMPD \citep{landrum2023simpd} motivate testing under
+changes in chemical series and data collection. ExpansionRx supplies one
+released time split. Our nested scaffold subset adds a structural-overlap
+restriction; it is neither a replacement temporal experiment nor an
+independent new campaign.
+
+The crossed resampling analysis follows the product-reweighting principle
+for data arrays \citep{owen2007pigeonhole,owen2012arrays}.
+Those works analyze particular statistics and assumptions; they do not
+automatically establish coverage for our nonlinear normalized metrics,
+missing labels and five observed fitted repetitions. We therefore report
+the added intervals as post-hoc sensitivity ranges.
+Practical comparisons also require decision-relevant effect sizes
+\citep{ash2025comparison}. A future campaign should prespecify an assay-utility
+threshold; this study establishes none.

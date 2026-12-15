@@ -1,0 +1,17 @@
+\begin{theorem}[Local response to donor reassignment]
+\label{thm:nonlinear}
+Suppose $S,r$ are $C^3$ near a supervised stationary point $\theta_0$,
+with $H_0=\nabla^2S(\theta_0)\succ0$ and $J_0=Dr(\theta_0)$.
+Fix $t_P$ and define
+$F_P(\theta,\alpha)=S(\theta)+\alpha\|r(\theta)-t_P\|^2/2$.
+For $\alpha$ near zero, $F_P$ has a local branch of strict minima
+$\theta_P(\alpha)$ satisfying
+\begin{equation}
+ \theta_P(\alpha)=\theta_0+
+ \alpha H_0^{-1}J_0^\top(t_P-r(\theta_0))+O(\alpha^2).
+ \label{eq:local-response}
+\end{equation}
+For any $C^2$ prediction-risk functional $\mathcal R$, the donor-dependent
+first-order term is $\alpha c^\top t_P$, where
+$c=J_0H_0^{-1}\nabla\mathcal R(\theta_0)$.
+\end{theorem}

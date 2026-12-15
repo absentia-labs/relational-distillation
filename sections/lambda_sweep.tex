@@ -1,0 +1,130 @@
+\section{Does the Random Control's Failure Depend on the Guidance Weight?}
+\label{app:lambda}
+\subsection{Question and design}
+The benchmark and transfer studies run at one guidance weight,
+$\lambda=1$, and \cref{cor:weak-guidance} guarantees benefit only for
+sufficiently small $\alpha=2\lambda$. The cycle-matched random control R
+finishing behind ordinary adaptation at $\lambda=1$ is therefore
+compatible with R helping at a smaller weight, which would change what
+\cref{sec:q1} may conclude. This section varies the weight and holds
+everything else. The design, the cohort and the prediction below were
+registered in \texttt{M55\_Lambda\_Sweep/PLAN.json} before any encoder in
+the sweep was fitted.
+
+For arms C and R, three split seeds (42, 117, 709) and
+$\lambda\in\{0.1,0.3,3\}$, an encoder is adapted exactly as in M52/M54 ---
+same architecture, initialization, temporary head, minibatch order,
+optimizer, schedule and clipping --- with only the guidance weight and the
+donor permutation varying, asserted against the stored C receipts. That is
+18 new encoder fits. The weights $\lambda=0$ (ordinary adaptation F3) and
+$\lambda=1$ (C from M52, R from M54) are not refitted; their archived
+encoders supply those two columns.
+
+The metric is mean validation loss over the cohort, paired within task and
+seed: context-sd-normalized MSE for regression and binary cross-entropy for
+classification, as \texttt{math\_m52.validation\_loss} computes it.
+\textbf{No test feature is loaded, standardized, predicted or scored
+anywhere in this study}; TabPFN queries validation rows only. The sweep
+therefore cannot expose a held-out population and does not re-estimate any
+effect size the paper reports.
+
+\paragraph{The cohort is not blind, and two were rejected before it.}
+A 42-task subset of the benchmark carries the readout, because 18 cells of
+the full 58 tasks cost more than the question is worth. The subset was
+chosen on already-computed $\lambda=1$ validation losses from M52 and M54,
+under the criterion that it reproduce, on the sweep's own three seeds, all
+three $\lambda=1$ validation orderings of the full benchmark: C below F3, R
+above F3, and C below R. That calibration is a three-seed one and licenses
+nothing about the remaining two.
+Two cohorts failed that criterion first: a 40-second cost cap gave 30 tasks
+and a 90-second cap gave 37, and both ranked ordinary adaptation ahead of
+structure guidance, the opposite of the 58-task result, because cheap tasks
+are small-context tasks and the guidance effect is smaller there. At 150
+seconds all three orderings held. Both rejected cohorts, the criterion and
+the cohort's $\lambda=1$ losses beside the full benchmark's are recorded in
+the plan, which also carries an erratum, dated before any sweep result was
+read, for a scope sentence left reading 30 after the cap was raised. This selection fixes the cohort's behavior at
+$\lambda=1$ by construction and licenses nothing at any other weight, which
+is the only place the sweep produces new information.
+
+\paragraph{What was registered, and what the theorem actually gives.}
+The plan registered two predictions, labelled here \emph{(S1)} and
+\emph{(S2)} to keep them apart from the theory section's \emph{(P1)--(P3)}:
+\emph{(S1)} every fixed donor target,
+R included, improves on ordinary adaptation for sufficiently small
+positive $\alpha$ (\cref{cor:weak-guidance}); \emph{(S2)} C outranks R at any
+shared $\alpha$ (\cref{thm:risk}). The second is stronger than
+\cref{thm:risk} supports, and we say so before reading the sweep. The
+theorem ranks assignments at a \emph{given} $\alpha$ by
+$\delta_P^\top W_\alpha\delta_P$ with
+$W_\alpha=VS_\alpha MS_\alpha V^\top$, and $W_\alpha$ depends on $\alpha$
+through $S_\alpha=(I+\alpha K)^{-1}$. Two fixed mismatch vectors can
+therefore exchange order as the weight moves, unless they happen to be
+collinear, in which case the ordering is weight-free. An $\alpha$-dependent
+ranking is permitted by the risk law; it was not permitted by the
+prediction as registered.
+
+\begin{table}[ht]
+\centering
+\caption{Mean cohort validation loss over 42 benchmark tasks and three split
+seeds, lower better. $\dagger$ marks the weight the paper executes, whose
+encoders are reused rather than refitted. The last two columns count, out of
+three seeds and out of 42 tasks, how often C's paired validation loss is below
+R's; they are descriptive and were added after the means were read.}
+\label{tab:lambda}
+\small
+\input{tables/m55_lambda}
+\end{table}
+
+\paragraph{Result: both predictions fail, and nothing is resolved.}
+\Cref{tab:lambda} gives the sweep.
+R does not improve on ordinary adaptation at any weight tested, the
+smallest included. Its mean cohort validation loss is above F3's at every
+$\lambda$, on no seed at $\lambda\in\{0.3,1,3\}$ and on one of three at
+$\lambda=0.1$. \emph{(S1)} fails. The mean paired C$-$R difference is negative at
+$\lambda=0.1$ and $\lambda=0.3$ and positive at $\lambda=1$ and
+$\lambda=3$, so C does not outrank R at every shared weight. \emph{(S2)}
+fails as written.
+
+The second failure is weaker than it looks, and saying so is a
+qualification rather than a rescue, because it weakens the sweep and not
+only the prediction. Over three seeds the paired C$-$R mean stands 0.47
+standard errors from zero at $\lambda=0.1$ and 0.16 at $\lambda=0.3$: the
+two weights that produce the sign change are the two this sweep resolves
+least. At $\lambda=0.1$ the mean favors R while two of three seeds and
+23 of 42 cohort tasks favor C, one seed's $-0.0050$ carrying the mean
+against the other two. The positive means are not resolved either, at
+1.50 and 1.85 standard errors. What the sweep establishes is therefore
+not that the ranking flips with the weight, but that three seeds do not
+settle C against R at any weight, the executed one included.
+
+Two descriptive facts sit beside the verdict. C's cohort validation loss
+is lowest at $\lambda=3$ rather than at the executed $\lambda=1$, and
+those two weights are the only ones where C improves on ordinary
+adaptation at all; R's is lowest at $\lambda=0.1$, still above F3's.
+Neither is a registered comparison, neither is resolved by three seeds,
+and neither licenses a recommendation about the weight.
+
+\Cref{app:theory-checks} already records, from before any sweep result
+was read, that $W_\alpha$ moves with $\alpha$ and that two fixed mismatch
+vectors can exchange order as the weight changes unless they are
+collinear. That is why \emph{(S2)} as registered asked for more than
+\cref{thm:risk} gives. The sweep does not settle whether this ranking is
+$\alpha$-dependent in fact; it does not have the resolution to settle it
+either way, and the honest reading of \cref{sec:q1} is unchanged in its
+own terms and unextended beyond them: the $\lambda=1$ ordering is a
+statement at $\lambda=1$.
+
+\paragraph{Scope.}
+Five limits bound what this section can settle. It scores validation loss,
+so it re-estimates no effect size the paper reports and moves no number in
+\cref{sec:q1,sec:q2,sec:q3}. It runs three split seeds of five and 42 tasks
+of 58, on a cohort whose $\lambda=1$ orderings were fixed by its own
+selection. It samples four weights and says nothing between or beyond them;
+in particular $\lambda\to0$ is approached, not reached, and
+\cref{cor:weak-guidance} is a statement about a limit. It is a benchmark
+study: no ExpansionRx endpoint is opened, so it cannot speak to the
+transfer intervals, which are where \cref{sec:q1}'s strongest evidence
+sits. And validation loss is the readout's own selection signal, not the
+paper's metric, so an ordering here is evidence about the encoders, not a
+prediction of test ranking---\cref{app:readout} shows the two can disagree.

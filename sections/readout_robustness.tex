@@ -1,0 +1,88 @@
+\section{Does the Ordering Survive a Different Readout?}
+\label{app:readout}
+\subsection{Question and design}
+Every arm in this paper is scored by one TabPFN procedure, so the reported
+ordering could in principle be a property of that readout rather than of the
+adapted representations. This section replaces the readout and keeps
+everything else. The design, the readout specification and the three
+predictions below were registered in
+\texttt{data/M57\_READOUT\_PLAN.json} before any of it ran.
+
+For each of the eight encoder arms and each of the five paired repetitions,
+a deterministic linear readout is fitted per task on the same context rows
+TabPFN sees: \texttt{RidgeCV} over $\alpha\in\mathrm{logspace}(-2,6,17)$ with
+leave-one-out generalized cross-validation for regression, and
+\texttt{LogisticRegressionCV} over $C\in\mathrm{logspace}(-4,4,17)$ with
+five-fold stratified cross-validation at the protocol predictor seed for
+classification. The penalty is chosen on context rows only. That is 40
+arm--seed cells, $2{,}320$ fits, and no GPU.
+
+The metric is mean validation loss over the 58 tasks---context-sd-normalized
+MSE for regression, binary cross-entropy for classification---because
+\textbf{test rows are never indexed, standardized, predicted or scored here}.
+This check cannot expose a held-out population however it turns out, and it
+does not re-estimate any effect size the paper reports.
+
+\begin{table}[t]
+\centering
+\caption{Mean validation loss over 58 tasks and five repetitions, lower
+better. The TabPFN column is the archived receipts for the identical tasks,
+seeds and context rows; the two columns are not comparable in level, only in
+order. Bold marks each column's best arm.}
+\label{tab:m57-readout}
+\small
+\input{tables/m57_readout}
+\end{table}
+
+\subsection{The three registered predictions all hold}
+Under the linear readout the arms order
+C $<$ D $<$ S $<$ F3 $<$ F1 $<$ B $<$ R $<$ C0
+(\cref{tab:m57-readout}).
+
+\emph{(R1) C has lower validation loss than R.} It does, by $0.72\%$,
+favoring C in 4 of 5 seeds and on 35 of 58 tasks. This is Q1's answer
+reproduced on a readout with no in-context mechanism at all: a per-task
+ridge or logistic fit sees the correspondence too. The margin, $0.0030$ in
+loss, is about the size of the seed-to-seed spread of that same difference,
+$0.0032$, so this is a consistency check and not an independent confirmation.
+
+\emph{(R2) D is at least as good as C, with no clear margin for C.} C leads
+by $0.08\%$, which is inside the $0.0023$ seed spread, and 33 of 58 tasks
+favor D. The same ``not better, not equivalent'' shape as
+\cref{sec:q2}, on a different readout.
+
+\emph{(R3) The guided arms are at least as good as ordinary adaptation.}
+C improves on F3 by $0.30\%$ (3 of 5 seeds, 34 of 58 tasks) and D by
+$0.22\%$ (4 of 5 seeds, 31 of 58). This one was registered as exploratory,
+because \cref{cor:weak-guidance} guarantees benefit only for small $\alpha$
+and the readout has changed.
+
+\subsection{Why the side-by-side column disagrees, and what that means}
+The analysis also aggregates the archived TabPFN validation receipts over
+the identical tasks, seeds and rows. Those agree with the linear readout on
+the sign of only one of the four contrasts, C$-$R. Taken at face value that
+would say the ordering is readout-specific, so it is worth saying exactly
+what it does say.
+
+On TabPFN \emph{validation} loss, F3 is the best arm and D loses to F3 in
+5 of 5 seeds. On TabPFN \emph{test} scores---the measurements this paper
+reports---D improves on the validation-selected ordinary arm on 45 of 58
+tasks and attains the lowest task-averaged MoleculeACE RMSE of any arm. The
+same readout, on the same encoders, therefore ranks these arms one way on
+validation and the other way on test. The disagreement in the table is
+mostly between validation loss and test score, not between readouts, and
+the three-of-four flips cannot be read as evidence that the paper's ordering
+is a TabPFN artefact. It does mean TabPFN validation loss is a poor proxy
+for TabPFN test performance on these arms, which is worth knowing on its own
+and which the paper's own protocol already implies: the ordinary baseline is
+selected on validation and still loses on test.
+
+\subsection{Scope}
+Validation loss is not the paper's metric and these numbers are not
+comparable with any reported score. A linear readout is not a recommendation
+about what a practitioner should use; it is the simplest readout that could
+have broken the ordering. What this establishes is narrow and worth having:
+Q1's and Q2's answers are visible in the representations through a readout
+that shares none of TabPFN's machinery, at margins comparable to the
+seed-to-seed spread. The one arm excluded is T, which has no adapted encoder,
+and the exclusion is recorded in the plan.

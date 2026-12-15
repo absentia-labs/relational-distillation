@@ -1,0 +1,98 @@
+\section{Resampling the Benchmark Task Collection}
+\label{app:task-variation}
+\subsection{Estimand and design}
+The benchmark conclusions in \cref{sec:q1,sec:q2} are counts of tasks won,
+and the main text says plainly that no benchmark contrast is a significance
+test. A reader will still ask how much of a 45/58 against 26/58 gap survives
+changing which tasks are in the collection and which five repetitions were
+fitted. This section answers that from records already delivered with the
+paper: no new fits, no test rows indexed, and nothing in the paper selected
+with any number below. The design was registered in
+\texttt{data/TASK\_VARIATION\_PLAN.json} before it ran, including the four
+predictions adjudicated at the end of this section.
+
+For arms $X,Y$ and task $t$ with five paired repetitions $s$, let
+$d(t,s)=\varsigma_t\{\mathrm{score}_X(t,s)-\mathrm{score}_Y(t,s)\}$, where
+$\varsigma_t=+1$ when the task metric is maximized and $-1$ when it is
+minimized, so $d>0$ always means $X$ is better. The per-task mean is
+$D(t)=\frac15\sum_sd(t,s)$ and the win indicator is $w(t)=\mathbf 1\{D(t)>0\}$;
+the win fraction $\frac1{58}\sum_tw(t)$ is exactly the count the main text
+quotes, divided by 58. Two resampling schemes, each with $B=10{,}000$ draws
+seeded at 2601: \emph{tasks only} draws 58 tasks with replacement and keeps
+all five repetitions; \emph{tasks $+$ repetitions} additionally draws each
+sampled task's five repetitions with replacement and recomputes $D(t)$ from
+them. Intervals are 2.5--97.5 percentiles.
+
+Fourteen cross-checks tie the analysis to the shipped tables: every per-task
+arm mean reproduces \texttt{method\_comparison.csv} and every per-task delta
+reproduces its \texttt{*\_gain\_metric\_units} column, the largest
+disagreement being $1.1\times10^{-13}$. The per-task validation-selected
+ordinary arm (F1 on 20 tasks, F3 on 38) is read from that record, not chosen
+here.
+
+\begin{table}[t]
+\centering
+\caption{Win fractions under resampling, grouped by the question each
+contrast answers. Intervals are 95\% percentile intervals on the fraction of
+the 58 tasks won. F is the per-task validation-selected ordinary arm. The
+\emph{Wins} column is the count \cref{tab:benchmark} and the main text
+report.}
+\label{tab:task-variation}
+\small
+\input{tables/task_variation}
+\end{table}
+
+\subsection{What it shows}
+\Cref{tab:task-variation} reports both schemes. Four of the seven contrasts
+keep their side of one half under the stricter scheme: D$-$F
+$[0.59,0.83]$, C$-$F and C$-$R both $[0.52,0.78]$, and C$-$C0
+$[0.64,0.86]$. Three straddle one half: C$-$D $[0.28,0.53]$, its reverse
+D$-$C $[0.47,0.72]$, and R$-$F $[0.33,0.59]$.
+
+Two readings follow, and they cut in opposite directions. The direction of
+Q1's benchmark answer survives resampling---C$-$R stays above one half---but
+only barely, its lower bound being $0.517$, one task above the line. The
+benchmark side of Q1 is therefore corroborative at this resolution, and the
+strongest evidence remains the transfer crossed intervals of
+\cref{app:crossed}, which exclude zero on both scales. Q2's answer is
+unchanged and, if anything, better supported: C$-$D straddles one half from
+below and D$-$C straddles it from above, which is what ``not better, not
+equivalent'' looks like when it is measured rather than asserted.
+
+Two properties of this statistic are worth stating because they are easy to
+misread. First, a win is a threshold on a noisy mean, so resampling the
+repetitions does not merely widen an interval---it pulls the win fraction
+toward one half, because a task whose delta is small and positive loses about
+half of its resampled copies. The interval is consequently not centered on the
+observed count: D$-$F is observed at $0.776$ and has resampled median
+$0.707$. Second, the statistic is lattice-valued in steps of $1/58$, so
+interval widths are multiples of $0.017$ and ties between the two schemes are
+expected rather than surprising.
+
+\subsection{The four registered predictions}
+\emph{(R1)} C$-$R excludes one half with a lower bound above $0.55$:
+\textbf{half right}. It does exclude one half, which was the substantive
+claim, but the lower bound is $0.517$, not above $0.55$; the registered
+figure was too optimistic, and the margin it asked for was three tasks where
+the data give one.
+\emph{(R2)} C$-$D includes one half with a point estimate below it:
+\textbf{confirmed} ($0.414$, $[0.28,0.53]$).
+\emph{(R3)} D$-$F3 has a lower bound above one half: \textbf{confirmed}
+($[0.57,0.81]$).
+\emph{(R4)} The two-level interval is wider than the tasks-only interval for
+every contrast: \textbf{not as stated}. Across all ten computed contrasts it
+is never narrower and strictly wider in seven; the three ties are the $1/58$
+lattice above, not a sign that repetition noise is absent.
+
+\subsection{Scope}
+These are percentile intervals on a descriptive summary, not a test, and the
+share of resampled collections falling on one side of a half is not a
+$p$-value. The 58 tasks are two fixed suites with chemical overlap, not
+independent draws from a population of assays, so a task-resampled interval
+says how much the reported count depends on which of \emph{these} tasks are
+in it. The five repetitions combine a data split with an encoder seed and are
+not five independent campaigns. Every score resampled here was locked and
+inspected long before this analysis existed, which is why the design was
+registered in advance and why the failed half of R1 is reported as such.
+Contrast C$-$C0 was added after registration, because
+\cref{sec:q3} quotes it; the record names it as an addition.

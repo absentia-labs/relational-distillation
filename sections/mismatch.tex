@@ -1,0 +1,171 @@
+\section{The Ranking Variable of \texorpdfstring{\cref{thm:risk}}{the risk theorem}, Measured}
+\label{app:mismatch}
+\Cref{thm:risk} states that donor assignments share one variance-reduction
+term and are ordered only by teacher mismatch \emph{projected} through
+supervised curvature and the prediction metric. That is a statement about a
+specific quantity, so we measure it on the executed banks rather than only
+observing its predicted consequence. We report two statistics: the raw
+mismatch, which ignores the projection, and a projected mismatch that forms
+the relation Jacobian exactly. Neither reads a label, a split, a validation
+row, a test row or a score; both use only adapted and frozen encoder
+features, the standardized teacher bank and the stored donor permutations.
+
+\paragraph{Raw mismatch.}
+Let $A\in\R^{n\times2048}$ hold the row-normalized student features of a
+reference solution over a seed's $n$ fit states, after the same
+standardization and clipping the guidance loss applies, and let
+$T_\pi\in\R^{n\times512}$ hold the row-normalized teacher rows under
+assignment $\pi$. The full-bank guidance loss
+\begin{equation}
+ L(\pi)=\frac{1}{m}\sum_{i\ne j}
+ \big(a_i^\top a_j-u_{\pi(i)}^\top u_{\pi(j)}\big)^2,
+ \qquad m=n(n-1),
+ \label{eq:mismatch-definition}
+\end{equation}
+is the empirical analogue of $\|\delta_P\|^2$ at that reference. Both Grams
+have unit diagonal, which is also why no assignment drives $L$ to zero: the
+teacher Gram's off-diagonal spectrum is fixed and a 2,048-dimensional student
+Gram cannot reproduce a 512-dimensional one exactly. That unit diagonal also
+makes the residual
+$\Delta_\pi=AA^\top-T_\pi T_\pi^\top$ hollow---exactly so unless a row is
+held off zero by the $10^{-6}$ floor of \cref{sec:method}, which no row on
+the executed banks is---so the trace identities give
+\begin{equation}
+ L(\pi)=\frac{\|A^\top A\|_F^2-2\|A^\top T_\pi\|_F^2+\|T^\top T\|_F^2}{m}.
+ \label{eq:mismatch-exact}
+\end{equation}
+Two of those three terms cannot depend on the assignment: every $\pi$
+reorders one fixed teacher bank, so $\|T^\top T\|_F^2$ is invariant, and the
+student term does not involve $\pi$ at all. The entire raw ordering is
+therefore carried by the cross-alignment $\|A^\top T_\pi\|_F^2$.
+
+\paragraph{Projected mismatch.}
+Write $r$ as a function of the features and let
+$J_A=\partial r/\partial A$ be the Jacobian of the relation map in the
+features, so that for the encoder $J=J_AE$ with $E=\partial A/\partial\theta$.
+The assignment enters \cref{thm:risk} only through
+$V^\top\delta_P=H^{-1/2}E^\top g_P$ with
+\begin{equation}
+ g_P=J_A^\top\delta_P=-\tfrac{2}{m}\,\Delta_\pi A,
+ \qquad
+ \|g_P\|^2=\frac{4\|\Delta_\pi A\|_F^2}{m^2},
+ \label{eq:projected-definition}
+\end{equation}
+and the same trace identities evaluate this in $O(nd^2+d^3)$ as
+\begin{equation}
+ \|g_P\|^2=\frac{4\{\tr(P^3)-2\tr(PXX^\top)+\tr(XSX^\top)\}}{m^2},
+ \label{eq:projected-exact}
+\end{equation}
+with $P=A^\top A$, $X=A^\top T_\pi$ and $S=T^\top T$. Only $S$ is invariant
+here, so the projected ordering is not a relabelling of the raw one. If $H$
+is the Gauss--Newton curvature $E^\top E$ of a supervised loss written in the
+features and the prediction metric $Q$ equals $H$, then $M=I$ and, as
+$\alpha\to0$,
+\begin{equation}
+ \delta_P^\top W_\alpha\delta_P
+ \longrightarrow
+ \|\Pi_{\operatorname{range}E}\,g_P\|^2\le\|g_P\|^2 ,
+ \label{eq:projected-identification}
+\end{equation}
+so \cref{eq:projected-definition} is the ranking variable of
+\cref{thm:risk} with the encoder's reachable subspace relaxed away. What the
+raw mismatch omits and this does not is exactly $J_A$: components of
+$\delta_P$ that no feature perturbation can realize are counted by
+\cref{eq:mismatch-definition} and discarded by
+\cref{eq:projected-definition}, and the theorem says they cannot affect risk.
+
+\Cref{eq:mismatch-exact,eq:projected-exact} are algebraic identities rather
+than approximations, and \texttt{scripts/verify\_mismatch\_identity.py}
+confirms both against the materialized $n\times n$ definitions: every arm on
+a 2{,}500-state subsample, and the projected form on a full bank for the seed
+whose D and C values are closest, where the two agree to $10^{-16}$ relative
+error and the three traces of \cref{eq:projected-exact} do not nearly
+cancel ($\tr(P^3)$ exceeds the numerator by a factor of $1.01$).
+
+That script needs the banks.
+\texttt{scripts/verify\_mismatch\_closed\_form.py} needs nothing beyond the
+delivered package: it checks the same two identities on random
+row-normalized inputs over eight shape and assignment cases, covering
+wider-student and wider-teacher geometries as well as the identity and
+permuted assignments, and agrees to better than $10^{-15}$ relative error
+throughout. A reader without the run directories can therefore still verify
+the algebra of \cref{eq:mismatch-exact,eq:projected-exact}, though not the
+measurement made with it.
+
+\paragraph{Result.}
+\Cref{tab:mismatch} reports the mean over the five seeds at two references:
+ordinary adaptation at the guided rate (F3), which is the supervised solution
+the decomposition expands around, and the frozen foundation (C0), which is
+not. Both statistics give the ascending order $D<C<R\approx S$ at both
+references, and both put C below R in all five seeds. What the projection
+changes is the \emph{spacing}. At F3 the raw mismatch separates D from C by
+$17.63\%$ and C from R by a further $44.58\%$; the projected mismatch
+separates D from C by $0.25\%$ and C from R by $1.71\%$, and the sign of the
+D--C difference is no longer stable, with C below D in two of the five seeds.
+The projection shrinks $(C-D)/(R-C)$ from $0.336$ to $0.144$.
+
+\begin{table}[h]
+\centering
+\caption{Mismatch per off-diagonal pair at two reference solutions, averaged
+over the five seeds. \emph{Raw} is \cref{eq:mismatch-definition};
+\emph{projected} is \cref{eq:projected-definition} in units of $10^{-7}$.
+Lower is the condition \cref{thm:risk} ranks by.}
+\label{tab:mismatch}
+\small
+\input{tables/m54_mismatch}
+\end{table}
+
+\paragraph{Reading.}
+First, the quantity the theory names reproduces the measured arm ordering of
+\cref{sec:q1,sec:q2} without observing any score, in both its raw and its
+projected form. Second, and more sharply, the projection reproduces which
+contrasts the experiment can separate and which it cannot. It collapses D
+against C to a quarter of a percent with an unstable sign---and the measured
+C$-$D transfer gain is $+0.00094$ nMAE with a crossed interval
+$[-0.00846,+0.01054]$ that straddles zero. It leaves C a clear and
+sign-stable margin below R---and the measured C$-$R gain is $+0.01952$ with
+$[+0.00693,+0.03245]$, which excludes zero. The raw mismatch gets the
+ordering right but over-separates the pair the data cannot distinguish; the
+projected mismatch, which is what \cref{thm:risk}'s ranking variable reduces
+to under the identification above, gets
+both the ordering and the separation structure right. Third, R and S differ
+by $1.6\times10^{-4}$ in relative terms, far below the C--R gap, although one
+is a single $n$-cycle and the other is near-involutive: the criterion is
+blind to cycle type, as \cref{prop:cycle-class} implies and as the benchmark and
+transfer outcomes for those two arms also were. Donor Tanimoto, by contrast,
+separates C ($0.609$) from R ($0.116$) but is degenerate for D, so it cannot
+rank the arm that in fact wins; one projected number orders all four.
+
+\paragraph{It can be computed before training.}
+The C0 column needs only the frozen foundation's features and the teacher
+bank, so it exists before any adaptation has been run: no gradient step, no
+label, no validation row, no score. On this machine, forming $P$ and
+$\tr(P^3)$ for one seed takes $0.5$ s and each further donor map $0.3$ s, so
+ranking all four costs $1.6$ s of CPU. Ranking them by training instead costs
+four encoder fits per seed at $854$--$883$ s of GPU each. The ranking the
+cheap statistic gives is $D<C<R\approx S$, and it asserts three things. Two
+hold on every evaluation: C below R, which the benchmark (42 against 26 task
+means improved) and both transfer scales agree with, and R indistinguishable
+from S, which the benchmark agrees with (26 against 28 of 58). The third, D
+below C, holds on the benchmark (45 against 42) and on the organizer transfer
+scale and is reversed on the raw transfer scale by $0.08\%$---the one
+contrast whose interval straddles zero. A correspondence can therefore be
+screened before it is trained, which is what \cref{app:selection} assumes and
+could not previously evaluate.
+
+\paragraph{Limitation.}
+\Cref{eq:projected-identification} relaxes away the encoder Jacobian, and
+identifies the supervised curvature with a Gauss--Newton form and the
+prediction metric with that same curvature. Neither $E$, nor $H$, nor $Q$ is
+formed, and the limit is taken at small $\alpha$ rather than at the executed
+weight. The agreement reported above is therefore evidence that the
+identified mechanism is the operative one, and that forming the relation
+Jacobian moves the diagnostic toward the measurement; it is not a
+verification of the full projection or of the local model's assumptions. The
+C0 column is a secondary check and behaves differently---there the projection
+leaves the D--C separation at $34.11\%$---which is consistent with C0 not
+being a supervised stationary point, the reference the expansion assumes. The
+screening comparison above is retrospective on four candidates in one study,
+chosen before any of this was measured but evaluated on the same data; it
+shows the statistic would have ordered them, not that it ranks correspondences
+in general, and nothing here extends it to another teacher or student.

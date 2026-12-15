@@ -1,0 +1,165 @@
+{
+  "primary": {
+    "comparisons_C_vs": {
+      "B": {
+        "C_macro_normalized_mae": 1.1128861273272743,
+        "absolute_gain_positive_favors_C": 0.019221829905455876,
+        "baseline_macro_normalized_mae": 1.1321079572327302,
+        "losses": 2,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            0.014066179467814374,
+            0.024571638152185066
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 875,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 1.6978795867172214,
+        "seedwise_gains": [
+          0.052130758002461156,
+          0.010232970526948342,
+          0.0012206861276405942,
+          0.03345094209479662,
+          -0.0009262072245681942
+        ],
+        "ties": 0,
+        "wins": 7
+      },
+      "D": {
+        "C_macro_normalized_mae": 1.1128861273272743,
+        "absolute_gain_positive_favors_C": 0.0009436091159273877,
+        "baseline_macro_normalized_mae": 1.1138297364432022,
+        "losses": 4,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            -0.004865133894154441,
+            0.0069917861637903865
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 875,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 0.08471753671625004,
+        "seedwise_gains": [
+          0.009339273461495632,
+          -0.0005710577072826373,
+          -0.0055362594945197055,
+          0.008650657097152696,
+          -0.007164567777208407
+        ],
+        "ties": 0,
+        "wins": 5
+      },
+      "F3": {
+        "C_macro_normalized_mae": 1.1128861273272743,
+        "absolute_gain_positive_favors_C": 0.014169152717343373,
+        "baseline_macro_normalized_mae": 1.1270552800446179,
+        "losses": 2,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            0.008281188268677511,
+            0.02034461130369063
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 875,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 1.2571834734479537,
+        "seedwise_gains": [
+          0.015571147068911443,
+          0.009914252277624646,
+          0.012527421331627767,
+          0.015727342856248768,
+          0.017105600052304056
+        ],
+        "ties": 0,
+        "wins": 7
+      }
+    },
+    "status": "SCORED",
+    "test_rows": 2282
+  },
+  "strict_scaffold_diagnostic": {
+    "comparisons_C_vs": {
+      "B": {
+        "C_macro_normalized_mae": 1.3041379695821578,
+        "absolute_gain_positive_favors_C": 0.025419165579727458,
+        "baseline_macro_normalized_mae": 1.3295571351618851,
+        "losses": 2,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            0.019643681347170296,
+            0.031255943499303454
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 759,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 1.9118520676911221,
+        "seedwise_gains": [
+          0.0646424786133676,
+          0.015144318103458874,
+          0.005229128657430187,
+          0.04482287659361346,
+          -0.002742974069233505
+        ],
+        "ties": 0,
+        "wins": 7
+      },
+      "D": {
+        "C_macro_normalized_mae": 1.3041379695821578,
+        "absolute_gain_positive_favors_C": 0.0041307286507553205,
+        "baseline_macro_normalized_mae": 1.3082686982329133,
+        "losses": 4,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            -0.002765150284273621,
+            0.01115779763740827
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 759,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 0.3157400812489719,
+        "seedwise_gains": [
+          0.01312559229962311,
+          0.003995279480047486,
+          -0.0005291409025636971,
+          0.009790339769073977,
+          -0.005728427392403584
+        ],
+        "ties": 0,
+        "wins": 5
+      },
+      "F3": {
+        "C_macro_normalized_mae": 1.3041379695821578,
+        "absolute_gain_positive_favors_C": 0.021346283303720785,
+        "baseline_macro_normalized_mae": 1.3254842528858783,
+        "losses": 2,
+        "paired_scaffold_bootstrap": {
+          "95pct_percentile": [
+            0.014817135112997272,
+            0.028249771632913468
+          ],
+          "interpretation": "Conditional on fitted seeds and observed endpoint support.",
+          "scaffold_clusters": 759,
+          "successful_resamples": 2000
+        },
+        "relative_gain_percent": 1.6104516713227546,
+        "seedwise_gains": [
+          0.022098925084272428,
+          0.013997946806897933,
+          0.022027135100412827,
+          0.02351550338194154,
+          0.02509190614507969
+        ],
+        "ties": 0,
+        "wins": 7
+      }
+    },
+    "status": "SCORED",
+    "test_rows": 1649
+  },
+  "test_lock": "ALL_180_PREDICTIONS_LOCKED"
+}

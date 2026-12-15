@@ -1,0 +1,140 @@
+\section{Proofs and Objective Details}
+\label{app:proofs}
+The following derivations establish invariances of the implemented
+objective and prediction results for explicitly stated local models.
+They separate exact donor-control identities from statistical and
+smoothness assumptions that have not been verified for the full pipeline.
+
+\subsection{Exact invariances of donor assignments}
+Let $A$ collect normalized student rows, $U$ collect normalized teacher
+rows, $G=UU^\top$, and $G_P=PGP^\top$ for a permutation matrix $P$.
+Define
+\begin{equation}
+ \mathcal L_P(A)=\frac{\|\off(AA^\top-G_P)\|_F^2}{n(n-1)}.
+ \label{eq:global}
+\end{equation}
+\begin{proposition}[Equal spectra, different correspondence]
+\label{prop:alignment}
+Bijective donor assignments preserve the eigenvalues of $G$, the centered
+covariance of $U$, and the multiset of off-diagonal Gram entries. For
+fixed $A$ and assignments $P,Q$,
+\begin{equation}
+ \mathcal L_P(A)-\mathcal L_Q(A)
+ =\frac{-2\langle\off(AA^\top),\off(G_P-G_Q)\rangle_F}{n(n-1)}.
+ \label{eq:alignment}
+\end{equation}
+These statements include zero normalized rows.
+\end{proposition}
+\paragraph{Proof.}
+For a permutation matrix $P$, $P^\top P=I$, so $PGP^\top$ is orthogonally
+similar to $G$ and has the same eigenvalues. Let $H=I-\mathbf1\mathbf1^\top/n$.
+Since $P\mathbf1=\mathbf1$, $P^\top HP=H$ and
+$(PU)^\top H(PU)=U^\top HU$. This proves the centered covariance claim.
+The mapping $(i,j)\mapsto(\pi(i),\pi(j))$ permutes ordered distinct pairs,
+so the multiset of off-diagonal Gram entries and its squared Frobenius
+norm are preserved, including when some rows have norm below one.
+Writing $K=\off(AA^\top)$ and $T_P=\off(PGP^\top)$,
+\[
+ n(n-1)\{\mathcal L_P(A)-\mathcal L_Q(A)\}
+ =\|K-T_P\|_F^2-\|K-T_Q\|_F^2
+ =-2\langle K,T_P-T_Q\rangle_F .
+\]
+This also shows why an arbitrary minibatch need not preserve the
+teacher spectrum: it selects a principal submatrix whose entries depend
+on the assignment. Only the full-bank similarity transformation is exact.
+
+\subsection{Uniform-state minibatches}
+\begin{proposition}[Fixed-representation unbiasedness]
+\label{prop:batch}
+For fixed $A,U,P$, sample $b\ge2$ distinct state indices uniformly.
+The expectation of the minibatch loss in \cref{eq:gram} is
+$\mathcal L_P(A)$. Minibatch Gram spectra need not agree across assignments.
+\end{proposition}
+\paragraph{Proof.}
+Set $d_{ij}=(a_i^\top a_j-u_{\pi(i)}^\top u_{\pi(j)})^2$ for $i\ne j$.
+For a uniformly sampled subset $I$ of size $b$,
+$\Pr(i,j\in I)=b(b-1)/(n(n-1))$. Linearity of expectation gives
+\[
+ \E\!\left[\frac1{b(b-1)}\sum_{i\ne j}\mathbf1\{i,j\in I\}d_{ij}\right]
+ =\frac1{n(n-1)}\sum_{i\ne j}d_{ij}.
+\]
+The identity holds for a fixed encoder, fixed bank and fixed assignment.
+For independent fresh subset sampling it also holds conditionally on
+parameters chosen before sampling. Our implementation instead reshuffles
+states once per epoch. Its later batches are sampled from the remaining
+states and share history with the current parameters.
+
+\subsection{Donor perturbation bound}
+For $\delta_i=\|u_{\pi(i)}-u_i\|$, the loss satisfies
+\begin{equation}
+ |\sqrt{\mathcal L_P(A)}-\sqrt{\mathcal L_I(A)}|
+ \le2\sqrt{n^{-1}\sum_i\delta_i^2}.
+ \label{eq:perturbation}
+\end{equation}
+All normalized teacher rows have norm at most one. Thus
+\[
+ |u_{\pi(i)}^\top u_{\pi(j)}-u_i^\top u_j|
+ \le \|u_{\pi(i)}-u_i\|_2+\|u_{\pi(j)}-u_j\|_2
+ =\delta_i+\delta_j .
+\]
+Squaring, applying $(x+y)^2\le2x^2+2y^2$, and averaging over distinct
+ordered pairs gives
+\[
+ \frac{\|\off(G_P-G)\|_F^2}{n(n-1)}
+ \le \frac4n\sum_i\delta_i^2 .
+\]
+The reverse triangle inequality for the normalized Frobenius norm proves
+\cref{eq:perturbation}. If a separate assumption
+$\|u_i-u_j\|_2\le L\sqrt{1-s_{ij}}$ holds, the right-hand side is at most
+$2L\sqrt{n^{-1}\sum_i(1-s_{i,\pi(i)})}$. The assignment minimizes this
+structural surrogate up to the implemented numerical tie perturbation.
+No such global teacher-smoothness constant was estimated in the study.
+
+\subsection{Equal spectrum allows different predictive risk}
+Let three states be equally likely, with scalar labels $(0,0,1)$ and
+teacher rows $u_1=u_2=e_1$, $u_3=e_2$ for orthogonal unit vectors $e_1,e_2$.
+The same-molecule representation has zero Bayes squared error.
+Permuting rows two and three gives $(e_1,e_2,e_1)$ with the same Gram
+spectrum. The shared feature $e_1$ then carries labels zero and one,
+whose optimal prediction is $1/2$, yielding population MSE $1/6$.
+The construction demonstrates that matching a spectrum cannot determine
+predictive utility. Reversing the roles of the representations and label
+assignment also reverses which mapping is preferable.
+
+\subsection{Repeated-label compression}
+\label{app:compression}
+For $c$ observed labels $y_1,\ldots,y_c$ on one state and one regression
+task, with mean $\bar y$,
+\[
+ \sum_{j=1}^{c}(p-y_j)^2
+ =c(p-\bar y)^2+\sum_{j=1}^{c}(y_j-\bar y)^2.
+\]
+The second term is independent of the predictor, so the compressed loss
+used by the training code has the same gradient. Binary cross-entropy
+with logits is affine in its target, so aggregating repeated binary labels
+to a count-weighted mean is exact. Summing \cref{eq:supervision} over all
+states gives equal task weighting after division by $N_t$.
+
+
+\input{sections/random_cycle_proof}
+\input{sections/theory_proofs}
+\FloatBarrier
+\input{sections/mismatch}
+\FloatBarrier
+\input{sections/literature}
+\FloatBarrier
+\input{sections/architecture}
+\input{sections/protocol}
+\FloatBarrier
+\input{sections/results_appendix}
+\clearpage
+\input{sections/sensitivity}
+\clearpage
+\input{sections/crossed_uncertainty}
+
+\input{sections/task_variation}
+
+\input{sections/readout_robustness}
+\input{sections/lambda_sweep}
+\input{sections/readout_coverage}
+\input{sections/history}

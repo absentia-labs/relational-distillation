@@ -1,0 +1,494 @@
+{
+  "arm_order_best_first": [
+    "C",
+    "D",
+    "S",
+    "F3",
+    "F1",
+    "B",
+    "R",
+    "C0"
+  ],
+  "arms": [
+    "C0",
+    "F1",
+    "F3",
+    "B",
+    "S",
+    "R",
+    "C",
+    "D"
+  ],
+  "cells": 40,
+  "contrasts": {
+    "C_vs_F3": {
+      "first": "C",
+      "mean_difference": 0.0012423561611254637,
+      "mean_loss_C": 0.4133313561934947,
+      "mean_loss_F3": 0.41457371235462015,
+      "per_seed": {
+        "42": {
+          "mean_difference": -5.323666935272181e-06,
+          "tasks_favouring_C": 27,
+          "tasks_favouring_F3": 31
+        },
+        "117": {
+          "mean_difference": 0.0063293629649632255,
+          "tasks_favouring_C": 37,
+          "tasks_favouring_F3": 21
+        },
+        "709": {
+          "mean_difference": 0.00043212221176331864,
+          "tasks_favouring_C": 31,
+          "tasks_favouring_F3": 27
+        },
+        "1701": {
+          "mean_difference": -0.004124279672122049,
+          "tasks_favouring_C": 32,
+          "tasks_favouring_F3": 26
+        },
+        "9001": {
+          "mean_difference": 0.0035798989679580954,
+          "tasks_favouring_C": 34,
+          "tasks_favouring_F3": 24
+        }
+      },
+      "relative_difference_percent": 0.29967075193199194,
+      "second": "F3",
+      "seed_spread_of_the_difference": 0.0035314503753786923,
+      "seeds_favouring_C": "3/5",
+      "tasks_favouring_C_on_the_seed_mean": "34/58"
+    },
+    "C_vs_R": {
+      "first": "C",
+      "mean_difference": 0.0030014550528984513,
+      "mean_loss_C": 0.4133313561934947,
+      "mean_loss_R": 0.41633281124639315,
+      "per_seed": {
+        "42": {
+          "mean_difference": 0.0011585398234170677,
+          "tasks_favouring_C": 24,
+          "tasks_favouring_R": 34
+        },
+        "117": {
+          "mean_difference": 0.0037566080005296573,
+          "tasks_favouring_C": 31,
+          "tasks_favouring_R": 27
+        },
+        "709": {
+          "mean_difference": 0.008544609669196703,
+          "tasks_favouring_C": 41,
+          "tasks_favouring_R": 17
+        },
+        "1701": {
+          "mean_difference": -0.0009239042355348444,
+          "tasks_favouring_C": 30,
+          "tasks_favouring_R": 28
+        },
+        "9001": {
+          "mean_difference": 0.0024714220068836725,
+          "tasks_favouring_C": 33,
+          "tasks_favouring_R": 25
+        }
+      },
+      "relative_difference_percent": 0.7209268575092288,
+      "second": "R",
+      "seed_spread_of_the_difference": 0.003174351467330497,
+      "seeds_favouring_C": "4/5",
+      "tasks_favouring_C_on_the_seed_mean": "35/58"
+    },
+    "D_vs_C": {
+      "first": "D",
+      "mean_difference": -0.00033017956118685035,
+      "mean_loss_C": 0.4133313561934947,
+      "mean_loss_D": 0.41366153575468156,
+      "per_seed": {
+        "42": {
+          "mean_difference": 0.0020715393249178555,
+          "tasks_favouring_C": 26,
+          "tasks_favouring_D": 32
+        },
+        "117": {
+          "mean_difference": -0.003885156700205946,
+          "tasks_favouring_C": 32,
+          "tasks_favouring_D": 26
+        },
+        "709": {
+          "mean_difference": 0.0019883959074941467,
+          "tasks_favouring_C": 25,
+          "tasks_favouring_D": 33
+        },
+        "1701": {
+          "mean_difference": -0.002059854914468104,
+          "tasks_favouring_C": 30,
+          "tasks_favouring_D": 28
+        },
+        "9001": {
+          "mean_difference": 0.00023417857632779596,
+          "tasks_favouring_C": 26,
+          "tasks_favouring_D": 32
+        }
+      },
+      "relative_difference_percent": -0.07988253401038413,
+      "second": "C",
+      "seed_spread_of_the_difference": 0.002327753647013247,
+      "seeds_favouring_D": "3/5",
+      "tasks_favouring_D_on_the_seed_mean": "33/58"
+    },
+    "D_vs_F3": {
+      "first": "D",
+      "mean_difference": 0.0009121765999386133,
+      "mean_loss_D": 0.41366153575468156,
+      "mean_loss_F3": 0.41457371235462015,
+      "per_seed": {
+        "42": {
+          "mean_difference": 0.002066215657982583,
+          "tasks_favouring_D": 33,
+          "tasks_favouring_F3": 25
+        },
+        "117": {
+          "mean_difference": 0.00244420626475728,
+          "tasks_favouring_D": 36,
+          "tasks_favouring_F3": 22
+        },
+        "709": {
+          "mean_difference": 0.002420518119257465,
+          "tasks_favouring_D": 34,
+          "tasks_favouring_F3": 24
+        },
+        "1701": {
+          "mean_difference": -0.006184134586590152,
+          "tasks_favouring_D": 26,
+          "tasks_favouring_F3": 32
+        },
+        "9001": {
+          "mean_difference": 0.0038140775442858914,
+          "tasks_favouring_D": 32,
+          "tasks_favouring_F3": 26
+        }
+      },
+      "relative_difference_percent": 0.2200276025119391,
+      "second": "F3",
+      "seed_spread_of_the_difference": 0.003598129423106774,
+      "seeds_favouring_D": "4/5",
+      "tasks_favouring_D_on_the_seed_mean": "31/58"
+    }
+  },
+  "per_arm": {
+    "B": {
+      "mean_validation_loss": 0.4162598401509518,
+      "per_seed_mean": {
+        "42": 0.4034420996301606,
+        "117": 0.43287550933807134,
+        "709": 0.39695460594878546,
+        "1701": 0.4368156229510094,
+        "9001": 0.4112113628867323
+      }
+    },
+    "C": {
+      "mean_validation_loss": 0.4133313561934947,
+      "per_seed_mean": {
+        "42": 0.40382418817595617,
+        "117": 0.42426455725072715,
+        "709": 0.3967407003037928,
+        "1701": 0.4367334910812803,
+        "9001": 0.40509384415571714
+      }
+    },
+    "C0": {
+      "mean_validation_loss": 0.42451680392413954,
+      "per_seed_mean": {
+        "42": 0.41469959919268445,
+        "117": 0.4401469794295747,
+        "709": 0.40734816761551634,
+        "1701": 0.44459891527426576,
+        "9001": 0.41579035810865633
+      }
+    },
+    "D": {
+      "mean_validation_loss": 0.4136615357546815,
+      "per_seed_mean": {
+        "42": 0.4017526488510383,
+        "117": 0.42814971395093304,
+        "709": 0.39475230439629866,
+        "1701": 0.43879334599574843,
+        "9001": 0.40485966557938935
+      }
+    },
+    "F1": {
+      "mean_validation_loss": 0.41581143681381433,
+      "per_seed_mean": {
+        "42": 0.40473997391474403,
+        "117": 0.43166394314802936,
+        "709": 0.4025832303554818,
+        "1701": 0.435882951322037,
+        "9001": 0.4041870853287792
+      }
+    },
+    "F3": {
+      "mean_validation_loss": 0.41457371235462015,
+      "per_seed_mean": {
+        "42": 0.4038188645090209,
+        "117": 0.4305939202156904,
+        "709": 0.3971728225155561,
+        "1701": 0.4326092114091583,
+        "9001": 0.4086737431236752
+      }
+    },
+    "R": {
+      "mean_validation_loss": 0.41633281124639315,
+      "per_seed_mean": {
+        "42": 0.40498272799937324,
+        "117": 0.4280211652512568,
+        "709": 0.40528530997298945,
+        "1701": 0.43580958684574544,
+        "9001": 0.40756526616260075
+      }
+    },
+    "S": {
+      "mean_validation_loss": 0.41389117450914625,
+      "per_seed_mean": {
+        "42": 0.4013725479824603,
+        "117": 0.43035444210087087,
+        "709": 0.39848712125943037,
+        "1701": 0.43278843330021777,
+        "9001": 0.40645332790275185
+      }
+    }
+  },
+  "predictions": {
+    "R1_C_beats_R": {
+      "holds": true,
+      "mean_difference": 0.0030014550528984513,
+      "note": "the correspondence matters to the representation, not only to TabPFN, if this holds",
+      "relative_percent": 0.7209268575092288,
+      "seed_spread": 0.003174351467330497
+    },
+    "R2_D_at_least_C": {
+      "holds": true,
+      "mean_difference": -0.00033017956118685035,
+      "note": "holds when D is ahead, or when C's lead is inside the seed spread",
+      "relative_percent": -0.07988253401038413,
+      "seed_spread": 0.002327753647013247
+    },
+    "R3_guided_at_least_ordinary": {
+      "holds": true,
+      "mean_difference": 0.0012423561611254637,
+      "note": "exploratory: the weak-guidance corollary guarantees benefit only for small alpha, and the readout has changed",
+      "relative_percent": 0.29967075193199194,
+      "seed_spread": 0.0035314503753786923
+    }
+  },
+  "reading": "Positive differences favour the first arm. Counts are descriptive; tasks share molecular populations and the seeds reuse them, so they are not independent trials.",
+  "readout": "deterministic linear (RidgeCV / LogisticRegressionCV), penalty chosen on context rows only",
+  "reference_readout_tabpfn": {
+    "arm_order_best_first": [
+      "F3",
+      "S",
+      "D",
+      "C",
+      "R",
+      "B",
+      "F1",
+      "C0"
+    ],
+    "arm_order_matches_linear": false,
+    "available": true,
+    "contrast_signs_match_linear": {
+      "C_vs_F3": false,
+      "C_vs_R": true,
+      "D_vs_C": false,
+      "D_vs_F3": false
+    },
+    "contrasts": {
+      "C_vs_F3": {
+        "first": "C",
+        "mean_difference": -0.0010682138563982387,
+        "mean_loss_C": 0.3623075614991344,
+        "mean_loss_F3": 0.36123934764273613,
+        "per_seed": {
+          "42": {
+            "mean_difference": 0.0017453741687676208,
+            "tasks_favouring_C": 34,
+            "tasks_favouring_F3": 24
+          },
+          "117": {
+            "mean_difference": 0.00024181841865850116,
+            "tasks_favouring_C": 32,
+            "tasks_favouring_F3": 26
+          },
+          "709": {
+            "mean_difference": -0.0005542100751773659,
+            "tasks_favouring_C": 28,
+            "tasks_favouring_F3": 30
+          },
+          "1701": {
+            "mean_difference": -0.0037962311308705047,
+            "tasks_favouring_C": 23,
+            "tasks_favouring_F3": 35
+          },
+          "9001": {
+            "mean_difference": -0.002977820663369445,
+            "tasks_favouring_C": 26,
+            "tasks_favouring_F3": 32
+          }
+        },
+        "relative_difference_percent": -0.29570805710088277,
+        "second": "F3",
+        "seed_spread_of_the_difference": 0.0020486746169758765,
+        "seeds_favouring_C": "2/5",
+        "tasks_favouring_C_on_the_seed_mean": "27/58"
+      },
+      "C_vs_R": {
+        "first": "C",
+        "mean_difference": 0.0007999626356955704,
+        "mean_loss_C": 0.3623075614991344,
+        "mean_loss_R": 0.36310752413483,
+        "per_seed": {
+          "42": {
+            "mean_difference": 0.002273034382336793,
+            "tasks_favouring_C": 37,
+            "tasks_favouring_R": 21
+          },
+          "117": {
+            "mean_difference": 0.0012891314929697822,
+            "tasks_favouring_C": 34,
+            "tasks_favouring_R": 24
+          },
+          "709": {
+            "mean_difference": 0.0007855354471261206,
+            "tasks_favouring_C": 29,
+            "tasks_favouring_R": 29
+          },
+          "1701": {
+            "mean_difference": -0.0016259008859516606,
+            "tasks_favouring_C": 29,
+            "tasks_favouring_R": 29
+          },
+          "9001": {
+            "mean_difference": 0.0012780127419968169,
+            "tasks_favouring_C": 29,
+            "tasks_favouring_R": 29
+          }
+        },
+        "relative_difference_percent": 0.22031012373032685,
+        "second": "R",
+        "seed_spread_of_the_difference": 0.0013055864900681944,
+        "seeds_favouring_C": "4/5",
+        "tasks_favouring_C_on_the_seed_mean": "34/58"
+      },
+      "D_vs_C": {
+        "first": "D",
+        "mean_difference": 0.00015095986222388088,
+        "mean_loss_C": 0.3623075614991344,
+        "mean_loss_D": 0.3621566016369105,
+        "per_seed": {
+          "42": {
+            "mean_difference": -0.0017708749953158477,
+            "tasks_favouring_C": 29,
+            "tasks_favouring_D": 29
+          },
+          "117": {
+            "mean_difference": -0.0018022992037681606,
+            "tasks_favouring_C": 36,
+            "tasks_favouring_D": 22
+          },
+          "709": {
+            "mean_difference": 0.0002913416733124878,
+            "tasks_favouring_C": 27,
+            "tasks_favouring_D": 31
+          },
+          "1701": {
+            "mean_difference": 0.0013473688003546006,
+            "tasks_favouring_C": 25,
+            "tasks_favouring_D": 33
+          },
+          "9001": {
+            "mean_difference": 0.002689263036536324,
+            "tasks_favouring_C": 25,
+            "tasks_favouring_D": 33
+          }
+        },
+        "relative_difference_percent": 0.04166621905412304,
+        "second": "C",
+        "seed_spread_of_the_difference": 0.001755149828554991,
+        "seeds_favouring_D": "3/5",
+        "tasks_favouring_D_on_the_seed_mean": "32/58"
+      },
+      "D_vs_F3": {
+        "first": "D",
+        "mean_difference": -0.0009172539941743578,
+        "mean_loss_D": 0.3621566016369105,
+        "mean_loss_F3": 0.36123934764273613,
+        "per_seed": {
+          "42": {
+            "mean_difference": -2.5500826548226913e-05,
+            "tasks_favouring_D": 31,
+            "tasks_favouring_F3": 27
+          },
+          "117": {
+            "mean_difference": -0.0015604807851096593,
+            "tasks_favouring_D": 26,
+            "tasks_favouring_F3": 32
+          },
+          "709": {
+            "mean_difference": -0.0002628684018648781,
+            "tasks_favouring_D": 35,
+            "tasks_favouring_F3": 23
+          },
+          "1701": {
+            "mean_difference": -0.002448862330515904,
+            "tasks_favouring_D": 32,
+            "tasks_favouring_F3": 26
+          },
+          "9001": {
+            "mean_difference": -0.0002885576268331205,
+            "tasks_favouring_D": 31,
+            "tasks_favouring_F3": 27
+          }
+        },
+        "relative_difference_percent": -0.2539186276799274,
+        "second": "F3",
+        "seed_spread_of_the_difference": 0.0009357636601438827,
+        "seeds_favouring_D": "0/5",
+        "tasks_favouring_D_on_the_seed_mean": "28/58"
+      }
+    },
+    "per_arm": {
+      "B": {
+        "mean_validation_loss": 0.36357284883706664
+      },
+      "C": {
+        "mean_validation_loss": 0.3623075614991344
+      },
+      "C0": {
+        "mean_validation_loss": 0.3666703611731745
+      },
+      "D": {
+        "mean_validation_loss": 0.3621566016369105
+      },
+      "F1": {
+        "mean_validation_loss": 0.3650701219213857
+      },
+      "F3": {
+        "mean_validation_loss": 0.36123934764273613
+      },
+      "R": {
+        "mean_validation_loss": 0.36310752413483
+      },
+      "S": {
+        "mean_validation_loss": 0.36155508706017947
+      }
+    },
+    "source": "the archived M52/M54 validation receipts, same tasks, seeds and split rows"
+  },
+  "split_seeds": [
+    42,
+    117,
+    709,
+    1701,
+    9001
+  ],
+  "tasks": 58,
+  "test_features_indexed": false
+}

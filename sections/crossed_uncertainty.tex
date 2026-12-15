@@ -1,0 +1,121 @@
+\section{Post-Hoc Variation Across Fitted Repetitions and Scaffolds}
+\label{app:crossed}
+\subsection{Estimand and resampling design}
+All analyses in this section were added after inspecting the original
+results. They use the same 180 locked prediction vectors and no new model
+fits. The original primary metric, cohort, and conditional scaffold
+intervals remain unchanged. We ask how sensitive the average paired gain
+is to the five observed fitted repetitions as well as the test scaffolds.
+The repetitions combine the paired M52 data split and encoder seed;
+they are not five independent medicinal chemistry campaigns.
+
+Let $R=5$, $T=9$, $g(i)\in\{1,\ldots,K\}$ denote scaffold membership,
+and $o_{it}$ indicate observed test labels. Draw independently
+\[
+ (w_1,\ldots,w_R)\sim\operatorname{Multinomial}(R;1/R,\ldots,1/R),
+ \qquad (v_1,\ldots,v_K)\sim\operatorname{Multinomial}(K;1/K,\ldots,1/K).
+\]
+Use the same $w,v$ across all arms and endpoints. For transformed or raw
+absolute errors $\epsilon^a_{rit}$, the resampled macro score is
+\begin{equation}
+ E_a^*(w,v)=\frac1{RT}\sum_{r,t}w_r
+ \frac{\sum_i v_{g(i)}o_{it}\epsilon^a_{rit}}
+ {s_t^*(v)\sum_i v_{g(i)}o_{it}}.
+ \label{eq:crossed-bootstrap}
+\end{equation}
+For raw nMAE, $s_t^*(v)$ remains the fixed training-context scale.
+For organizer-scale RAE, it is recomputed from the resampled transformed
+test targets, using their resampled mean. Missingness is retained
+endpointwise. Empty scaffolds form one cluster, as in the original audit.
+
+The delivered four-arm replay
+(\texttt{scripts/analyze\_m53\_crossed\_uncertainty.py}) computes 10,000
+draws from one generator seeded 202653 and validates the estimator's
+implementation. The intervals in \cref{tab:crossed-full} come from the M54
+recomputation over the expanded arm set, which draws scaffolds with seed
+54001 and fitted repetitions with seed 54002, also at 10,000 draws
+(\texttt{data/m54/transfer/M54\_transfer\_results.json}). Setting $w_r=1$
+gives a conditional scaffold calculation; setting $v_g=1$ gives
+fitted-repetition-only resampling. These two restrictions help show which
+variation source widens the interval. Independent factor resampling
+follows the crossed-data bootstrap principle of
+\citet{owen2007pigeonhole,owen2012arrays}.
+The paper's theory for other statistics is not a coverage theorem for
+these nonlinear ratio scores. With only five fitted repetitions, the
+reported 2.5th--97.5th percentile ranges are uncertainty sensitivities,
+not calibrated guarantees for new training populations or campaigns.
+No multiplicity correction or new confirmatory rejection rule is used.
+
+\subsection{Full uncertainty comparisons}
+
+\Cref{tab:crossed-full} gives the six M54 contrasts on both cohorts and both
+scoring scales; the C--B contrast is reported with conditional intervals in
+\cref{app:taskresults,app:sensitivity}. M54 recomputed the resampling over
+the expanded arm set with draws common to all arms and endpoints, so every
+crossed interval quoted in \cref{sec:results}, in \cref{fig:results} and in
+this table comes from that one bootstrap. Point estimates are identical to
+the M53 report; interval endpoints differ from it in the fourth decimal as
+Monte Carlo error from an independently seeded 10,000-draw run. The earlier
+repetition-only column is not reproduced here.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Post-hoc interval sensitivity over the full M54 arm set. A
+positive gain in ``A vs B'' means lower error for A. Scaffold-only
+intervals hold the five fitted encoders fixed; crossed intervals resample
+those repetitions jointly with test scaffolds. All use 10,000 draws common
+to every arm and endpoint. In the C--C0 and C--T rows the frozen arm has one
+fit per endpoint reused across repetition slots, so only the guided arm's
+repetitions vary.}
+\label{tab:crossed-full}
+\input{tables/m54_crossed_full}
+\end{table}
+
+The raw C--F3 and D--F3 intervals remain positive in both populations.
+On the organizer scale, the primary C--F3 crossed interval contains zero,
+despite its positive fixed-repetition interval, while the nested
+strict-cohort interval stays positive by a margin no larger than the
+run-to-run movement noted above. The primary D--F3 interval
+remains positive. The C--D crossed intervals contain zero for both scales
+and both populations, while the narrower scaffold-only C--D intervals
+exclude zero on the organizer scale, favoring D. Thus the lower
+transformed-scale D point estimate
+does not establish that identity guidance is uniformly superior, just as
+the small raw-scale C advantage does not establish structural superiority.
+The C--R intervals exclude zero on every population and scale, and the
+C--T intervals exclude zero in the opposite direction. The C--C0 intervals
+exclude zero on the raw scale and contain it on the organizer scale.
+The widening from the scaffold-only to the crossed column, largest where
+both arms are refitted, is why a fixed-model bootstrap must not be read as
+covering all sources of training variation.
+
+\subsection{Dependence on endpoint inclusion}
+\Cref{tab:omission} enumerates all nine leave-one-endpoint-out and all 36
+leave-two-endpoint-out means. These are descriptive perturbations of the
+fixed endpoint panel, not bootstrap draws from a population of independent
+assays. The full nine-endpoint aggregate remains primary.
+
+\input{tables/m53_endpoint_omissions}
+
+C's point gain over ordinary F3 is positive after every one- or two-endpoint
+omission, on both scales and both populations. Its near tie with D is
+less stable. A score concentrated on a few endpoints can therefore still
+have a stable aggregate direction against ordinary adaptation, while
+failing to establish a stable ordering between teacher assignments.
+Complete omission identities and values are provided in the JSON output;
+no favorable subset was selected for the paper's primary result.
+
+\subsection{Verification and reproducibility}
+The checks below are those of the delivered four-arm replay, which
+validates the estimator that the M54 recomputation then applies to the
+expanded arm set.
+\texttt{scripts/analyze\_m53\_crossed\_uncertainty.py} first verifies the
+prediction, input, and preparation hash chain. All 16 arm/cohort/metric
+macro scores must agree with the previous scoring analysis to $10^{-12}$.
+For the first three draws of each metric/cohort, an independent calculation
+explicitly duplicates actual test rows and fitted-repetition indices and
+recomputes the score. All 48 arm-level checks agree with the efficient
+grouped computation. The saved bootstrap contrasts are sufficient to
+reproduce the reported percentiles and figures. These checks validate
+the reanalysis implementation, not its asymptotic coverage assumptions.

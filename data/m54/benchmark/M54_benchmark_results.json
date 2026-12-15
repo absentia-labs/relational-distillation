@@ -1,0 +1,89 @@
+{
+  "descriptive_task_mean_comparisons": {
+    "C_vs_D": {
+      "losses": 34,
+      "ties": 0,
+      "wins": 24
+    },
+    "C_vs_R": {
+      "losses": 18,
+      "ties": 0,
+      "wins": 40
+    },
+    "D_vs_F3": {
+      "losses": 14,
+      "ties": 0,
+      "wins": 44
+    },
+    "D_vs_selected_F": {
+      "losses": 13,
+      "ties": 0,
+      "wins": 45
+    },
+    "R_vs_F3": {
+      "losses": 32,
+      "ties": 0,
+      "wins": 26
+    },
+    "R_vs_selected_F": {
+      "losses": 32,
+      "ties": 0,
+      "wins": 26
+    }
+  },
+  "frozen_baseline_selection_reused": true,
+  "independent_confirmation": false,
+  "interpretation": "Retrospective paired controls on previously inspected benchmark populations. Task wins are descriptive; tasks and fitted repetitions are not independent test campaigns.",
+  "moleculeace_cliff_task_average_RMSE": {
+    "B": 0.7557254875631639,
+    "C": 0.7516980969334957,
+    "C0": 0.7647364080197679,
+    "D": 0.7501441428351431,
+    "F1": 0.7602184950573513,
+    "F3": 0.7549993609061706,
+    "R": 0.7569759016370095,
+    "S": 0.7556300919967961
+  },
+  "moleculeace_cliff_task_mean_comparisons": {
+    "C_vs_D": {
+      "losses": 17,
+      "mean_absolute_RMSE_gain": -0.0015539540983526908,
+      "ties": 0,
+      "wins": 13
+    },
+    "C_vs_R": {
+      "losses": 7,
+      "mean_absolute_RMSE_gain": 0.0052778047035136,
+      "ties": 0,
+      "wins": 23
+    },
+    "D_vs_F3": {
+      "losses": 5,
+      "mean_absolute_RMSE_gain": 0.004855218071027401,
+      "ties": 0,
+      "wins": 25
+    },
+    "R_vs_F3": {
+      "losses": 18,
+      "mean_absolute_RMSE_gain": -0.00197654073083889,
+      "ties": 0,
+      "wins": 12
+    }
+  },
+  "moleculeace_overall_task_average_RMSE": {
+    "B": 0.6486751287462994,
+    "C": 0.6461138667141559,
+    "C0": 0.6525515887520459,
+    "D": 0.6443426456319378,
+    "F1": 0.6495703461302786,
+    "F3": 0.6474122026832391,
+    "R": 0.6485910074123603,
+    "S": 0.6470905459364451
+  },
+  "new_readouts": 580,
+  "raw_metric_units_averaged_across_tasks": false,
+  "reference_readouts": 1740,
+  "statistical_significance_claimed": false,
+  "status": "ALL_M54_BENCHMARK_CONTROLS_SCORED",
+  "task_count": 58
+}

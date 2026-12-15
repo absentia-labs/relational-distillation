@@ -1,0 +1,1185 @@
+{
+  "analyses": {
+    "primary__organizer_scale_RAE": {
+      "bootstrap": {
+        "common_draws_across_arms_and_endpoints": true,
+        "paired_fitted_repetitions": 5,
+        "rae_denominator_recomputed_per_resample": true,
+        "repetition_seed": 54002,
+        "requested_draws": 10000,
+        "scaffold_clusters": 875,
+        "scaffold_seed": 54001,
+        "successful_draws": 10000
+      },
+      "comparisons": {
+        "C_vs_C0": {
+          "absolute_gain_positive_favors_first_arm": 0.004200008814986833,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.0036426531356636093,
+            0.012076213733925855
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.0002294994482382462,
+            "Caco-2 Permeability Papp A>B": -0.028310393287059688,
+            "HLM CLint": 0.01637112282855029,
+            "KSOL": 0.002973977787048754,
+            "LogD": 0.011964748517302181,
+            "MBPB": 0.005882154516156335,
+            "MGMB": 0.027690771409212455,
+            "MLM CLint": -0.003625807371402656,
+            "MPPB": 0.004624005486836369
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.012220115333431956,
+            0.005314760615685667,
+            0.005721610700870041,
+            0.002020447492297116,
+            -0.004276890067350177
+          ],
+          "relative_reduction_percent": 0.5721179145269353,
+          "scaffold_only_95pct_percentile": [
+            -0.0013715338153211017,
+            0.010222151229506395
+          ]
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": -0.006422468645825741,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.014883271376854964,
+            0.0008919890762652155
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.009277280060333414,
+            "Caco-2 Permeability Papp A>B": -0.04423827303182919,
+            "HLM CLint": -0.003921745779703967,
+            "KSOL": -0.0003394146239138696,
+            "LogD": 0.002279227593951516,
+            "MBPB": 0.0022509015747839813,
+            "MGMB": 0.018115909694091225,
+            "MLM CLint": -0.021363593261508673,
+            "MPPB": -0.0013079499179688536
+          },
+          "endpoint_losses": 6,
+          "endpoint_ties": 0,
+          "endpoint_wins": 3,
+          "paired_repetition_gains": [
+            0.0010350335235219295,
+            -0.0077350197124303405,
+            0.0006387514843502381,
+            -0.0065153828139491565,
+            -0.01953572571062114
+          ],
+          "relative_reduction_percent": -0.8877023725349362,
+          "scaffold_only_95pct_percentile": [
+            -0.009729491969948188,
+            -0.0029774854707809357
+          ]
+        },
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.005317177942795737,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.000767281460254815,
+            0.011849026330812588
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.01411449316577098,
+            "Caco-2 Permeability Papp A>B": 0.008206592745268937,
+            "HLM CLint": 0.004545784452455614,
+            "KSOL": 0.0014713673626318702,
+            "LogD": -0.008197311685198928,
+            "MBPB": -0.01250565744110178,
+            "MGMB": 0.012591465912478195,
+            "MLM CLint": 0.004420254931458212,
+            "MPPB": 0.023207612041399074
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.0011303048462705616,
+            0.010359413074114896,
+            0.011859108835987212,
+            0.0002912296443668848,
+            0.002945833313239431
+          ],
+          "relative_reduction_percent": 0.7231962034350732,
+          "scaffold_only_95pct_percentile": [
+            0.0016257370053813253,
+            0.008940707237528144
+          ]
+        },
+        "C_vs_R": {
+          "absolute_gain_positive_favors_first_arm": 0.017288489244892458,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.00897442364746324,
+            0.02490594653438845
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.01823709586000981,
+            "Caco-2 Permeability Papp A>B": 0.03977547479710029,
+            "HLM CLint": 0.01612648618718382,
+            "KSOL": 0.0063216571651871336,
+            "LogD": -0.006579539799820377,
+            "MBPB": -0.0008451862578695346,
+            "MGMB": 0.006667937776466815,
+            "MLM CLint": 0.04857646215961704,
+            "MPPB": 0.027316015316156593
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.021878165220063625,
+            0.023311818782862186,
+            0.013638563110723922,
+            0.022341036862635142,
+            0.0052728622481771166
+          ],
+          "relative_reduction_percent": 2.3137562809329077,
+          "scaffold_only_95pct_percentile": [
+            0.012936323728354928,
+            0.021912921095049318
+          ]
+        },
+        "C_vs_T": {
+          "absolute_gain_positive_favors_first_arm": -0.02472024424793884,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.04195411829847877,
+            -0.009111313628804399
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.06177346614791346,
+            "Caco-2 Permeability Papp A>B": -0.2081221809195662,
+            "HLM CLint": 0.07060886419026095,
+            "KSOL": -0.013381475422777478,
+            "LogD": 0.022764132357640365,
+            "MBPB": -0.0034827918627848065,
+            "MGMB": -0.10975326124246121,
+            "MLM CLint": 0.07272543032462804,
+            "MPPB": 0.007932550491524281
+          },
+          "endpoint_losses": 5,
+          "endpoint_ties": 0,
+          "endpoint_wins": 4,
+          "paired_repetition_gains": [
+            -0.016700137729493796,
+            -0.023605492447240084,
+            -0.02319864236205571,
+            -0.026899805570628637,
+            -0.03319714313027593
+          ],
+          "relative_reduction_percent": -3.5054446094372484,
+          "scaffold_only_95pct_percentile": [
+            -0.041250389062952274,
+            -0.010052102441069053
+          ]
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.011739646588621477,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.0033488078160028305,
+            0.02007801339837502
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.023391773226104397,
+            "Caco-2 Permeability Papp A>B": 0.05244486577709813,
+            "HLM CLint": 0.00846753023215958,
+            "KSOL": 0.0018107819865457397,
+            "LogD": -0.010476539279150442,
+            "MBPB": -0.014756559015885762,
+            "MGMB": -0.005524443781613031,
+            "MLM CLint": 0.025783848192966884,
+            "MPPB": 0.024515561959367927
+          },
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "endpoint_wins": 6,
+          "paired_repetition_gains": [
+            9.5271322748632e-05,
+            0.018094432786545236,
+            0.011220357351636975,
+            0.0068066124583160414,
+            0.02248155902386057
+          ],
+          "relative_reduction_percent": 1.5967244154512044,
+          "scaffold_only_95pct_percentile": [
+            0.0078822602600202,
+            0.015622467277822901
+          ]
+        }
+      },
+      "identical_prediction_vectors_across_repetition_labels": {
+        "B": false,
+        "C": false,
+        "C0": true,
+        "D": false,
+        "F3": false,
+        "R": false,
+        "T": true
+      },
+      "interpretation": "Paired descriptive sensitivity on the same observed campaign. Scaffold-only intervals condition on fitted models; crossed intervals resample five paired fitted repetitions and observed scaffolds. Neither supplies new-campaign coverage or independent confirmation. Identical frozen-model repetitions do not create independent encoder fits.",
+      "macro_scores": {
+        "B": 0.7420113402186571,
+        "C": 0.7299159327317268,
+        "C0": 0.7341159415467137,
+        "D": 0.7234934640859011,
+        "F3": 0.7352331106745226,
+        "R": 0.7472044219766193,
+        "T": 0.705195688483788
+      },
+      "metric": "organizer_scale_RAE",
+      "repetition_macro_scores": {
+        "B": [
+          0.7526054268303544,
+          0.7368086910666879,
+          0.7384972548301619,
+          0.7455943796908433,
+          0.7365509486752378
+        ],
+        "C": [
+          0.7218958262132819,
+          0.728801180931028,
+          0.7283943308458436,
+          0.7320954940544167,
+          0.7383928316140639
+        ],
+        "C0": [
+          0.7341159415467138,
+          0.7341159415467138,
+          0.7341159415467138,
+          0.7341159415467138,
+          0.7341159415467138
+        ],
+        "D": [
+          0.7229308597368037,
+          0.7210661612185977,
+          0.7290330823301939,
+          0.7255801112404675,
+          0.7188571059034428
+        ],
+        "F3": [
+          0.7230261310595523,
+          0.739160594005143,
+          0.740253439681831,
+          0.7323867236987834,
+          0.7413386649273034
+        ],
+        "R": [
+          0.7437739914333454,
+          0.7521129997138902,
+          0.7420328939565676,
+          0.7544365309170518,
+          0.743665693862241
+        ],
+        "T": [
+          0.705195688483788,
+          0.705195688483788,
+          0.705195688483788,
+          0.705195688483788,
+          0.705195688483788
+        ]
+      },
+      "status": "SCORED",
+      "test_rows": 2282
+    },
+    "primary__raw_nMAE": {
+      "bootstrap": {
+        "common_draws_across_arms_and_endpoints": true,
+        "paired_fitted_repetitions": 5,
+        "rae_denominator_recomputed_per_resample": false,
+        "repetition_seed": 54002,
+        "requested_draws": 10000,
+        "scaffold_clusters": 875,
+        "scaffold_seed": 54001,
+        "successful_draws": 10000
+      },
+      "comparisons": {
+        "C_vs_C0": {
+          "absolute_gain_positive_favors_first_arm": 0.015150909494626275,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.0029211805330226436,
+            0.027878268381722766
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.005761156948906887,
+            "Caco-2 Permeability Papp A>B": -0.02141353901391476,
+            "HLM CLint": 0.001478291888475658,
+            "KSOL": 0.008090298215991965,
+            "LogD": 0.010313796575371547,
+            "MBPB": 0.019475420799277963,
+            "MGMB": 0.09530024266909702,
+            "MLM CLint": 0.00246577346498289,
+            "MPPB": 0.014886743903446553
+          },
+          "endpoint_losses": 1,
+          "endpoint_ties": 0,
+          "endpoint_wins": 8,
+          "paired_repetition_gains": [
+            0.02819243535221965,
+            0.012765679934329267,
+            0.011349162843520074,
+            0.020027551686676432,
+            0.0034197176563855337
+          ],
+          "relative_reduction_percent": 1.343121635200207,
+          "scaffold_only_95pct_percentile": [
+            0.005438063711762931,
+            0.025157502689232426
+          ]
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": 0.0009436091159278348,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.008457856478684744,
+            0.010540303360283089
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.031373153122856934,
+            "Caco-2 Permeability Papp A>B": -0.03528996197133427,
+            "HLM CLint": -0.006646270058335213,
+            "KSOL": 0.00034593353388052696,
+            "LogD": 0.0019647291139463174,
+            "MBPB": 0.012734968995945329,
+            "MGMB": 0.07648489191134047,
+            "MLM CLint": -0.011277577817776519,
+            "MPPB": 0.0015489214585381328
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            0.0093392734614957,
+            -0.0005710577072826381,
+            -0.00553625949451974,
+            0.008650657097152743,
+            -0.007164567777208376
+          ],
+          "relative_reduction_percent": 0.08471753671625488,
+          "scaffold_only_95pct_percentile": [
+            -0.004939229545085372,
+            0.006708701013744722
+          ]
+        },
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.014169152717343536,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.0064764741247708675,
+            0.02249236263910808
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.053147585880127225,
+            "Caco-2 Permeability Papp A>B": 0.0066367134067505384,
+            "HLM CLint": 0.0010866925218902534,
+            "KSOL": 0.001699454172276371,
+            "LogD": -0.007066208292117149,
+            "MBPB": -0.007798934392009393,
+            "MGMB": 0.04619096813532857,
+            "MLM CLint": 0.0045793221681901695,
+            "MPPB": 0.029046780855653553
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.015571147068911488,
+            0.009914252277624621,
+            0.012527421331627733,
+            0.015727342856248803,
+            0.017105600052304097
+          ],
+          "relative_reduction_percent": 1.2571834734479579,
+          "scaffold_only_95pct_percentile": [
+            0.0079925311057793,
+            0.020312990295581007
+          ]
+        },
+        "C_vs_R": {
+          "absolute_gain_positive_favors_first_arm": 0.019516115125571387,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.006933627241001749,
+            0.0324451008528045
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.06679846361951328,
+            "Caco-2 Permeability Papp A>B": 0.03584328997321147,
+            "HLM CLint": 0.0007398807798175034,
+            "KSOL": 0.007936988208436756,
+            "LogD": -0.00567166413542044,
+            "MBPB": 0.0002979021086413014,
+            "MGMB": 0.012994584725083769,
+            "MLM CLint": 0.02942558755091491,
+            "MPPB": 0.027280003299942734
+          },
+          "endpoint_losses": 1,
+          "endpoint_ties": 0,
+          "endpoint_wins": 8,
+          "paired_repetition_gains": [
+            0.024427887149383327,
+            0.01936362445315006,
+            0.00039243029368069005,
+            0.038311128959616796,
+            0.015085504772025391
+          ],
+          "relative_reduction_percent": 1.7234260401408608,
+          "scaffold_only_95pct_percentile": [
+            0.013682958048730686,
+            0.025480719203955914
+          ]
+        },
+        "C_vs_T": {
+          "absolute_gain_positive_favors_first_arm": -0.05844172497375033,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.08759814256091603,
+            -0.03055590961673076
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.2041246384342239,
+            "Caco-2 Permeability Papp A>B": -0.14810852621926912,
+            "HLM CLint": 0.057234344197753764,
+            "KSOL": -0.00866615104872479,
+            "LogD": 0.01962303094060134,
+            "MBPB": 9.956986957267988e-05,
+            "MGMB": -0.2986212116196715,
+            "MLM CLint": 0.038608853509568275,
+            "MPPB": 0.017979204040640552
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            -0.045400199116156836,
+            -0.06082695453404722,
+            -0.06224347162485641,
+            -0.05356508278170005,
+            -0.07017291681199095
+          ],
+          "relative_reduction_percent": -5.542418817275541,
+          "scaffold_only_95pct_percentile": [
+            -0.08618325246423848,
+            -0.03139158035945927
+          ]
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.013225543601415701,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.003735502898368573,
+            0.022908593769819536
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.08452073900298415,
+            "Caco-2 Permeability Papp A>B": 0.04192667537808481,
+            "HLM CLint": 0.007732962580225466,
+            "KSOL": 0.0013535206383958442,
+            "LogD": -0.009030937406063467,
+            "MBPB": -0.020533903387954723,
+            "MGMB": -0.0302939237760119,
+            "MLM CLint": 0.015856899985966687,
+            "MPPB": 0.02749785939711542
+          },
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "endpoint_wins": 6,
+          "paired_repetition_gains": [
+            0.006231873607415789,
+            0.010485309984907258,
+            0.018063680826147472,
+            0.0070766857590960595,
+            0.024270167829512475
+          ],
+          "relative_reduction_percent": 1.173460063191588,
+          "scaffold_only_95pct_percentile": [
+            0.00751080447220358,
+            0.018860568487666048
+          ]
+        }
+      },
+      "identical_prediction_vectors_across_repetition_labels": {
+        "B": false,
+        "C": false,
+        "C0": true,
+        "D": false,
+        "F3": false,
+        "R": false,
+        "T": true
+      },
+      "interpretation": "Paired descriptive sensitivity on the same observed campaign. Scaffold-only intervals condition on fitted models; crossed intervals resample five paired fitted repetitions and observed scaffolds. Neither supplies new-campaign coverage or independent confirmation. Identical frozen-model repetitions do not create independent encoder fits.",
+      "macro_scores": {
+        "B": 1.1321079572327302,
+        "C": 1.1128861273272743,
+        "C0": 1.1280370368219006,
+        "D": 1.1138297364432022,
+        "F3": 1.1270552800446179,
+        "R": 1.1324022424528457,
+        "T": 1.054444402353524
+      },
+      "metric": "raw_nMAE",
+      "repetition_macro_scores": {
+        "B": [
+          1.1519753594721422,
+          1.1255043274145198,
+          1.1179085601060212,
+          1.1414604272300208,
+          1.123691111940947
+        ],
+        "C": [
+          1.099844601469681,
+          1.1152713568875714,
+          1.1166878739783808,
+          1.1080094851352242,
+          1.124617319165515
+        ],
+        "C0": [
+          1.1280370368219006,
+          1.1280370368219006,
+          1.1280370368219006,
+          1.1280370368219006,
+          1.1280370368219006
+        ],
+        "D": [
+          1.1091838749311769,
+          1.114700299180289,
+          1.111151614483861,
+          1.1166601422323772,
+          1.117452751388307
+        ],
+        "F3": [
+          1.1154157485385925,
+          1.125185609165196,
+          1.1292152953100085,
+          1.123736827991473,
+          1.141722919217819
+        ],
+        "R": [
+          1.1242724886190643,
+          1.1346349813407215,
+          1.1170803042720614,
+          1.146320614094841,
+          1.1397028239375406
+        ],
+        "T": [
+          1.054444402353524,
+          1.054444402353524,
+          1.054444402353524,
+          1.054444402353524,
+          1.054444402353524
+        ]
+      },
+      "status": "SCORED",
+      "test_rows": 2282
+    },
+    "strict_scaffold_diagnostic__organizer_scale_RAE": {
+      "bootstrap": {
+        "common_draws_across_arms_and_endpoints": true,
+        "paired_fitted_repetitions": 5,
+        "rae_denominator_recomputed_per_resample": true,
+        "repetition_seed": 54002,
+        "requested_draws": 10000,
+        "scaffold_clusters": 759,
+        "scaffold_seed": 54001,
+        "successful_draws": 10000
+      },
+      "comparisons": {
+        "C_vs_C0": {
+          "absolute_gain_positive_favors_first_arm": 0.00783944555221594,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.0026827435204972855,
+            0.01758572910826964
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.0016229760005628258,
+            "Caco-2 Permeability Papp A>B": -0.03831777030022234,
+            "HLM CLint": 0.022751831410130773,
+            "KSOL": 0.0056960780504903274,
+            "LogD": 0.016894255350870434,
+            "MBPB": 0.01834126642754812,
+            "MGMB": 0.048584850184052966,
+            "MLM CLint": -0.003236024920198499,
+            "MPPB": -0.0017824522332945403
+          },
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "endpoint_wins": 6,
+          "paired_repetition_gains": [
+            0.018634703308505488,
+            0.008370400072304817,
+            0.012191984391946983,
+            0.002889167469280005,
+            -0.002889027480959477
+          ],
+          "relative_reduction_percent": 0.9466767426147759,
+          "scaffold_only_95pct_percentile": [
+            0.0009270339216999603,
+            0.015309098103309507
+          ]
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": -0.005652050831890021,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.017062141525477848,
+            0.00453229139952057
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.0129246407671763,
+            "Caco-2 Permeability Papp A>B": -0.05613844910839152,
+            "HLM CLint": -0.001582694860185274,
+            "KSOL": 0.002209787441139044,
+            "LogD": 0.007022746322164863,
+            "MBPB": 0.007330078987028732,
+            "MGMB": 0.03176561708526353,
+            "MLM CLint": -0.026332737966225837,
+            "MPPB": -0.0022181646206271164
+          },
+          "endpoint_losses": 5,
+          "endpoint_ties": 0,
+          "endpoint_wins": 4,
+          "paired_repetition_gains": [
+            0.004135559153895839,
+            -0.006182331996231218,
+            0.005643683311505369,
+            -0.008995498451631636,
+            -0.022861666176988284
+          ],
+          "relative_reduction_percent": -0.6938350736231829,
+          "scaffold_only_95pct_percentile": [
+            -0.010130922875325524,
+            -0.0007545818633723356
+          ]
+        },
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.00919027898342295,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.0006816916597868123,
+            0.017993361775866825
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.02072127445690881,
+            "Caco-2 Permeability Papp A>B": 0.010982668107253879,
+            "HLM CLint": 0.0027879421180138086,
+            "KSOL": 0.0016598614486331709,
+            "LogD": -0.00817852943366626,
+            "MBPB": -0.013784447947051293,
+            "MGMB": 0.021954106123794094,
+            "MLM CLint": 0.010127134656237846,
+            "MPPB": 0.036442501320684294
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.002578559087669204,
+            0.01335336900751004,
+            0.020846991690418162,
+            0.004175334768666124,
+            0.004997140362852222
+          ],
+          "relative_reduction_percent": 1.107993449910596,
+          "scaffold_only_95pct_percentile": [
+            0.00456687749016407,
+            0.0137118977443858
+          ]
+        },
+        "C_vs_R": {
+          "absolute_gain_positive_favors_first_arm": 0.024066329267886988,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.014655915010261311,
+            0.032991543295868536
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.022647650236122897,
+            "Caco-2 Permeability Papp A>B": 0.050843915336366896,
+            "HLM CLint": 0.02378855436038905,
+            "KSOL": 0.008130226758865744,
+            "LogD": -0.006689372368454594,
+            "MBPB": -0.0046499245041139005,
+            "MGMB": 0.012863561124990874,
+            "MLM CLint": 0.07188881766496191,
+            "MPPB": 0.03777353480185401
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.030513108382279483,
+            0.02967151187973971,
+            0.019360161144563206,
+            0.028962085163391233,
+            0.011824779769461304
+          ],
+          "relative_reduction_percent": 2.8503513536963125,
+          "scaffold_only_95pct_percentile": [
+            0.018638541686518746,
+            0.02992090487681595
+          ]
+        },
+        "C_vs_T": {
+          "absolute_gain_positive_favors_first_arm": -0.02467480222173335,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.047272626103473464,
+            -0.003632918406857215
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.073817102895957,
+            "Caco-2 Permeability Papp A>B": -0.25796412753150844,
+            "HLM CLint": 0.08696055365228224,
+            "KSOL": -0.017213237423971628,
+            "LogD": 0.0258641818256782,
+            "MBPB": 0.015849929305070832,
+            "MGMB": -0.13020395950410052,
+            "MLM CLint": 0.11008383426491183,
+            "MPPB": 0.018366708311994606
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            -0.013879544465443396,
+            -0.024143847701644065,
+            -0.0203222633820019,
+            -0.02962508030466888,
+            -0.035403275254908356
+          ],
+          "relative_reduction_percent": -3.1014572027218548,
+          "scaffold_only_95pct_percentile": [
+            -0.04628777472353377,
+            -0.004888550877384505
+          ]
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.014842329815312971,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.004140007705090876,
+            0.025036352257811725
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.03364591522408511,
+            "Caco-2 Permeability Papp A>B": 0.0671211172156454,
+            "HLM CLint": 0.004370636978199083,
+            "KSOL": -0.000549925992505873,
+            "LogD": -0.015201275755831124,
+            "MBPB": -0.021114526934080023,
+            "MGMB": -0.009811510961469438,
+            "MLM CLint": 0.03645987262246368,
+            "MPPB": 0.038660665941311415
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            -0.001557000066226635,
+            0.01953570100374126,
+            0.015203308378912792,
+            0.01317083322029776,
+            0.027858806539840505
+          ],
+          "relative_reduction_percent": 1.7894129488824773,
+          "scaffold_only_95pct_percentile": [
+            0.00962869441373782,
+            0.020023929339258666
+          ]
+        }
+      },
+      "identical_prediction_vectors_across_repetition_labels": {
+        "B": false,
+        "C": false,
+        "C0": true,
+        "D": false,
+        "F3": false,
+        "R": false,
+        "T": true
+      },
+      "interpretation": "Paired descriptive sensitivity on the same observed campaign. Scaffold-only intervals condition on fitted models; crossed intervals resample five paired fitted repetitions and observed scaffolds. Neither supplies new-campaign coverage or independent confirmation. Identical frozen-model repetitions do not create independent encoder fits.",
+      "macro_scores": {
+        "B": 0.8360765191690658,
+        "C": 0.8202621861159434,
+        "C0": 0.8281016316681593,
+        "D": 0.8146101352840533,
+        "F3": 0.8294524650993663,
+        "R": 0.8443285153838304,
+        "T": 0.79558738389421
+      },
+      "metric": "organizer_scale_RAE",
+      "repetition_macro_scores": {
+        "B": [
+          0.8480637719003422,
+          0.8297934140826718,
+          0.8306065359966369,
+          0.8459688565459682,
+          0.8259500173197102
+        ],
+        "C": [
+          0.8094669283596535,
+          0.8197312315958543,
+          0.8159096472762121,
+          0.825212464198879,
+          0.8309906591491184
+        ],
+        "C0": [
+          0.828101631668159,
+          0.828101631668159,
+          0.828101631668159,
+          0.828101631668159,
+          0.828101631668159
+        ],
+        "D": [
+          0.8136024875135492,
+          0.8135488995996228,
+          0.8215533305877174,
+          0.8162169657472473,
+          0.8081289929721301
+        ],
+        "F3": [
+          0.8120454874473227,
+          0.8330846006033643,
+          0.8367566389666301,
+          0.8293877989675451,
+          0.8359877995119707
+        ],
+        "R": [
+          0.839980036741933,
+          0.8494027434755939,
+          0.8352698084207753,
+          0.8541745493622702,
+          0.8428154389185798
+        ],
+        "T": [
+          0.7955873838942101,
+          0.7955873838942101,
+          0.7955873838942101,
+          0.7955873838942101,
+          0.7955873838942101
+        ]
+      },
+      "status": "SCORED",
+      "test_rows": 1649
+    },
+    "strict_scaffold_diagnostic__raw_nMAE": {
+      "bootstrap": {
+        "common_draws_across_arms_and_endpoints": true,
+        "paired_fitted_repetitions": 5,
+        "rae_denominator_recomputed_per_resample": false,
+        "repetition_seed": 54002,
+        "requested_draws": 10000,
+        "scaffold_clusters": 759,
+        "scaffold_seed": 54001,
+        "successful_draws": 10000
+      },
+      "comparisons": {
+        "C_vs_C0": {
+          "absolute_gain_positive_favors_first_arm": 0.022894530112555378,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.008152615315216067,
+            0.03760787137877494
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.012106989896934196,
+            "Caco-2 Permeability Papp A>B": -0.028885766988989946,
+            "HLM CLint": 0.0035852441040018614,
+            "KSOL": 0.013007725222459654,
+            "LogD": 0.014361906927200806,
+            "MBPB": 0.0325280818600016,
+            "MGMB": 0.1410827461443743,
+            "MLM CLint": 0.003844697196407465,
+            "MPPB": 0.014419146650610282
+          },
+          "endpoint_losses": 1,
+          "endpoint_ties": 0,
+          "endpoint_wins": 8,
+          "paired_repetition_gains": [
+            0.038812783983757315,
+            0.02025252596555734,
+            0.021039383216874083,
+            0.025542910243522923,
+            0.008825047153066238
+          ],
+          "relative_reduction_percent": 1.7252426084381745,
+          "scaffold_only_95pct_percentile": [
+            0.011679732998798726,
+            0.03426786823554726
+          ]
+        },
+        "C_vs_D": {
+          "absolute_gain_positive_favors_first_arm": 0.0041307286507554775,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.0065761603238322025,
+            0.015120192141278672
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.04309015682197117,
+            "Caco-2 Permeability Papp A>B": -0.044332255887028736,
+            "HLM CLint": -0.002696577270806111,
+            "KSOL": 0.0015272646748317742,
+            "LogD": 0.005970078405798285,
+            "MBPB": 0.02054653776544486,
+            "MGMB": 0.10942875214289169,
+            "MLM CLint": -0.013391415498395842,
+            "MPPB": 0.0032143303460341775
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            0.013125592299623049,
+            0.0039952794800474705,
+            -0.0005291409025637233,
+            0.009790339769074001,
+            -0.005728427392403614
+          ],
+          "relative_reduction_percent": 0.3157400812489727,
+          "scaffold_only_95pct_percentile": [
+            -0.002863117882303456,
+            0.010959172535142279
+          ]
+        },
+        "C_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.02134628330372057,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.01204297797880723,
+            0.03121257268150964
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.06923015432732438,
+            "Caco-2 Permeability Papp A>B": 0.010017684184543695,
+            "HLM CLint": 0.0021147730826196476,
+            "KSOL": 0.0036046438981388153,
+            "LogD": -0.006952616501184528,
+            "MBPB": -0.005390096396153421,
+            "MGMB": 0.0653929084608718,
+            "MLM CLint": 0.007194963920577035,
+            "MPPB": 0.04690413475675046
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.022098925084272438,
+            0.013997946806897933,
+            0.022027135100412782,
+            0.023515503381941544,
+            0.02509190614507968
+          ],
+          "relative_reduction_percent": 1.6104516713227557,
+          "scaffold_only_95pct_percentile": [
+            0.01435737278638174,
+            0.028053819489314628
+          ]
+        },
+        "C_vs_R": {
+          "absolute_gain_positive_favors_first_arm": 0.02754854820235142,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.012130119059849448,
+            0.04285360762440196
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.08271448817848341,
+            "Caco-2 Permeability Papp A>B": 0.04610406499409614,
+            "HLM CLint": 0.009080775997812951,
+            "KSOL": 0.011867323170912502,
+            "LogD": -0.005686675225504012,
+            "MBPB": -0.0005072835935032493,
+            "MGMB": 0.023857508169307318,
+            "MLM CLint": 0.041502087368142496,
+            "MPPB": 0.039004644761415186
+          },
+          "endpoint_losses": 2,
+          "endpoint_ties": 0,
+          "endpoint_wins": 7,
+          "paired_repetition_gains": [
+            0.03503872878361948,
+            0.02579891651257736,
+            0.0034389536104627704,
+            0.04905214693116272,
+            0.024413995173934746
+          ],
+          "relative_reduction_percent": 2.0686961859599804,
+          "scaffold_only_95pct_percentile": [
+            0.020945643666027653,
+            0.03421216121535294
+          ]
+        },
+        "C_vs_T": {
+          "absolute_gain_positive_favors_first_arm": -0.061816297290058664,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            -0.09700184925992039,
+            -0.027337025327277085
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": -0.2638362715915498,
+            "Caco-2 Permeability Papp A>B": -0.1750759025073644,
+            "HLM CLint": 0.07348006473352355,
+            "KSOL": -0.007611904893059051,
+            "LogD": 0.021987294758715258,
+            "MBPB": 0.023725420748992244,
+            "MGMB": -0.3222660568255205,
+            "MLM CLint": 0.055182271467337354,
+            "MPPB": 0.038068408498399986
+          },
+          "endpoint_losses": 4,
+          "endpoint_ties": 0,
+          "endpoint_wins": 5,
+          "paired_repetition_gains": [
+            -0.04589804341885664,
+            -0.06445830143705661,
+            -0.06367144418573988,
+            -0.05916791715909104,
+            -0.07588578024954772
+          ],
+          "relative_reduction_percent": -4.975868864623992,
+          "scaffold_only_95pct_percentile": [
+            -0.09553730665789739,
+            -0.028502564527744443
+          ]
+        },
+        "D_vs_F3": {
+          "absolute_gain_positive_favors_first_arm": 0.017215554652965093,
+          "crossed_repetition_scaffold_95pct_percentile": [
+            0.005523603837379254,
+            0.028699782074132037
+          ],
+          "endpoint_gains": {
+            "Caco-2 Permeability Efflux": 0.11232031114929555,
+            "Caco-2 Permeability Papp A>B": 0.054349940071572435,
+            "HLM CLint": 0.004811350353425758,
+            "KSOL": 0.002077379223307041,
+            "LogD": -0.012922694906982812,
+            "MBPB": -0.025936634161598283,
+            "MGMB": -0.04403584368201989,
+            "MLM CLint": 0.02058637941897288,
+            "MPPB": 0.04368980441071628
+          },
+          "endpoint_losses": 3,
+          "endpoint_ties": 0,
+          "endpoint_wins": 6,
+          "paired_repetition_gains": [
+            0.00897333278464939,
+            0.010002667326850463,
+            0.022556276002976508,
+            0.013725163612867543,
+            0.030820333537483296
+          ],
+          "relative_reduction_percent": 1.2988124615952958,
+          "scaffold_only_95pct_percentile": [
+            0.010288505732178783,
+            0.023985091457799187
+          ]
+        }
+      },
+      "identical_prediction_vectors_across_repetition_labels": {
+        "B": false,
+        "C": false,
+        "C0": true,
+        "D": false,
+        "F3": false,
+        "R": false,
+        "T": true
+      },
+      "interpretation": "Paired descriptive sensitivity on the same observed campaign. Scaffold-only intervals condition on fitted models; crossed intervals resample five paired fitted repetitions and observed scaffolds. Neither supplies new-campaign coverage or independent confirmation. Identical frozen-model repetitions do not create independent encoder fits.",
+      "macro_scores": {
+        "B": 1.3295571351618851,
+        "C": 1.3041379695821578,
+        "C0": 1.3270324996947132,
+        "D": 1.3082686982329133,
+        "F3": 1.3254842528858783,
+        "R": 1.3316865177845092,
+        "T": 1.242321672292099
+      },
+      "metric": "raw_nMAE",
+      "repetition_macro_scores": {
+        "B": [
+          1.3528621943243235,
+          1.321924291832615,
+          1.3112222451352693,
+          1.3463124660448036,
+          1.3154644784724132
+        ],
+        "C": [
+          1.288219715710956,
+          1.3067799737291559,
+          1.3059931164778391,
+          1.3014895894511902,
+          1.318207452541647
+        ],
+        "C0": [
+          1.3270324996947134,
+          1.3270324996947134,
+          1.3270324996947134,
+          1.3270324996947134,
+          1.3270324996947134
+        ],
+        "D": [
+          1.3013453080105788,
+          1.3107752532092034,
+          1.3054639755752755,
+          1.3112799292202644,
+          1.3124790251492435
+        ],
+        "F3": [
+          1.3103186407952283,
+          1.320777920536054,
+          1.328020251578252,
+          1.3250050928331316,
+          1.3432993586867268
+        ],
+        "R": [
+          1.3232584444945752,
+          1.3325788902417333,
+          1.309432070088302,
+          1.350541736382353,
+          1.3426214477155818
+        ],
+        "T": [
+          1.2423216722920993,
+          1.2423216722920993,
+          1.2423216722920993,
+          1.2423216722920993,
+          1.2423216722920993
+        ]
+      },
+      "status": "SCORED",
+      "test_rows": 1649
+    }
+  },
+  "arms": [
+    "F3",
+    "C",
+    "D",
+    "B",
+    "R",
+    "C0",
+    "T"
+  ],
+  "bootstrap_draws_sha256": "35c0fb23b21fe0909f5223b166f71937b425d2a72c675971c48fdb04366d57f2",
+  "endpoints": [
+    "LogD",
+    "KSOL",
+    "HLM CLint",
+    "MLM CLint",
+    "Caco-2 Permeability Papp A>B",
+    "Caco-2 Permeability Efflux",
+    "MPPB",
+    "MBPB",
+    "MGMB"
+  ],
+  "frozen_readout_policy": "C0 and T each have one fit per endpoint, reused identically across paired repetition slots. These are not five independently fitted encoders or predictors.",
+  "historical_scope": "M54 choices are frozen before its scoring, but M52/M53 results and test populations have already been inspected. This is a retrospective controlled extension, not a blind challenge submission or independent confirmation.",
+  "metric_definitions": {
+    "organizer_scale_RAE": "LogD unchanged; other targets and predictions log10(1+max(value,0)). Normalize by transformed observed-test mean absolute deviation about its mean; recomputed in every scaffold resample.",
+    "raw_nMAE": "Raw-release-scale MAE divided by frozen training-context mean absolute deviation about its median; equal endpoint/repetition mean."
+  },
+  "new_prediction_vectors": 135,
+  "new_unique_tabpfn_fits": 63,
+  "primary_metric": "raw_nMAE",
+  "reference_prediction_vectors": 180,
+  "secondary_metric": "organizer_scale_RAE",
+  "split_seeds": [
+    42,
+    117,
+    709,
+    1701,
+    9001
+  ],
+  "status": "ALL_M54_TRANSFER_CONTROLS_SCORED",
+  "test_lock_sha256": "e6c25b1bcce4ca6462beefaa31c6d7fc4279ba3c32dbcd54f353a110c266f06b"
+}

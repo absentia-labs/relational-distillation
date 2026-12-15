@@ -1,0 +1,71 @@
+{
+  "analysis": "Task-level and seed-level uncertainty for the benchmark win counts",
+  "written_before_any_computation": true,
+  "written_at": "2026-12-05",
+  "why": [
+    "The paper reports benchmark conclusions as task-win counts out of 58 and states",
+    "that no benchmark contrast is a significance test. That is honest but leaves the",
+    "obvious reviewer question unanswered: how much of a 45/58 against 26/58 gap",
+    "survives resampling the tasks and the five paired repetitions? This analysis",
+    "answers it descriptively, from records already delivered with the paper."
+  ],
+  "discipline": {
+    "test_rows_indexed": false,
+    "new_fits": 0,
+    "gpu_hours": 0,
+    "inputs": [
+      "data/official_scores.csv (1740 rows: 58 tasks x 5 paired repetitions x 6 M52 arms)",
+      "data/m54/benchmark/official_scores.csv (580 rows: the same tasks and repetitions x D, R)",
+      "data/m54/benchmark/method_comparison.csv (per-task arm means, used only as a cross-check)"
+    ],
+    "retrospective": [
+      "These test scores were locked and inspected before this analysis existed, so the",
+      "intervals below are a descriptive summary of variation within this task",
+      "collection, not a confirmatory test and not a prospective error rate. Nothing in",
+      "the paper is selected, tuned or chosen using any number this analysis produces."
+    ],
+    "task_sampling_is_not_a_population_draw": [
+      "The 58 tasks are two fixed suites with chemical overlap, not independent draws",
+      "from a population of assays. A task-resampled interval therefore describes how",
+      "much the reported count depends on which of these tasks are in it; it does not",
+      "quantify a new campaign on new targets."
+    ]
+  },
+  "statistic": {
+    "per_seed_delta": "d(t,s) = sign(t) * (score_X(t,s) - score_Y(t,s)); sign(t) = +1 when the task metric is maximized, -1 when minimized, so d > 0 always means X is better",
+    "per_task_delta": "D(t) = mean over the 5 paired repetitions of d(t,s)",
+    "per_task_win": "w(t) = 1 if D(t) > 0",
+    "primary": "win fraction = mean over tasks of w(t); the observed value is the win count the paper quotes, divided by 58",
+    "pairing": "scores are paired on (split_seed, encoder_seed); both records carry the same five pairs"
+  },
+  "resampling": {
+    "B": 10000,
+    "seed": 2601,
+    "two_level": "draw 58 tasks with replacement, then within each drawn task draw its 5 repetitions with replacement, and recompute D(t) and w(t) from the drawn repetitions",
+    "task_only": "draw 58 tasks with replacement and keep all 5 repetitions, for comparison",
+    "interval": "percentile, 2.5 and 97.5"
+  },
+  "contrasts": [
+    "C_vs_R", "C_vs_D", "D_vs_C", "C_vs_F3", "D_vs_F3", "R_vs_F3",
+    "C_vs_selected_F", "D_vs_selected_F", "R_vs_selected_F"
+  ],
+  "cross_checks_that_must_pass": [
+    "every per-task arm mean reproduces method_comparison.csv to 1e-9",
+    "every per-task gain reproduces the *_gain_metric_units columns to 1e-9",
+    "the selected ordinary arm per task is read from method_comparison.csv, not chosen here"
+  ],
+  "predictions": {
+    "R1": "C_vs_R: the two-level 95% interval on the win fraction excludes 0.5, with a lower bound above 0.55. 45/58 = 0.776 is about four binomial standard deviations from 0.5, so seed noise alone should not reach it.",
+    "R2": "C_vs_D: the interval includes 0.5, with a point estimate below it. This is what 'not better, not equivalent' should look like, and the paper's Q2 claim is the one-sided 'never beats', which the point estimate already carries.",
+    "R3": "D_vs_F3: lower bound above 0.5.",
+    "R4": "For every contrast the two-level interval is wider than the task-only interval, because the five repetitions are a finite sample of encoder and split noise."
+  },
+  "falsification": [
+    "If R1 fails and the C_vs_R interval includes 0.5, then at this resolution the",
+    "benchmark side of Q1 is corroborative only, and the paper must say so in the",
+    "results and in the limitations: the confirmatory evidence for Q1 is then the",
+    "transfer crossed intervals, which exclude zero on both scales. Either outcome",
+    "gets reported in the paper verbatim from the record this analysis writes."
+  ],
+  "output": "data/TASK_VARIATION.json"
+}

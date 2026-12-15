@@ -1,0 +1,17 @@
+\section{Development History and Its Constraints}
+\label{sec:history}
+The development sequence constrains how much these numbers can be
+generalized. A three-property comparison on ESOL, FreeSolv and
+Lipophilicity selected the higher learning rate and the structure-guided
+recipe, reducing context-variance-normalized MSE by 5.84\% over tuned
+ordinary adaptation on three encoder seeds (M48). A subsequent single-task
+neural-head evaluation on the 58-task suite won only 25 of 58 tasks against
+validation-selected ordinary fine-tuning (M51). Restoring shared adaptation
+with fixed TabPFN readouts produced the configuration reported here (M52),
+whose outcomes were inspected before the present controls were designed.
+M51 and M52 change task sharing and readout together and so cannot isolate
+either factor. Earlier unsuccessful architecture, alignment and spectral
+interventions appear in \cref{app:history}. The development gain was
+measured on the condition later shown to be no better than identity, which
+is itself an argument for running correspondence controls before fixing a
+recipe.

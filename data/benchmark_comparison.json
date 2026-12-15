@@ -1,0 +1,34 @@
+{
+  "P_reference_note": "Retained M51 single-task native-head reference; different encoder seeds and additional-task supervision versus M52. Main matched guidance comparison is C versus shared F with identical TabPFN.",
+  "descriptive_C_task_mean_comparison": {
+    "B": {
+      "losses": 17,
+      "ties": 0,
+      "wins": 41
+    },
+    "C0": {
+      "losses": 14,
+      "ties": 0,
+      "wins": 44
+    },
+    "P_M51": {
+      "losses": 17,
+      "ties": 0,
+      "wins": 41
+    },
+    "S": {
+      "losses": 19,
+      "ties": 0,
+      "wins": 39
+    },
+    "selected_F": {
+      "losses": 16,
+      "ties": 0,
+      "wins": 42
+    }
+  },
+  "raw_metric_units_averaged_across_tasks": false,
+  "statistical_significance_claimed": false,
+  "status": "ALL_58_TASKS_SCORED_WITH_SHARED_ENCODER_TABPFN",
+  "untouched_independent_confirmation": false
+}

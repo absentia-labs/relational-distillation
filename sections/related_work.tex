@@ -1,0 +1,37 @@
+\section{Related Work}
+\label{sec:related}
+\paragraph{Relational distillation and regularization.}
+Our objective belongs to established relation-transfer methods:
+probabilistic transfer \citep{passalis2018pkt}, distance and angle matching
+\citep{park2019rkd}, instance-correlation and relationship-graph matching
+\citep{peng2019cckd,liu2019irg}, and similarity-preserving distillation
+\citep{tung2019similarity}, which normalizes a Gram's rows where we
+normalize feature rows before forming one. Distillation also has known
+connections to spectral regularization and bias--variance tradeoffs
+\citep{mobahi2020selfdistillation,menon2021distillation,das2023noise}.
+Unlike randomly initialized teachers \citep{sarnthein2023random}, our
+random control permutes a trained teacher's fixed vectors; the local risk
+result specializes classical regularization and is not a general theory of
+distillation.
+
+\paragraph{Molecular teacher transfer.}
+MMFRL transfers relational information from auxiliary modalities into
+molecular encoders \citep{zhou2025mmfrl}, and GLACIER already distills
+fixed MiniMol and MolFormer embeddings through projected contrastive
+objectives \citep{nguyen2026glacier}: neither molecular relational
+learning nor using MiniMol as a teacher is new. Our intervention reassigns
+whole-molecule teacher identities with the teacher bank and the downstream
+prediction procedure held fixed. ``Structure'' here means a 2D Morgan
+fingerprint, never conformer coordinates.
+
+\paragraph{Correspondence and downstream prediction.}
+Kernel alignment \citep{cortes2012alignment,kornblith2019cka}, graph
+matching \citep{vogelstein2015faq} and Gromov--Wasserstein learning
+\citep{xu2019gromov} compare or optimize pairwise geometry; our assignment
+instead maximizes individual state--donor similarities, and the two
+criteria need not agree. Molecular in-context prediction with TabPFN
+\citep{hollmann2025tabpfn,tabpfn35_2026} is
+established \citep{benhicham2026tfm,banaszewski2026monroe,lee2026molpair},
+and we assess encoder adaptation within it. \Cref{app:related} gives the broader literature, objective-level
+comparisons and the distinction between prior methods and executed
+baselines.

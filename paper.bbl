@@ -1,0 +1,535 @@
+\begin{thebibliography}{65}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ainsley et~al.(2026)]{expansionrx2026}
+Ainsley, J. et~al.
+\newblock {OpenADMET-ExpansionRx} blind challenge data.
+\newblock Zenodo dataset, version 1, 2026.
+\newblock URL \url{https://zenodo.org/records/21504733}.
+\newblock \doi{10.5281/zenodo.21504733}.
+
+\bibitem[Ash et~al.(2025)Ash, Wognum, Rodr{\'i}guez-P{\'e}rez, Aldeghi, Cheng,
+  Clevert, Engkvist, Fang, Price, Hughes-Oliver, and
+  Walters]{ash2025comparison}
+Ash, J.~R., Wognum, C., Rodr{\'i}guez-P{\'e}rez, R., Aldeghi, M., Cheng, A.~C.,
+  Clevert, D.-A., Engkvist, O., Fang, C., Price, D.~J., Hughes-Oliver, J.~M.,
+  and Walters, W.~P.
+\newblock Practically significant method comparison protocols for machine
+  learning in small molecule drug discovery.
+\newblock \emph{Journal of Chemical Information and Modeling}, 65\penalty0
+  (18):\penalty0 9398--9411, 2025.
+\newblock \doi{10.1021/acs.jcim.5c01609}.
+
+\bibitem[Banaszewski \& Fitzgibbon(2026)Banaszewski and
+  Fitzgibbon]{banaszewski2026monroe}
+Banaszewski, B. and Fitzgibbon, A.~W.
+\newblock Monroe: A molecular foundation model for in-context probabilistic
+  inference.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.18982}.
+
+\bibitem[Bardes et~al.(2022)Bardes, Ponce, and LeCun]{bardes2022vicreg}
+Bardes, A., Ponce, J., and LeCun, Y.
+\newblock {VICReg}: Variance-invariance-covariance regularization for
+  self-supervised learning.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2105.04906}.
+
+\bibitem[Bemis \& Murcko(1996)Bemis and Murcko]{bemis1996scaffolds}
+Bemis, G.~W. and Murcko, M.~A.
+\newblock The properties of known drugs. 1. molecular frameworks.
+\newblock \emph{Journal of Medicinal Chemistry}, 39\penalty0 (15):\penalty0
+  2887--2893, 1996.
+\newblock \doi{10.1021/jm9602928}.
+
+\bibitem[Ben~Hicham et~al.(2026)Ben~Hicham, Rittig, Grohe, and
+  Mitsos]{benhicham2026tfm}
+Ben~Hicham, K.~K., Rittig, J.~G., Grohe, M., and Mitsos, A.
+\newblock Tabular foundation models for in-context prediction of molecular
+  properties, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.16123}.
+
+\bibitem[Benedetto \& Fickus(2003)Benedetto and Fickus]{benedetto2003frames}
+Benedetto, J.~J. and Fickus, M.
+\newblock Finite normalized tight frames.
+\newblock \emph{Advances in Computational Mathematics}, 18:\penalty0 357--385,
+  2003.
+\newblock \doi{10.1023/A:1021323312367}.
+
+\bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov,
+  Nichyporuk, Szeto, et~al.]{bouthillier2021variance}
+Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., Szeto,
+  J., et~al.
+\newblock Accounting for variance in machine learning benchmarks.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~3,
+  2021.
+\newblock URL
+  \url{https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html}.
+
+\bibitem[Burns et~al.(2025)Burns, Zalte, Abreu, Sieg, Feldmann, Mathea, and
+  Green]{burns2025chemeleon}
+Burns, J.~W., Zalte, A.~S., Abreu, C. R.~A., Sieg, J., Feldmann, C., Mathea,
+  M., and Green, W.~H.
+\newblock Deep learning foundation models from classical molecular descriptors,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2506.15792}.
+
+\bibitem[Cortes et~al.(2012)Cortes, Mohri, and
+  Rostamizadeh]{cortes2012alignment}
+Cortes, C., Mohri, M., and Rostamizadeh, A.
+\newblock Algorithms for learning kernels based on centered alignment.
+\newblock \emph{Journal of Machine Learning Research}, 13:\penalty0 795--828,
+  2012.
+\newblock URL \url{https://jmlr.org/papers/v13/cortes12a.html}.
+
+\bibitem[Das \& Sanghavi(2023)Das and Sanghavi]{das2023noise}
+Das, R. and Sanghavi, S.
+\newblock Understanding self-distillation in the presence of label noise.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pp.\  7102--7140, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/das23d.html}.
+
+\bibitem[Dem{\v s}ar(2006)]{demsar2006comparisons}
+Dem{\v s}ar, J.
+\newblock Statistical comparisons of classifiers over multiple data sets.
+\newblock \emph{Journal of Machine Learning Research}, 7:\penalty0 1--30, 2006.
+\newblock URL \url{https://www.jmlr.org/papers/v7/demsar06a.html}.
+
+\bibitem[Gilmer et~al.(2017)Gilmer, Schoenholz, Riley, Vinyals, and
+  Dahl]{gilmer2017neural}
+Gilmer, J., Schoenholz, S.~S., Riley, P.~F., Vinyals, O., and Dahl, G.~E.
+\newblock Neural message passing for quantum chemistry.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1263--1272, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/gilmer17a.html}.
+
+\bibitem[Guan et~al.(2026)Guan, Zhang, Wijesinghe, Zhu, Zhao, Power, Ahmed,
+  Warden, Ong, and Steinberg]{guan2026tabularicl}
+Guan, D., Zhang, L., Wijesinghe, A., Zhu, A., Zhao, H., Power, H., Ahmed,
+  F.~H., Warden, A., Ong, C.~S., and Steinberg, D.~M.
+\newblock Can tabular in-context learners generalize to biomolecular property
+  prediction?
+\newblock In \emph{Proceedings of the Asian Conference on Machine Learning},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2606.31126}.
+
+\bibitem[Heid et~al.(2024)Heid, Greenman, Chung, Li, Graff, Vermeire, Wu,
+  Green, and McGill]{heid2024chemprop}
+Heid, E., Greenman, K.~P., Chung, Y., Li, S.-C., Graff, D.~E., Vermeire, F.~H.,
+  Wu, H., Green, W.~H., and McGill, C.~J.
+\newblock {Chemprop}: A machine learning package for chemical property
+  prediction.
+\newblock \emph{Journal of Chemical Information and Modeling}, 64\penalty0
+  (1):\penalty0 9--17, 2024.
+\newblock \doi{10.1021/acs.jcim.3c01250}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10777403/}.
+
+\bibitem[Hinton et~al.(2015)Hinton, Vinyals, and Dean]{hinton2015distilling}
+Hinton, G., Vinyals, O., and Dean, J.
+\newblock Distilling the knowledge in a neural network, 2015.
+\newblock URL \url{https://arxiv.org/abs/1503.02531}.
+
+\bibitem[Hoerl \& Kennard(1970)Hoerl and Kennard]{hoerl1970ridge}
+Hoerl, A.~E. and Kennard, R.~W.
+\newblock Ridge regression: Biased estimation for nonorthogonal problems.
+\newblock \emph{Technometrics}, 12\penalty0 (1):\penalty0 55--67, 1970.
+\newblock \doi{10.1080/00401706.1970.10488634}.
+
+\bibitem[Hollmann et~al.(2025)Hollmann, M{\"u}ller, Purucker, Krishnakumar,
+  K{\"o}rfer, Hoo, Schirrmeister, and Hutter]{hollmann2025tabpfn}
+Hollmann, N., M{\"u}ller, S., Purucker, L., Krishnakumar, A., K{\"o}rfer, M.,
+  Hoo, S.~B., Schirrmeister, R.~T., and Hutter, F.
+\newblock Accurate predictions on small data with a tabular foundation model.
+\newblock \emph{Nature}, 637:\penalty0 319--326, 2025.
+\newblock \doi{10.1038/s41586-024-08328-6}.
+
+\bibitem[Hu et~al.(2020)Hu, Liu, Gomes, Zitnik, Liang, Pande, and
+  Leskovec]{hu2020pretraining}
+Hu, W., Liu, B., Gomes, J., Zitnik, M., Liang, P., Pande, V., and Leskovec, J.
+\newblock Strategies for pre-training graph neural networks.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+\newblock URL \url{https://arxiv.org/abs/1905.12265}.
+
+\bibitem[Huang et~al.(2021)Huang, Fu, Gao, Zhao, Roohani, Leskovec, Coley,
+  Xiao, Sun, and Zitnik]{huang2021tdc}
+Huang, K., Fu, T., Gao, W., Zhao, Y., Roohani, Y., Leskovec, J., Coley, C.~W.,
+  Xiao, C., Sun, J., and Zitnik, M.
+\newblock {T}herapeutics {D}ata {C}ommons: Machine learning datasets and tasks
+  for drug discovery and development.
+\newblock In \emph{Proceedings of the Neural Information Processing Systems
+  Track on Datasets and Benchmarks}, volume~1, 2021.
+\newblock URL
+  \url{https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/4c56ff4ce4aaf9573aa5dff913df997a-Abstract-round1.html}.
+
+\bibitem[J{\"a}ger et~al.(2026)J{\"a}ger, Erickson, Grinsztajn, Birkel,
+  Fl{\"o}ge, Key, Kaya, et~al.]{tabpfn35_2026}
+J{\"a}ger, B., Erickson, N., Grinsztajn, L., Birkel, F., Fl{\"o}ge, K., Key,
+  O., Kaya, K., et~al.
+\newblock {TabPFN-3.5}: Technical report, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.17895}.
+
+\bibitem[Ji et~al.(2024)Ji, Wang, Gao, Zheng, Zhang, Ke, and E]{ji2024unimol}
+Ji, X., Wang, Z., Gao, Z., Zheng, H., Zhang, L., Ke, G., and E, W.
+\newblock {Uni-Mol2}: Exploring molecular pretraining model at scale.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.14969}.
+
+\bibitem[Kl{\"a}ser et~al.(2024)Kl{\"a}ser, Banaszewski, Maddrell-Mander,
+  McLean, M{\"u}ller, Parviz, Huang, and Fitzgibbon]{minimol2025}
+Kl{\"a}ser, K., Banaszewski, B., Maddrell-Mander, S., McLean, C., M{\"u}ller,
+  L., Parviz, A., Huang, S., and Fitzgibbon, A.
+\newblock {MiniMol}: A parameter-efficient foundation model for molecular
+  learning, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.14986}.
+
+\bibitem[Koh \& Liang(2017)Koh and Liang]{koh2017influence}
+Koh, P.~W. and Liang, P.
+\newblock Understanding black-box predictions via influence functions.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70 of \emph{Proceedings of Machine Learning Research}, pp.\
+   1885--1894, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/koh17a.html}.
+
+\bibitem[Kornblith et~al.(2019)Kornblith, Norouzi, Lee, and
+  Hinton]{kornblith2019cka}
+Kornblith, S., Norouzi, M., Lee, H., and Hinton, G.
+\newblock Similarity of neural network representations revisited.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   3519--3529, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/kornblith19a.html}.
+
+\bibitem[Landrum et~al.(2023)Landrum, Beckers, Lanini, Schneider, Stiefl, and
+  Riniker]{landrum2023simpd}
+Landrum, G.~A., Beckers, M., Lanini, J., Schneider, N., Stiefl, N., and
+  Riniker, S.
+\newblock {SIMPD}: an algorithm for generating simulated time splits for
+  validating machine learning approaches.
+\newblock \emph{Journal of Cheminformatics}, 15:\penalty0 119, 2023.
+\newblock \doi{10.1186/s13321-023-00787-9}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10712068/}.
+
+\bibitem[Lee et~al.(2026)Lee, Lee, Jeong, and Yoo]{lee2026molpair}
+Lee, J., Lee, D., Jeong, M., and Yoo, J.
+\newblock Molecular property prediction under structural shift with tabular
+  foundation models, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.38744}.
+
+\bibitem[Li et~al.(2022)Li, Zhou, Xu, Dou, and Xiong]{li2022geomgcl}
+Li, S., Zhou, J., Xu, T., Dou, D., and Xiong, H.
+\newblock {GeomGCL}: Geometric graph contrastive learning for molecular
+  property prediction.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~36, pp.\  4541--4549, 2022.
+\newblock \doi{10.1609/aaai.v36i4.20377}.
+\newblock URL \url{https://ojs.aaai.org/index.php/AAAI/article/view/20377}.
+
+\bibitem[Lim et~al.(2026)Lim, Choung, Moon, and Han]{lim2026ark}
+Lim, H., Choung, S., Moon, J., and Han, J.~W.
+\newblock Angular relational knowledge distillation of machine learning
+  interatomic potentials for scalable catalyst exploration.
+\newblock \emph{npj Computational Materials}, 12:\penalty0 193, 2026.
+\newblock \doi{10.1038/s41524-026-02062-5}.
+
+\bibitem[Liu et~al.(2022)Liu, Wang, Liu, Lasenby, Guo, and
+  Tang]{liu2022graphmvp}
+Liu, S., Wang, H., Liu, W., Lasenby, J., Guo, H., and Tang, J.
+\newblock Pre-training molecular graph representation with {3D} geometry.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2110.07728}.
+
+\bibitem[Liu et~al.(2019)Liu, Cao, Li, Yuan, Hu, Li, and Duan]{liu2019irg}
+Liu, Y., Cao, J., Li, B., Yuan, C., Hu, W., Li, Y., and Duan, Y.
+\newblock Knowledge distillation via instance relationship graph.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pp.\  7096--7104, 2019.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content_CVPR_2019/html/Liu_Knowledge_Distillation_via_Instance_Relationship_Graph_CVPR_2019_paper.html}.
+
+\bibitem[Menon et~al.(2021)Menon, Rawat, Reddi, Kim, and
+  Kumar]{menon2021distillation}
+Menon, A.~K., Rawat, A.~S., Reddi, S., Kim, S., and Kumar, S.
+\newblock A statistical perspective on distillation.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  7632--7642, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/menon21a.html}.
+
+\bibitem[Mobahi et~al.(2020)Mobahi, Farajtabar, and
+  Bartlett]{mobahi2020selfdistillation}
+Mobahi, H., Farajtabar, M., and Bartlett, P.~L.
+\newblock Self-distillation amplifies regularization in {H}ilbert space.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2020/hash/2288f691b58edecadcc9a8691762b4fd-Abstract.html}.
+
+\bibitem[Morehead \& Cheng(2024)Morehead and Cheng]{morehead2024gcp}
+Morehead, A. and Cheng, J.
+\newblock Geometry-complete perceptron networks for {3D} molecular graphs.
+\newblock \emph{Bioinformatics}, 40\penalty0 (2):\penalty0 btae087, 2024.
+\newblock \doi{10.1093/bioinformatics/btae087}.
+
+\bibitem[Nagarajan et~al.(2023)Nagarajan, Menon, Bhojanapalli, Mobahi, and
+  Kumar]{nagarajan2023deviations}
+Nagarajan, V., Menon, A.~K., Bhojanapalli, S., Mobahi, H., and Kumar, S.
+\newblock On student-teacher deviations in distillation: does it pay to
+  disobey?
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+\newblock URL
+  \url{https://papers.neurips.cc/paper_files/paper/2023/hash/12d286282e1be5431ea05262a21f415c-Abstract-Conference.html}.
+
+\bibitem[Nguyen et~al.(2026)Nguyen, Hong, Toshniwal, Liu, and
+  Luttens]{nguyen2026glacier}
+Nguyen, E., Hong, Y., Toshniwal, H., Liu, Y., and Luttens, A.
+\newblock {GLACIER}: A multimodal student-teacher foundation model for
+  molecular property prediction.
+\newblock In \emph{Proceedings of the 32nd ACM SIGKDD Conference on Knowledge
+  Discovery and Data Mining V.2}. ACM, 2026.
+\newblock \doi{10.1145/3770855.3819032}.
+\newblock URL \url{https://arxiv.org/abs/2606.11382}.
+
+\bibitem[{OpenADMET}(2026)]{openadmet2026scoring}
+{OpenADMET}.
+\newblock {OpenADMET-ExpansionRx} challenge evaluation implementation.
+\newblock Hugging Face Space, utils.py and evaluate.py, accessed November 18,
+  2026, 2026.
+\newblock URL
+  \url{https://huggingface.co/spaces/openadmet/OpenADMET-ExpansionRx-Challenge/tree/main}.
+
+\bibitem[Owen(2007)]{owen2007pigeonhole}
+Owen, A.~B.
+\newblock The pigeonhole bootstrap.
+\newblock \emph{The Annals of Applied Statistics}, 1\penalty0 (2):\penalty0
+  386--411, 2007.
+\newblock \doi{10.1214/07-AOAS122}.
+\newblock URL \url{https://arxiv.org/abs/0712.1111}.
+
+\bibitem[Owen \& Eckles(2012)Owen and Eckles]{owen2012arrays}
+Owen, A.~B. and Eckles, D.
+\newblock Bootstrapping data arrays of arbitrary order.
+\newblock \emph{The Annals of Applied Statistics}, 6\penalty0 (3):\penalty0
+  895--927, 2012.
+\newblock \doi{10.1214/12-AOAS547}.
+\newblock URL \url{https://arxiv.org/abs/1106.2125}.
+
+\bibitem[Park et~al.(2019)Park, Kim, Lu, and Cho]{park2019rkd}
+Park, W., Kim, D., Lu, Y., and Cho, M.
+\newblock Relational knowledge distillation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pp.\  3967--3976, 2019.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content_CVPR_2019/html/Park_Relational_Knowledge_Distillation_CVPR_2019_paper.html}.
+
+\bibitem[Passalis \& Tefas(2018)Passalis and Tefas]{passalis2018pkt}
+Passalis, N. and Tefas, A.
+\newblock Learning deep representations with probabilistic knowledge transfer.
+\newblock In \emph{Proceedings of the European Conference on Computer Vision},
+  pp.\  268--284, 2018.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content_ECCV_2018/html/Nikolaos_Passalis_Learning_Deep_Representations_ECCV_2018_paper.html}.
+
+\bibitem[Peng et~al.(2019)Peng, Jin, Liu, Li, Wu, Liu, Zhou, and
+  Zhang]{peng2019cckd}
+Peng, B., Jin, X., Liu, J., Li, D., Wu, Y., Liu, Y., Zhou, S., and Zhang, Z.
+\newblock Correlation congruence for knowledge distillation.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pp.\  5007--5016, 2019.
+\newblock URL
+  \url{https://openaccess.thecvf.com/content_ICCV_2019/html/Peng_Correlation_Congruence_for_Knowledge_Distillation_ICCV_2019_paper.html}.
+
+\bibitem[{RDKit Project}(2026)]{rdkit}
+{RDKit Project}.
+\newblock {RDKit}: Open-source cheminformatics.
+\newblock \url{https://www.rdkit.org}, accessed November 18, 2026, 2026.
+
+\bibitem[Rogers \& Hahn(2010)Rogers and Hahn]{rogers2010ecfp}
+Rogers, D. and Hahn, M.
+\newblock Extended-connectivity fingerprints.
+\newblock \emph{Journal of Chemical Information and Modeling}, 50\penalty0
+  (5):\penalty0 742--754, 2010.
+\newblock \doi{10.1021/ci100050t}.
+
+\bibitem[Romero et~al.(2015)Romero, Ballas, Kahou, Chassang, Gatta, and
+  Bengio]{romero2015fitnets}
+Romero, A., Ballas, N., Kahou, S.~E., Chassang, A., Gatta, C., and Bengio, Y.
+\newblock {FitNets}: Hints for thin deep nets.
+\newblock In \emph{International Conference on Learning Representations}, 2015.
+\newblock URL \url{https://arxiv.org/abs/1412.6550}.
+
+\bibitem[Sarnthein et~al.(2023)Sarnthein, Bachmann, Anagnostidis, and
+  Hofmann]{sarnthein2023random}
+Sarnthein, F., Bachmann, G., Anagnostidis, S., and Hofmann, T.
+\newblock Random teachers are good teachers.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pp.\  30022--30041, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/sarnthein23a.html}.
+
+\bibitem[Sheridan(2013)]{sheridan2013timesplit}
+Sheridan, R.~P.
+\newblock Time-split cross-validation as a method for estimating the goodness
+  of prospective prediction.
+\newblock \emph{Journal of Chemical Information and Modeling}, 53\penalty0
+  (4):\penalty0 783--790, 2013.
+\newblock \doi{10.1021/ci400084k}.
+
+\bibitem[Sheshanarayana \& You(2025)Sheshanarayana and
+  You]{sheshanarayana2025kdscalability}
+Sheshanarayana, R. and You, F.
+\newblock Knowledge distillation for molecular property prediction: A
+  scalability analysis.
+\newblock \emph{Advanced Science}, 12\penalty0 (22):\penalty0 2503271, 2025.
+\newblock \doi{10.1002/advs.202503271}.
+
+\bibitem[St{\"a}rk et~al.(2022)St{\"a}rk, Beaini, Corso, Tossou, Dallago,
+  G{\"u}nnemann, and Li{\'o}]{stark2022infomax}
+St{\"a}rk, H., Beaini, D., Corso, G., Tossou, P., Dallago, C., G{\"u}nnemann,
+  S., and Li{\'o}, P.
+\newblock {3D} infomax improves {GNNs} for molecular property prediction.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  20479--20502, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/stark22a.html}.
+
+\bibitem[Stein(1981)]{stein1981risk}
+Stein, C.~M.
+\newblock Estimation of the mean of a multivariate normal distribution.
+\newblock \emph{The Annals of Statistics}, 9\penalty0 (6):\penalty0 1135--1151,
+  1981.
+\newblock \doi{10.1214/aos/1176345632}.
+
+\bibitem[Tian et~al.(2020)Tian, Krishnan, and Isola]{tian2020crd}
+Tian, Y., Krishnan, D., and Isola, P.
+\newblock Contrastive representation distillation.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+\newblock URL \url{https://arxiv.org/abs/1910.10699}.
+
+\bibitem[Tung \& Mori(2019)Tung and Mori]{tung2019similarity}
+Tung, F. and Mori, G.
+\newblock Similarity-preserving knowledge distillation.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pp.\  1365--1374, 2019.
+\newblock URL \url{https://arxiv.org/abs/1907.09682}.
+
+\bibitem[van Tilborg et~al.(2022)van Tilborg, Alenicheva, and
+  Grisoni]{vantilborg2022cliffs}
+van Tilborg, D., Alenicheva, A., and Grisoni, F.
+\newblock Exposing the limitations of molecular machine learning with activity
+  cliffs.
+\newblock \emph{Journal of Chemical Information and Modeling}, 62\penalty0
+  (23):\penalty0 5938--5951, 2022.
+\newblock \doi{10.1021/acs.jcim.2c01073}.
+
+\bibitem[Vogelstein et~al.(2015)Vogelstein, Conroy, Lyzinski, Podrazik,
+  Kratzer, Harley, Fishkind, Vogelstein, and Priebe]{vogelstein2015faq}
+Vogelstein, J.~T., Conroy, J.~M., Lyzinski, V., Podrazik, L.~J., Kratzer,
+  S.~G., Harley, E.~T., Fishkind, D.~E., Vogelstein, R.~J., and Priebe, C.~E.
+\newblock Fast approximate quadratic programming for graph matching.
+\newblock \emph{PLOS ONE}, 10\penalty0 (4):\penalty0 e0121002, 2015.
+\newblock \doi{10.1371/journal.pone.0121002}.
+
+\bibitem[Wang et~al.(2022{\natexlab{a}})Wang, Magar, Liang, and {Barati
+  Farimani}]{wang2022imolclr}
+Wang, Y., Magar, R., Liang, C., and {Barati Farimani}, A.
+\newblock Improving molecular contrastive learning via faulty negative
+  mitigation and decomposed fragment contrast.
+\newblock \emph{Journal of Chemical Information and Modeling}, 62\penalty0
+  (11):\penalty0 2713--2725, 2022{\natexlab{a}}.
+\newblock \doi{10.1021/acs.jcim.2c00495}.
+
+\bibitem[Wang et~al.(2022{\natexlab{b}})Wang, Wang, Cao, and {Barati
+  Farimani}]{wang2022molclr}
+Wang, Y., Wang, J., Cao, Z., and {Barati Farimani}, A.
+\newblock Molecular contrastive learning of representations via graph neural
+  networks.
+\newblock \emph{Nature Machine Intelligence}, 4:\penalty0 279--287,
+  2022{\natexlab{b}}.
+\newblock \doi{10.1038/s42256-022-00447-x}.
+
+\bibitem[Wognum et~al.(2024)Wognum, Ash, Aldeghi, Rodr{\'i}guez-P{\'e}rez,
+  Fang, Cheng, Price, Clevert, Engkvist, and Walters]{polaris2025}
+Wognum, C., Ash, J.~R., Aldeghi, M., Rodr{\'i}guez-P{\'e}rez, R., Fang, C.,
+  Cheng, A.~C., Price, D.~J., Clevert, D.-A., Engkvist, O., and Walters, W.~P.
+\newblock A call for an industry-led initiative to critically assess machine
+  learning for real-world drug discovery.
+\newblock \emph{Nature Machine Intelligence}, 6:\penalty0 1120--1121, 2024.
+\newblock \doi{10.1038/s42256-024-00911-w}.
+
+\bibitem[Wu et~al.(2018)Wu, Ramsundar, Feinberg, Gomes, Geniesse, Pappu,
+  Leswing, and Pande]{wu2018moleculenet}
+Wu, Z., Ramsundar, B., Feinberg, E.~N., Gomes, J., Geniesse, C., Pappu, A.~S.,
+  Leswing, K., and Pande, V.
+\newblock {MoleculeNet}: a benchmark for molecular machine learning.
+\newblock \emph{Chemical Science}, 9:\penalty0 513--530, 2018.
+\newblock \doi{10.1039/C7SC02664A}.
+
+\bibitem[Xu et~al.(2019)Xu, Luo, Zha, and Carin]{xu2019gromov}
+Xu, H., Luo, D., Zha, H., and Carin, L.
+\newblock {G}romov--{W}asserstein learning for graph matching and node
+  embedding.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   6932--6941, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/xu19b.html}.
+
+\bibitem[Yang et~al.(2019)Yang, Swanson, Jin, Coley, Eiden, Gao, Guzman-Perez,
+  Hopper, Kelley, Mathea, Palmer, Settels, Jaakkola, Jensen, and
+  Barzilay]{yang2019representations}
+Yang, K., Swanson, K., Jin, W., Coley, C.~W., Eiden, P., Gao, H., Guzman-Perez,
+  A., Hopper, T., Kelley, B., Mathea, M., Palmer, A., Settels, V., Jaakkola,
+  T., Jensen, K.~F., and Barzilay, R.
+\newblock Analyzing learned molecular representations for property prediction.
+\newblock \emph{Journal of Chemical Information and Modeling}, 59\penalty0
+  (8):\penalty0 3370--3388, 2019.
+\newblock \doi{10.1021/acs.jcim.9b00237}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6727618/}.
+
+\bibitem[Yuan et~al.(2020)Yuan, Tay, Li, Wang, and Feng]{yuan2020smoothing}
+Yuan, L., Tay, F. E.~H., Li, G., Wang, T., and Feng, J.
+\newblock Revisiting knowledge distillation via label smoothing regularization.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, 2020.
+\newblock URL \url{https://arxiv.org/abs/1909.11723}.
+
+\bibitem[Zbontar et~al.(2021)Zbontar, Jing, Misra, LeCun, and
+  Deny]{zbontar2021barlow}
+Zbontar, J., Jing, L., Misra, I., LeCun, Y., and Deny, S.
+\newblock {B}arlow {T}wins: Self-supervised learning via redundancy reduction.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  12310--12320, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/zbontar21a.html}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Xie, Cai, and Ma]{zhang2025vrm}
+Zhang, W., Xie, F., Cai, W., and Ma, C.
+\newblock {VRM}: Knowledge distillation via virtual relation matching.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.20760}.
+
+\bibitem[Zheng et~al.(2021)Zheng, You, Wang, Qian, Zhang, Wang, and
+  Xu]{zheng2021ressl}
+Zheng, M., You, S., Wang, F., Qian, C., Zhang, C., Wang, X., and Xu, C.
+\newblock {ReSSL}: Relational self-supervised learning with weak augmentation.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, pp.\  2543--2555, 2021.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2021/hash/14c4f36143b4b09cbc320d7c95a50ee7-Abstract.html}.
+
+\bibitem[Zhou et~al.(2025)Zhou, Li, Hong, and Xu]{zhou2025mmfrl}
+Zhou, Z., Li, Y., Hong, P., and Xu, H.
+\newblock Multimodal fusion with relational learning for molecular property
+  prediction.
+\newblock \emph{Communications Chemistry}, 8:\penalty0 200, 2025.
+\newblock \doi{10.1038/s42004-025-01586-z}.
+
+\end{thebibliography}

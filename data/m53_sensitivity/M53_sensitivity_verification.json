@@ -1,0 +1,8 @@
+{
+  "prediction_vectors_verified": 180,
+  "endpoint_seed_score_checks": 360,
+  "original_raw_comparison_checks": 6,
+  "explicit_bootstrap_comparison_checks": 8,
+  "status": "PASS",
+  "interpretation": "Recomputation of locked predictions, not training or GPU inference replay."
+}
