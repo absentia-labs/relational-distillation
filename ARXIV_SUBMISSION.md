@@ -83,7 +83,7 @@ Preview step shows a sentence truncated at `1.2-1.3` or `18-39`, replace those
 ### Comments
 
 ```
-50 pages, 4 figures. Preprint. Source, evidence records and verification suite: https://github.com/absentia-labs/prigogine-llm/tree/fariborz/relational-guidance-paper
+50 pages, 4 figures. Preprint. Source, evidence records and verification suite: https://github.com/absentia-labs/relational-distillation
 ```
 
 arXiv asks for page and figure counts here and calls the field optional but
@@ -148,7 +148,7 @@ thing to cut: arXiv says *"It is rarely appropriate to add more than one or two
 cross-lists"* ([cross](https://info.arxiv.org/help/cross.html)).
 
 **How much weight this carries.** A three-way adversarial review of the category
-question was run for the sibling paper (`fariborz/spectral-sampling-paper`), not
+question was run for the sibling paper (https://github.com/absentia-labs/spectral-sampling), not
 for this one. The taxonomy quotes and precedent IDs above come from that
 research and were verified there; applying them to *this* paper is reasoned
 judgement, not an independently verified result. Treat the recommendation
@@ -276,9 +276,9 @@ tarball — not a private side channel
 ([ancillary_files](https://info.arxiv.org/help/ancillary_files.html)). Full text
 placed there is not indexed in search.
 
-The plain tarball is the safer default, since the branch linked in Comments
-already serves all of it and can be corrected after the fact, which `anc/`
-cannot. That argument is stronger here than for the sibling paper: 11 MB of
-`.npz` frozen permanently into v1 buys little that the branch does not already
-give, and `NOTICE.md` flags that one of those files reproduces released
+The plain tarball is the safer default, since the repository linked in
+Comments already serves all of it and can be corrected after the fact, which
+`anc/` cannot. That argument is stronger here than for the sibling paper: 11 MB
+of `.npz` frozen permanently into v1 buys little that the repository does not
+already give, and `NOTICE.md` flags that one of those files reproduces released
 ExpansionRx identifiers under terms CC BY 4.0 does not cover.

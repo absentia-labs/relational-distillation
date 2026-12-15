@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "scope": "Saved permutations and receipt digest consistency; not independent reconstruction of fingerprint similarity or molecular boundaries.",
+  "source_archive_sha256": "91e5f9107ba54f04d614be79cc6666bbadc0fac0682ce381112a22d11c09b407",
+  "records": [
+    {
+      "seed": 42,
+      "arm": "C",
+      "states": 12767,
+      "cycles": 5948,
+      "cycle_length_histogram": {
+        "2": 5150,
+        "3": 766,
+        "4": 3,
+        "5": 23,
+        "7": 6
+      },
+      "states_in_reciprocal_pairs": 10300,
+      "reciprocal_state_fraction": 0.8067674473251352,
+      "mean_Tanimoto_from_receipt": 0.6114652752876282
+    },
+    {
+      "seed": 42,
+      "arm": "S",
+      "states": 12767,
+      "cycles": 1,
+      "cycle_length_histogram": {
+        "12767": 1
+      },
+      "states_in_reciprocal_pairs": 0,
+      "reciprocal_state_fraction": 0.0,
+      "mean_Tanimoto_from_receipt": 0.11653206497430801
+    },
+    {
+      "seed": 117,
+      "arm": "C",
+      "states": 12597,
+      "cycles": 5877,
+      "cycle_length_histogram": {
+        "2": 5086,
+        "3": 764,
+        "4": 5,
+        "5": 20,
+        "6": 1,
+        "7": 1
+      },
+      "states_in_reciprocal_pairs": 10172,
+      "reciprocal_state_fraction": 0.8074938477415258,
+      "mean_Tanimoto_from_receipt": 0.6080408096313477
+    },
+    {
+      "seed": 117,
+      "arm": "S",
+      "states": 12597,
+      "cycles": 1,
+      "cycle_length_histogram": {
+        "12597": 1
+      },
+      "states_in_reciprocal_pairs": 0,
+      "reciprocal_state_fraction": 0.0,
+      "mean_Tanimoto_from_receipt": 0.11658894270658493
+    },
+    {
+      "seed": 709,
+      "arm": "C",
+      "states": 12593,
+      "cycles": 5858,
+      "cycle_length_histogram": {
+        "2": 5050,
+        "3": 771,
+        "4": 7,
+        "5": 29,
+        "7": 1
+      },
+      "states_in_reciprocal_pairs": 10100,
+      "reciprocal_state_fraction": 0.8020328754069721,
+      "mean_Tanimoto_from_receipt": 0.6114366054534912
+    },
+    {
+      "seed": 709,
+      "arm": "S",
+      "states": 12593,
+      "cycles": 1,
+      "cycle_length_histogram": {
+        "12593": 1
+      },
+      "states_in_reciprocal_pairs": 0,
+      "reciprocal_state_fraction": 0.0,
+      "mean_Tanimoto_from_receipt": 0.11662674695253372
+    },
+    {
+      "seed": 1701,
+      "arm": "C",
+      "states": 12582,
+      "cycles": 5847,
+      "cycle_length_histogram": {
+        "2": 5047,
+        "3": 757,
+        "4": 8,
+        "5": 30,
+        "7": 5
+      },
+      "states_in_reciprocal_pairs": 10094,
+      "reciprocal_state_fraction": 0.8022571928151327,
+      "mean_Tanimoto_from_receipt": 0.6078749299049377
+    },
+    {
+      "seed": 1701,
+      "arm": "S",
+      "states": 12582,
+      "cycles": 1,
+      "cycle_length_histogram": {
+        "12582": 1
+      },
+      "states_in_reciprocal_pairs": 0,
+      "reciprocal_state_fraction": 0.0,
+      "mean_Tanimoto_from_receipt": 0.11608681082725525
+    },
+    {
+      "seed": 9001,
+      "arm": "C",
+      "states": 12524,
+      "cycles": 5833,
+      "cycle_length_histogram": {
+        "2": 5031,
+        "3": 775,
+        "4": 2,
+        "5": 23,
+        "7": 2
+      },
+      "states_in_reciprocal_pairs": 10062,
+      "reciprocal_state_fraction": 0.8034174385180454,
+      "mean_Tanimoto_from_receipt": 0.6083468198776245
+    },
+    {
+      "seed": 9001,
+      "arm": "S",
+      "states": 12524,
+      "cycles": 1,
+      "cycle_length_histogram": {
+        "12524": 1
+      },
+      "states_in_reciprocal_pairs": 0,
+      "reciprocal_state_fraction": 0.0,
+      "mean_Tanimoto_from_receipt": 0.11666543781757355
+    }
+  ]
+}

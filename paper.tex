@@ -22,6 +22,14 @@
 \makeatletter
 \renewcommand{\ICML@preprint}{\textit{Preprint. \preprintdate.}}
 \makeatother
+% The one place the code link is written. The title block and the availability
+% section both read it, so changing the repository is a one-line edit here.
+% Printed bare: a branch or a deep path is the wrong thing to cite in a paper,
+% since both move under the citation and neither is what a reader lands on.
+\newcommand{\codeurl}{https://github.com/absentia-labs/relational-distillation}
+\newcommand{\codelabel}{\texttt{github.com/absentia-labs/\allowbreak
+  relational-distillation}}
+\newcommand{\codetag}{v1.0}
 % The style sets the PDF Subject to the ICML 2027 proceedings for every
 % option. This paper does not appear in those proceedings, and the field is
 % one indexers read, so it is overridden here.
@@ -56,10 +64,7 @@
 \icmlauthor{Farhan Khodaee}{abs}
 \end{icmlauthorlist}
 \vskip 0.07in
-{\centering\small Code and data:
-\href{https://github.com/absentia-labs/prigogine-llm/tree/fariborz/relational-guidance-paper}%
-{\texttt{github.com/absentia-labs/prigogine-llm}},
-branch \texttt{fariborz/relational-guidance-paper}\par}
+{\centering\small Code and data: \href{\codeurl}{\codelabel}\par}
 \icmlaffiliation{abs}{Absentia Labs}
 \icmlcorrespondingauthor{Fariborz Taherkhani}{fariborztaherkhani@gmail.com}
 \icmlkeywords{molecular representation learning, relational distillation, tabular foundation models, transfer learning, evaluation}
@@ -102,17 +107,18 @@ expense. The work uses released molecular datasets and pretrained models.
 The source of this paper, the locked result records every number comes
 from, the table and figure generators and the full verification suite are
 available at
-\url{https://github.com/absentia-labs/prigogine-llm/tree/fariborz/relational-guidance-paper},
-released under CC BY 4.0 except for the bundled \LaTeX{} styles and the
-third-party measurements reproduced there for checking, which keep their own
-terms. The
+\href{\codeurl}{\codelabel}, tagged \texttt{\codetag} for this
+preprint, released under CC BY 4.0 except for the bundled \LaTeX{} styles and
+the third-party measurements reproduced there for checking, which keep their
+own terms. The
 arXiv source package of this preprint carries the \LaTeX{} sources and
 figures; the records and scripts are in that repository. The ExpansionRx
 data are the released challenge distribution \citep{expansionrx2026}; the
 benchmark tasks are MoleculeACE \citep{vantilborg2022cliffs} and
 Polaris/TDC \citep{polaris2025,huang2021tdc} as published. Trained encoder
-checkpoints are not redistributed; the predictions they produced are, with
-the hashes that pin them.
+checkpoints are not redistributed, and the training code belongs to a private
+repository that is not released; the predictions those encoders produced are
+here, with the hashes that pin them.
 
 \section*{Reproducibility Statement}
 Everything needed to recheck this paper ships with it. Every figure, and
