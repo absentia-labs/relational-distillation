@@ -53,7 +53,7 @@
   "pages_compared": 50,
   "pages_whose_text_differs": [],
   "pages_with_identical_extracted_text": 50,
-  "pdf_sha256": "dca9e270169cd2ed41f671530dfb4f0121e134a6c52f1527c4efaf1a582dfbff",
+  "pdf_sha256": "51fbd55b7bdbae0d3a5be8a2a8028c24d199431c2974d94761f915b7735d93ce",
   "scope": "PDF metadata can differ between builds; text content does not.",
   "status": "PASS",
   "verified_at_revision": "b3c558b"
@@ -180,11 +180,11 @@
  },
  "overfull_boxes": 0,
  "pdf_pages": 50,
- "pdf_sha256": "dca9e270169cd2ed41f671530dfb4f0121e134a6c52f1527c4efaf1a582dfbff",
+ "pdf_sha256": "51fbd55b7bdbae0d3a5be8a2a8028c24d199431c2974d94761f915b7735d93ce",
  "records_not_re_verified_at_this_revision": [],
  "references_begin_page": 10,
  "revision": "b3c558b",
  "title": "Correspondence, Not Similarity: What Transfers in Relational Distillation",
  "undefined_references_or_citations": 0,
- "underfull_boxes": 55
+ "underfull_boxes": 56
 }
