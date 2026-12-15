@@ -47,16 +47,16 @@
  "author_record_delivered": false,
  "body_words_spilling_past_the_limit": 0,
  "clean_rebuild": {
-  "compared_against": "the PDF this run replaced",
-  "delivered_files_copied": 136,
+  "compared_against": "the delivered PDF",
+  "delivered_files_copied": 137,
   "method": "every delivered file copied into an empty directory, `tectonic -X compile` run there, and the result compared with the delivered PDF page by page on extracted text",
   "pages_compared": 50,
   "pages_whose_text_differs": [],
   "pages_with_identical_extracted_text": 50,
-  "pdf_sha256": "51fbd55b7bdbae0d3a5be8a2a8028c24d199431c2974d94761f915b7735d93ce",
+  "pdf_sha256": "f42bae6bfd3965ac04d72818aac012a454385e3070981b6be099ad64ea2b73dd",
   "scope": "PDF metadata can differ between builds; text content does not.",
   "status": "PASS",
-  "verified_at_revision": "b3c558b"
+  "verified_at_revision": "6a2fca7"
  },
  "compiled_references": 65,
  "files_with_an_unfilled_placeholder": [],
@@ -181,11 +181,9 @@
  "overfull_boxes": 0,
  "pdf_pages": 50,
  "pdf_sha256": "f42bae6bfd3965ac04d72818aac012a454385e3070981b6be099ad64ea2b73dd",
- "records_not_re_verified_at_this_revision": [
-  "clean_rebuild"
- ],
+ "records_not_re_verified_at_this_revision": [],
  "references_begin_page": 10,
- "revision": "0551913",
+ "revision": "6a2fca7",
  "title": "Correspondence, Not Similarity: What Transfers in Relational Distillation",
  "undefined_references_or_citations": 0,
  "underfull_boxes": 62

@@ -8,9 +8,9 @@
  ],
  "files": {
   "ARXIV_SUBMISSION.md": "d50ded4aae695fb60d09fdfbd38a31828065f907ca16f2148dc3722ca21d9fc5",
-  "LICENSE": "775fab5542c664456eff8e42157c0a377448c681efc6e3d5ad05edf2f2ddc243",
-  "NOTICE.md": "2ea54b4ba60fa7d591688d483bd155e0de500eb3fb05963d565cdca0d67d5132",
-  "README.md": "1d4e0206822e2df8b02effa09b80ca0efe145c6bd866c036a8a3495465a19521",
+  "LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+  "NOTICE.md": "db6b465d41e061c91949b2a63e19648d6b4773de8fab6d0d39fad13d2f67f661",
+  "README.md": "247623ed8d58cdc9b0d4c7c5e2f15b04924bf6fb17f5c8997d3dfb57d8e92510",
   "algorithm.sty": "93fd0eb31c112eb405833db8f1d7f5d238c7e691b1c05680d7276e68f36d564a",
   "algorithmic.sty": "48d18794a5d97c0479a588cc2eac0917992feb9da83acc4631b8f55757d80f9b",
   "data/ICML2027_STYLE_DIGESTS.json": "f7669a6157e2538521973e7d0f4ad65d5e32fb58920eee34b5af2890b23353fe",
@@ -143,8 +143,13 @@
   "tables/task_variation.tex": "f05c549d614ea9ec473597b6cabf8e10cd0cda8e212f53345a3ee1c5f95e0814",
   "tables/task_variation_derived.json": "dc524e5fe430e28b540aa297d64ef85468e944c3d7f26a726851418b1a8a0477"
  },
- "retained_but_not_delivered": {},
- "revision": "0551913",
+ "retained_but_not_delivered": {
+  "paper.aux": "build output, remade from source by a clean rebuild",
+  "paper.blg": "build output, remade from source by a clean rebuild",
+  "paper.log": "build output, remade from source by a clean rebuild",
+  "work/": "author-facing"
+ },
+ "revision": "6a2fca7",
  "shipped_without_a_pinned_digest": [
   "BUILD_VERIFICATION.json",
   "MANIFEST_SHA256.json",

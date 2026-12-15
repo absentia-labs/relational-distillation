@@ -81,14 +81,19 @@ intermediates of that same build. Note that `paper.bbl` ships and is an
 input, so a rebuild should not delete it; `--keep-intermediates` is what
 leaves the copy `check_references.py` reads.
 
-`latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex` also builds
-it, as does PDFLaTeX, BibTeX, PDFLaTeX, PDFLaTeX in Overleaf with `paper.tex`
-selected. T1 font encoding is set explicitly so both engines give the
-intended Times text. The supplied ICML 2027 style files were byte-compared against the official
-ICML 2027 kit; `data/ICML2027_STYLE_DIGESTS.json` records the kit's own
-digest and each file's, and `check_package.py` re-checks them. The paper is
-a preprint, not an ICML submission; the style is kept because the document
-was written against it and the record pins which version.
+`latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex` built this
+source too, as did PDFLaTeX, BibTeX, PDFLaTeX in Overleaf with `paper.tex`
+selected -- but that was checked once at `554da61c` and has not been
+repeated, and neither is installed in the environment that produced this
+build. The `compiler` attestation in `BUILD_VERIFICATION.json` records
+exactly that, so do not read this line as covering the delivered PDF; the
+arXiv section below says what to check at Preview instead. T1 font encoding
+is set explicitly so both engines give the intended Times text. The supplied
+ICML 2027 style files were byte-compared against the official ICML 2027 kit;
+`data/ICML2027_STYLE_DIGESTS.json` records the kit's own digest and each
+file's, and `check_package.py` re-checks them. The paper is a preprint, not
+an ICML submission; the style is kept because the document was written
+against it and the record pins which version.
 
 ## arXiv
 
@@ -125,11 +130,12 @@ Bump it when posting a new version.
 
 ## License
 
-CC BY 4.0, in `LICENSE`. The grant covers the paper, the scripts and the
-result records the scripts produced. It does not cover the bundled LaTeX
-styles and bibliography style, which carry their own notices, nor the
-released ExpansionRx labels, structures and identifiers that
-`data/M53_prediction_evidence.npz` reproduces so the arithmetic can be
+CC BY 4.0, in `LICENSE`, which holds the licence text verbatim; the
+copyright notice is at the top of `NOTICE.md`. The grant covers the paper,
+the scripts and the result records the scripts produced. It does not cover
+the bundled LaTeX styles and bibliography style, which carry their own
+notices, nor the released ExpansionRx labels, structures and identifiers
+that `data/M53_prediction_evidence.npz` reproduces so the arithmetic can be
 rechecked. `NOTICE.md` lists each exclusion and where its terms come from.
 
 `build_arxiv_submission.py` does not put `LICENSE` in the upload, because the

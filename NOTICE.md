@@ -1,9 +1,15 @@
 # What the license covers, and what it does not
 
-`LICENSE` places this work under **CC BY 4.0**. That grant reaches only what
-the authors wrote and may license: the paper (`paper.tex`, `sections/`,
-`tables/`, `figures/`, `paper.pdf`), the scripts in `scripts/`, the README,
-and the result records in `data/` that those scripts produced.
+Copyright (c) 2026 Fariborz Taherkhani, Rohola Zandie and Farhan Khodaee,
+Absentia Labs.
+
+`LICENSE` places this work under **CC BY 4.0**, and holds that licence's
+text verbatim with nothing prepended, so that GitHub and other tooling
+detect it; the copyright notice above and the exclusions below live here
+instead. That grant reaches only what the authors wrote and may license: the
+paper (`paper.tex`, `sections/`, `tables/`, `figures/`, `paper.pdf`), the
+scripts in `scripts/`, the README, and the result records in `data/` that
+those scripts produced.
 
 The items below are distributed here but belong to others, and the CC BY 4.0
 grant does not extend to them. CC's own guidance asks a licensor to mark such
