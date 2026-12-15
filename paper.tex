@@ -59,34 +59,35 @@
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
+{\let\thefootnote\relax\footnotetext{\raggedright Code, data and verification
+suite for this paper:
+\href{https://github.com/absentia-labs/prigogine-llm/tree/fariborz/relational-guidance-paper}%
+{\texttt{github.com/absentia-labs/prigogine-llm}}, branch
+\texttt{fariborz/relational-guidance-paper}.\par}}
 \begin{abstract}
 Relational distillation trains a student to reproduce a teacher's pairwise
 similarity structure. Reported gains are usually measured against supervised
-training alone, which conflates three ingredients: that a relational penalty
-is present, that it carries a specific teacher--student correspondence, and
-that the teacher is worth distilling at all. We separate them in a
-fixed-readout molecular pipeline: frozen MiniMol similarities distilled into
-a supervised CheMeleon encoder, every arm scored by one identical TabPFN
-procedure. A conditional local risk decomposition predicts that donor
-assignments share a variance-reduction term and are ranked only by teacher
-mismatch projected through supervised curvature; wherever that projection
-annihilates same-molecule mismatch, identity is the endpoint reassignment
-cannot improve upon. Three added controls test this on 58 benchmark tasks and
-nine ExpansionRx transfer endpoints with five paired repetitions: a
-cycle-matched random correspondence, same-molecule guidance, and, on
-transfer, the frozen teacher itself. Against validation-selected ordinary
-adaptation, guidance with a real correspondence improves 42--45/58 task means
-and reduces transfer error by 1.2--1.3\% on the primary scale, while
-cycle-matched random guidance improves 26/58 and scores last of seven transfer
-arms, so the gain requires the correspondence, not the penalty. No cohort or scale
+training alone, which conflates three ingredients: the presence of a
+relational penalty, a specific teacher--student correspondence, and a teacher
+worth distilling. A fixed-readout pipeline separates them: frozen MiniMol
+similarities distilled into a supervised CheMeleon encoder, every arm scored
+by one identical TabPFN procedure. A conditional local risk decomposition
+predicts that donor assignments share a variance-reduction term and are ranked
+only by teacher mismatch projected through supervised curvature. Where that
+projection annihilates same-molecule mismatch, identity is optimal. Three
+added controls test this on 58 benchmark tasks and nine ExpansionRx transfer
+endpoints with five paired repetitions: a cycle-matched random correspondence,
+same-molecule guidance, and, on transfer, the frozen teacher. Against
+validation-selected ordinary adaptation, a real correspondence improves
+42--45/58 task means and cuts primary-scale transfer error by 1.2--1.3\%.
+Cycle-matched random guidance improves 26/58 and scores last of seven transfer
+arms: the gain needs the correspondence, not the penalty. No cohort or scale
 resolves structural reassignment ahead of same-molecule guidance, as
-predicted. Measured on the executed banks before any score is observed, the
-decomposition's own ranking variable reproduces the arm ordering and
-separates exactly the contrast the intervals resolve. Both guided arms close
-only 18--39\% of the primary-cohort gap to the frozen teacher,
-which remains the strongest transfer arm. The engineering question is
-therefore whether the correspondence is real, not which molecule supplies
-it.
+predicted. Measured before any score was observed, the decomposition's own
+ranking variable reproduces the arm ordering. Both guided arms close only
+18--39\% of the primary-cohort gap to the frozen teacher, still the strongest
+transfer arm. The engineering question is therefore whether the correspondence
+is real, not which molecule supplies it.
 \end{abstract}
 
 \input{sections/main}
