@@ -1,5 +1,5 @@
 {
- "appendices_begin_page": 15,
+ "appendices_begin_page": 14,
  "attestations": {
   "compiler": {
    "claim": "Tectonic 0.17.0 (XeTeX engine) with `-X compile --keep-logs --keep-intermediates`, run in a directory holding the delivered files and nothing else; explicit T1 font encoding; the supplied ICML 2027 style files (icml2027.sty, icml2027.bst, algorithm.sty, algorithmic.sty, fancyhdr.sty) are delivered unchanged and pinned by the manifest. The build directory is part of the recipe, and that was found the hard way. This engine has two fixed points on this document, one line break inside one arXiv URL apart, with sub-pixel glyph placement differing on the three reference pages around it; which one a build lands on turns on whether files that are not inputs sit beside the sources, and adding any single unused file to the delivered set is enough to move it. The source files, `paper.bbl` and the final `paper.aux` are byte-identical either way, and so is every line of the log except the recorded size of the XDV, so nothing inside the build reports the difference. An earlier revision read the same symptom as a build made over leftover intermediates, which deleting them appeared to fix; deleting them also deleted `paper.bbl`, which ships, and the real variable was the working tree's own non-delivered files. The delivered PDF is therefore no longer built in the working tree at all: `clean_rebuild_check.py --install` builds it from the delivered files in an empty directory and copies it back with the log and intermediates of that same build, and the `clean_rebuild` check above then compares what shipped with what a reader's own rebuild produces. The separate claim that PDFLaTeX and latexmk also build this source was checked at 554da61c and has not been repeated since; neither is installed in the environment that produced this build.",
@@ -47,13 +47,13 @@
  "author_record_delivered": false,
  "body_words_spilling_past_the_limit": 0,
  "clean_rebuild": {
-  "compared_against": "the delivered PDF",
-  "delivered_files_copied": 134,
+  "compared_against": "the PDF this run replaced",
+  "delivered_files_copied": 136,
   "method": "every delivered file copied into an empty directory, `tectonic -X compile` run there, and the result compared with the delivered PDF page by page on extracted text",
-  "pages_compared": 51,
+  "pages_compared": 50,
   "pages_whose_text_differs": [],
-  "pages_with_identical_extracted_text": 51,
-  "pdf_sha256": "ad676651fae4755705273d9dc06aad0f2b8aec2c82380ac4baf97edf08c14c1c",
+  "pages_with_identical_extracted_text": 50,
+  "pdf_sha256": "bdeeb2ede1e9d0176de6dac0ed7fcc1185e2526508b74b0fd6063d2b79399cba",
   "scope": "PDF metadata can differ between builds; text content does not.",
   "status": "PASS",
   "verified_at_revision": "b3c558b"
@@ -179,12 +179,12 @@
   "single_cycles": 5912
  },
  "overfull_boxes": 0,
- "pdf_pages": 51,
- "pdf_sha256": "8ee5e180a71fb8cb3b71a8db7c59dd8ff347d6b84c81ea861e5aa2560b9b1a9a",
+ "pdf_pages": 50,
+ "pdf_sha256": "bdeeb2ede1e9d0176de6dac0ed7fcc1185e2526508b74b0fd6063d2b79399cba",
  "records_not_re_verified_at_this_revision": [],
  "references_begin_page": 10,
  "revision": "b3c558b",
  "title": "Correspondence, Not Similarity: What Transfers in Relational Distillation",
  "undefined_references_or_citations": 0,
- "underfull_boxes": 59
+ "underfull_boxes": 57
 }

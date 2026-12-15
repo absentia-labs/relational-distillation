@@ -43,9 +43,9 @@ by one identical TabPFN v3.5 procedure -- and answers three questions:
 | `references.bib`, `*.sty`, `*.bst` | bibliography and the supplied ICML 2027 style |
 | `LICENSE`, `NOTICE.md` | CC BY 4.0, and the material it does not cover |
 
-`paper.pdf` is 51 pages: the main text ends on page 9, the statements begin
+`paper.pdf` is 50 pages: the main text ends on page 9, the statements begin
 on page 9, the references follow on page 10, and the appendices begin on
-page 15. `check_package.py` reads those four numbers back out of this paragraph
+page 14. `check_package.py` reads those four numbers back out of this paragraph
 and compares each with the page structure measured from the PDF, so the
 sentence cannot outlive the document it describes --- it said 42 pages for
 four revisions.
